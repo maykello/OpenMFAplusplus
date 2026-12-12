@@ -6,10 +6,10 @@ Otwarty zamiennik wyświetlacza FIS/MFA+ dla **VW Passat B5 FL (3BG)** z licznik
 
 ## 1. Główne założenia projektu
 
-1. **Minimum = 100% funkcjonalności oryginalnego licznika:** wszystkie fabryczne kontrolki, ostrzeżenia (płyn spryskiwaczy, klocki hamulcowe, poziom/temp. oleju, płyn chłodniczy, rezerwa, otwarte drzwi itp.) oraz komputer pokładowy **MFA 1 (trip)** i **MFA 2 (pamięć stała)** muszą działać niezawodnie i natychmiastowo.
-2. **Brak cięcia fabrycznych wiązek samochodu:** wszystkie sygnały fabryczne pobierane są bezinwazyjnie wewnątrz licznika (piny złączy `T32`/`T32a`, pady diod LED na PCB licznika). Jedynym dodatkowym przewodem spoza licznika jest niezależny **czujnik podciśnienia serwa hamulcowego**.
+1. **Minimum = 100% funkcjonalności oryginalnego licznika:** wszystkie fabryczne kontrolki, ostrzeżenia (płyn spryskiwaczy, klocki hamulcowe, poziom/temp. oleju, płyn chłodniczy, rezerwa, otwarte drzwi itp.) oraz komputer pokładowy 2 pamięci (1 trip resetowana co 2h druga stała usuwana przez użytkownika) - spalania, pokonanych kilometrów, czas trasy muszą działać niezawodnie i natychmiastowo.
+2. **Brak cięcia fabrycznych wiązek samochodu:** wszystkie sygnały fabryczne pobierane są bezinwazyjnie wewnątrz licznika (piny złączy `T32`/`T32a`, pady diod LED na PCB licznika). Jedynym dodatkowym przewodem spoza licznika jest niezależny EWENTUALNY I DODATKOWY **czujnik podciśnienia serwa hamulcowego**.
 3. **Zachowanie oryginalnej płyty licznika:** fabryczne PCB licznika zostaje w obudowie — obsługuje immobilizer (IMMO3), 4 analogowe wskazówki, przebieg, brzęczyk oraz gateway CAN.
-4. **Bezpieczeństwo i „Fallback Diagnosta” (SKP):** wbudowany tryb awaryjny/przeglądowy wiernie emulujący klasyczny, monochromatyczny czerwony wyświetlacz OEM FIS, aby uniknąć niepotrzebnych pytań podczas przeglądu technicznego.
+4. **OE FALLBACK:** tryb legacy imitujący oryginalny MFA+/FULL FIS 
 5. **Pełna niezależność od karty SIM i abonamentów:** ograniczenia prędkości działają offline na bazie map OpenStreetMap (OSM) na karcie microSD + GPS `ATGM336H`.
 6. **Łatwy rozwój i serwis:** aktualizacje oprogramowania przez **Wi-Fi OTA** (bez wyjmowania licznika z deski) oraz oddzielenie warstwy danych od UI (możliwość rozwijania interfejsu na biurku z symulatorem).
 
@@ -22,7 +22,7 @@ Otwarty zamiennik wyświetlacza FIS/MFA+ dla **VW Passat B5 FL (3BG)** z licznik
 * Ekran w wersji **bez dotyku** (brak warstwy dotykowej = mniejsza grubość, brak zbędnych refleksów za szybką licznika).
 
 ### Motywy wizualne (przełączalne w ustawieniach)
-* **`SKP / OEM Classic` (Fallback Diagnosta):** wierna imitacja fabrycznego czerwono-czarnego FIS-a (tylko standardowe dane MFA i fabryczne piktogramy, brak wskaźników „tuningowych”; możliwość włączenia szybkim skrótem z manetki).
+* **`OEM Classic`:** wierna imitacja fabrycznego czerwono-czarnego FIS-a (tylko standardowe dane MFA i fabryczne piktogramy, brak wskaźników „tuningowych")
 * **`OEM+ B5 FL`:** nowoczesny, czytelny układ dopasowany kolorystycznie do starego wnętrza Passata B5 FL (głęboka czerń + akcenty czerwone, białe i niebieskie).
 * **`Modern Dark` / `Sport`:** alternatywne układy graficzne (m.in. z większym naciskiem na wskaźniki silnika).
 
@@ -32,7 +32,7 @@ Niezależnie od aktualnie wybranego ekranu, krytyczne zdarzenia natychmiast prze
   * **Niskie podciśnienie serwa hamulcowego („UWAGA: PODCIŚNIENIE / TWARDY HAMULEC!”)** — zabezpieczenie przed typową awarią pompy tandemowej / nieszczelnością podciśnienia w TDI PD 8V,
   * Niskie ciśnienie oleju, przegrzanie płynu chłodzącego, poziom płynu hamulcowego / usterka hamulców, brak ładowania.
 * **Ostrzegawcze (żółte/pomarańczowe):**
-  * Niski poziom oleju (`G266`), niski poziom płynu spryskiwaczy, zużyte klocki hamulcowe, rezerwa paliwa, spalona żarówka (jeśli występuje w konfiguracji licznika), ostrzeżenie o gołoledzi (`≤ 4°C`).
+  * Niski poziom oleju (`G266`), niski poziom płynu spryskiwaczy, zużyte klocki hamulcowe, rezerwa paliwa, ostrzeżenie o gołoledzi (`≤ 4°C`).
 * **Informacyjne:**
   * Rzut 2D samochodu z wizualizacją konkretnych otwartych drzwi (LP/PP/LT/PT), bagażnika i maski.
 
@@ -65,7 +65,7 @@ Niezależnie od aktualnie wybranego ekranu, krytyczne zdarzenia natychmiast prze
    * Mini-skaner błędów DTC (odczyt i kasowanie) dla modułów: Silnik (`0x01`), ABS (`0x03`), Climatronic (`0x08`), Licznik (`0x17`), Komfort (`0x46`).
 6. **Ustawienia i Serwis:**
    * **Jasność podświetlenia:** tryb **Auto** (powiązany z jasnością podświetlenia kokpitu `KL58d` / CAN jako punktem odniesienia + konfigurowalna krzywa min/max na dzień i noc) oraz tryb **Ręczny**.
-   * Wybór motywu (w tym `SKP / OEM Classic`).
+   * Wybór motywu (w tym `OEM Classic`).
    * Kalibracja prędkości i spalania, próg alarmu podciśnienia serwa.
    * Sterowanie K-Line (`Auto na ekranach diag` / `Pauza dla VCDS`).
    * **Tryb serwisowy Wi-Fi:** aktualizacja firmware'u (OTA) + bezprzewodowe wgrywanie zaktualizowanych map OSM na kartę SD.
