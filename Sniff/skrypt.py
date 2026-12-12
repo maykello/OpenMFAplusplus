@@ -52,6 +52,24 @@ VAG_DRIVETRAIN_IDS = OrderedDict([
     ("5E0", "Climatronic / AC"),
 ])
 
+# Typowe ID magistrali CAN Comfort (100 kbps) dla VW Passat B5 FL (1C0 959 799 / 3B0 920 829A)
+VAG_COMFORT_IDS = OrderedDict([
+    ("271", "Zaciski zasilania (KL15 / styk S / zaplon)"),
+    ("291", "Centralny zamek / pilot"),
+    ("381", "Drzwi LP (kierowca)"),
+    ("383", "Drzwi PP (pasazer)"),
+    ("385", "Drzwi LT"),
+    ("387", "Drzwi PT"),
+    ("470", "Kombi Comfort (drzwi / klapa / status)"),
+    ("531", "Podswietlenie deski / sciemniacz"),
+    ("571", "Zasilanie / komfort"),
+    ("621", "Oswietlenie wnetrza / zewnetrzne"),
+    ("635", "Podswietlenie / sciemniacz (wariant)"),
+    ("651", "Licznik: czas / dane komfortu"),
+    ("65D", "Licznik: zegar / przebieg / temp."),
+    ("661", "Radio / audio"),
+])
+
 # Wzorzec linii z ramka 11-bit CAN po ATH1 + ATS1 (np. "280 09 20 12 00 40 00 00 11")
 CAN_LINE_RE = re.compile(r"^\s*([0-9A-Fa-f]{3})\s+((?:[0-9A-Fa-f]{2}\s*){1,8})$")
 
@@ -242,6 +260,7 @@ def main() -> None:
     parser.add_argument("--baud", type=int, help="Wymus predkosc, np. 38400 lub 115200", default=None)
     parser.add_argument("--duration", type=float, help="Czas testu ATMA w sekundach (domyslnie 2.5)", default=2.5)
     parser.add_argument("--id-duration", type=float, help="Czas nasluchu na pojedyncze ID w sekundach (domyslnie 1.2)", default=1.2)
+    parser.add_argument("--both", action="store_true", help="Zawsze sprawdz oba CAN (500k i 100k), nawet jesli 500k zadziala")
     args = parser.parse_args()
 
     # Zawsze zapisuj plik w folderze, w ktorym lezy ten skrypt (Sniff/)
@@ -270,6 +289,7 @@ def main() -> None:
             ("ATH1", "Wyswietlanie naglowkow / ID CAN"),
             ("ATAL", "Dlugie ramki"),
             ("ATCAF0", "Surowy format CAN (bez ISO-TP)"),
+            ("ATCSM1", "Cichy nasluch CAN Silent Mode (opcjonalny)"),
             ("ATI", "Wersja adaptera"),
             ("ATRV", "Napiecie akumulatora"),
             ("ATSP6", "Protokol: ISO 15765-4 CAN 11-bit 500 kbps"),
@@ -332,9 +352,55 @@ def main() -> None:
         # Wyczysc filtr AT CRA
         send_cmd(ser, "AT AR", timeout=1.0)
 
-        # Jesli 500k CAN bylo kompletnie puste — zrob szybki test K-Line (OBD auto), zeby potwierdzic komunikacje z autem
-        if not all_detected:
-            logger.log("\n--- 4. Brak ramek na CAN 500 kbps — szybki test K-Line / OBD Auto ---")
+        # Test 3: CAN Comfort 100 kbps (automatycznie jesli 500k bylo puste, albo wymuszone przez --both)
+        comfort_detected = OrderedDict()  # type: Dict[str, List[str]]
+        if not all_detected or args.both:
+            logger.log("\n--- 4. Test CAN Comfort 100 kbps (User1 Protocol B: AT PB C0 05 + ATSPB) ---")
+            r_pb = send_cmd(ser, "AT PB C0 05", timeout=1.5)
+            r_spb = send_cmd(ser, "AT SP B", timeout=1.5)
+            r_dpb = send_cmd(ser, "AT DP", timeout=1.5)
+            logger.log("  AT PB C0 05 -> {}".format(r_pb.replace("\n", " | ")))
+            logger.log("  AT SP B     -> {}".format(r_spb.replace("\n", " | ")))
+            logger.log("  AT DP       -> {}".format(r_dpb.replace("\n", " | ")))
+
+            if "?" in r_pb or "?" in r_spb:
+                logger.log("  UWAGA: Ten adapter ELM327 nie obsluguje komendy AT PB / Protocol B (100 kbps).")
+                logger.log("  Do CAN Comfort 100k potrzebny bedzie Twoj modul MCP2515 + ESP32-S3.")
+            else:
+                comfort_dur = max(args.duration, 4.0)
+                logger.log("  Nasluch ATMA na 100 kbps przez {} s (mozesz w trakcie otworzyc drzwi / pokrecic sciemniaczem)...".format(comfort_dur))
+                c_lines, c_bf = capture_atma(ser, duration=comfort_dur, max_lines=400)
+                c_parsed = parse_can_lines(c_lines)
+                logger.log("  Odebrano linii: {} | Unikalnych ID: {} | BUFFER FULL: {}".format(
+                    len(c_lines), len(c_parsed), "TAK" if c_bf else "NIE"
+                ))
+
+                if c_lines:
+                    logger.log("  Surowe probki z ATMA 100k (max 40 linii):", echo=False)
+                    for ln in c_lines[:40]:
+                        logger.log("    " + ln, echo=False)
+
+                for cid, payloads in c_parsed.items():
+                    comfort_detected.setdefault(cid, []).extend(payloads)
+
+                # Jesli trafil sie BUFFER FULL albo chcemy upewnic sie co do kluczowych ID Comfort
+                if c_bf or not comfort_detected:
+                    logger.log("  Celowany skan ID CAN Comfort (AT CRA <ID>, {} s / ID)...".format(args.id_duration))
+                    for cid, desc in VAG_COMFORT_IDS.items():
+                        cra_resp = send_cmd(ser, "AT CRA " + cid, timeout=1.0)
+                        if "OK" not in cra_resp.upper():
+                            continue
+                        lines, _ = capture_atma(ser, duration=args.id_duration, max_lines=30)
+                        parsed = parse_can_lines(lines)
+                        payloads = parsed.get(cid, [])
+                        if payloads:
+                            comfort_detected.setdefault(cid, []).extend(payloads)
+                            logger.log("  [{}] OK ({} ramek) — {} | {}".format(cid, len(payloads), payloads[0], desc))
+                    send_cmd(ser, "AT AR", timeout=1.0)
+
+        # Jesli ZAROWNO 500k jak i 100k byly puste — szybki test K-Line (OBD auto)
+        if not all_detected and not comfort_detected:
+            logger.log("\n--- 5. Brak ramek CAN (500k i 100k) — szybki test K-Line / OBD Auto ---")
             send_cmd(ser, "ATCAF1", timeout=1.0)
             send_cmd(ser, "ATSP0", timeout=1.0)
             r_0100 = send_cmd(ser, "0100", timeout=6.0)
@@ -343,16 +409,17 @@ def main() -> None:
             logger.log("  ATSP0 + 0100 -> {}".format(r_0100.replace("\n", " | ")))
             logger.log("  ATDP         -> {}".format(r_dp.replace("\n", " | ")))
             logger.log("  010C (RPM)   -> {}".format(r_rpm.replace("\n", " | ")))
-            logger.log("\nWNIOSEK: Na pinach 6/14 OBD nie wykryto ramek CAN 500 kbps.")
+            logger.log("\nWNIOSEK: Na pinach 6/14 OBD nie udalo sie odebrac ramek CAN przez ELM327.")
             logger.log("Mozliwe przyczyny:")
-            logger.log("  1) Na pinach 6/14 jest CAN Comfort (100 kbps) — zwykly ELM327 nie obsluguje 100k w ATSP6.")
-            logger.log("  2) Piny 6/14 nie sa podlaczone do magistrali Drivetrain (uzyj MCP2515 na T32a pin 19/20 i 8/9).")
+            logger.log("  1) Adapter ELM327 to klon bez obslugi 100k / AT PB albo bez transceivera fault-tolerant.")
+            logger.log("  2) Piny 6/14 nie sa podlaczone do magistrali CAN (uzyj MCP2515 na T32a pin 19/20 i 8/9).")
             logger.log("  3) Zaplon byl wylaczony.")
 
         # Podsumowanie koncowe
         logger.log("\n================================================================")
-        logger.log("PODSUMOWANIE WYKRYTYCH ID CAN 500 kbps (lacznie: {})".format(len(all_detected)))
+        logger.log("PODSUMOWANIE WYKRYTYCH ID")
         logger.log("================================================================")
+        logger.log("CAN Drivetrain 500 kbps (wykryto: {}):".format(len(all_detected)))
         if all_detected:
             for cid, payloads in all_detected.items():
                 desc = VAG_DRIVETRAIN_IDS.get(cid, "Nieznane / inne")
@@ -360,7 +427,17 @@ def main() -> None:
                     cid, len(payloads), payloads[0], desc
                 ))
         else:
-            logger.log("  (brak wykrytych ramek CAN 500 kbps)")
+            logger.log("  (brak)")
+
+        logger.log("\nCAN Comfort 100 kbps (wykryto: {}):".format(len(comfort_detected)))
+        if comfort_detected:
+            for cid, payloads in comfort_detected.items():
+                desc = VAG_COMFORT_IDS.get(cid, "Nieznane / inne")
+                logger.log("  ID 0x{}: {:>4} ramek | przyklad: {:<23} | {}".format(
+                    cid, len(payloads), payloads[0], desc
+                ))
+        else:
+            logger.log("  (brak lub nie testowano)")
 
         logger.log("\nZakonczono. Pelny log zapisano w:\n  {}".format(log_path))
 
