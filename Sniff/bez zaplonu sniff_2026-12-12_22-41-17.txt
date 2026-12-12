@@ -1,0 +1,73 @@
+================================================================
+OpenMFA++ — ELM327 USB CAN Sniff (Faza 0)
+Data: 2026-12-12 22:41:20
+Plik logu: D:\Komis\OpenMFAplusplus\Sniff\sniff_2026-12-12_22-41-17.txt
+================================================================
+
+Proba polaczenia: COM3 @ 38400 bps...
+Polaczono! Odpowiedz ATZ: ELM327 v1.4b
+
+--- 1. Inicjalizacja ELM327 ---
+  ATE0     (Wylaczenie echa) -> OK
+  ATL0     (Wylaczenie dodatkowych LF) -> OK
+  ATS1     (Spacje miedzy bajtami) -> OK
+  ATH1     (Wyswietlanie naglowkow / ID CAN) -> OK
+  ATAL     (Dlugie ramki) -> OK
+  ATCAF0   (Surowy format CAN (bez ISO-TP)) -> OK
+  ATCSM1   (Cichy nasluch CAN Silent Mode (opcjonalny)) -> OK
+  ATI      (Wersja adaptera) -> ELM327 v1.4b
+  ATRV     (Napiecie akumulatora) -> 12.2V
+  ATSP6    (Protokol: ISO 15765-4 CAN 11-bit 500 kbps) -> OK
+  ATDP     (Aktywny protokol) -> ISO 15765-4 (CAN 11/500)
+
+--- 2. Test ATMA (CAN 500 kbps — wszystkie ramki, 2.5 s) ---
+  Odebrano linii: 0 | Rozpoznano unikalnych ID: 0 | BUFFER FULL: NIE
+
+--- 3. Celowany skan ID VAG Drivetrain (AT CRA <ID>, 1.2 s / ID) ---
+  [280] --- (brak ramek) — Motor_1 (RPM, pedal gazu, moment, status)
+  [288] --- (brak ramek) — Motor_2 (temp. plynu, tempomat, hamulec)
+  [380] --- (brak ramek) — Motor_3 (pedal, moment, dolot)
+  [480] --- (brak ramek) — Motor_5 (ciagly licznik spalania uL, swiece, Check)
+  [488] --- (brak ramek) — Motor_6 (moment / status ECU)
+  [580] --- (brak ramek) — Motor_7 (rozne / paliwo / olej)
+  [588] --- (brak ramek) — Motor_Flexia / inne ECU
+  [1A0] --- (brak ramek) — Bremse_1 (ABS/ESP, predkosc)
+  [2A0] --- (brak ramek) — Bremse_2 (status hamulcow)
+  [4A0] --- (brak ramek) — Bremse_3 (predkosci 4 kol)
+  [5A0] --- (brak ramek) — Bremse_5 (predkosc pojazdu / ABS)
+  [320] --- (brak ramek) — Kombi_1 (licznik: predkosc, reczny, kontrolki)
+  [420] --- (brak ramek) — Kombi_2 (licznik: poziom paliwa, temp. zewn. / olej)
+  [520] --- (brak ramek) — Kombi_3 (licznik: przebieg, temp. oleju G266, czas)
+  [050] --- (brak ramek) — Airbag_1 (status poduszek)
+  [5E0] --- (brak ramek) — Climatronic / AC
+
+--- 4. Test CAN Comfort 100 kbps (User1 Protocol B: AT PB C0 05 + ATSPB) ---
+  AT PB C0 05 -> OK
+  AT SP B     -> OK
+  AT DP       -> USER1 (CAN 11/100)
+  Nasluch ATMA na 100 kbps przez 4.0 s (mozesz w trakcie otworzyc drzwi / pokrecic sciemniaczem)...
+  Odebrano linii: 0 | Unikalnych ID: 0 | BUFFER FULL: NIE
+  Celowany skan ID CAN Comfort (AT CRA <ID>, 1.2 s / ID)...
+
+--- 5. Brak ramek CAN (500k i 100k) — szybki test K-Line / OBD Auto ---
+  ATSP0 + 0100 -> SEARCHING... | UNABLE TO CONNECT
+  ATDP         -> AUTO
+  010C (RPM)   -> SEARCHING...
+
+WNIOSEK: Na pinach 6/14 OBD nie udalo sie odebrac ramek CAN przez ELM327.
+Mozliwe przyczyny:
+  1) Adapter ELM327 to klon bez obslugi 100k / AT PB albo bez transceivera fault-tolerant.
+  2) Piny 6/14 nie sa podlaczone do magistrali CAN (uzyj MCP2515 na T32a pin 19/20 i 8/9).
+  3) Zaplon byl wylaczony.
+
+================================================================
+PODSUMOWANIE WYKRYTYCH ID
+================================================================
+CAN Drivetrain 500 kbps (wykryto: 0):
+  (brak)
+
+CAN Comfort 100 kbps (wykryto: 0):
+  (brak lub nie testowano)
+
+Zakonczono. Pelny log zapisano w:
+  D:\Komis\OpenMFAplusplus\Sniff\sniff_2026-12-12_22-41-17.txt
