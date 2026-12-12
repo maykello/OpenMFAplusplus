@@ -1,0 +1,82 @@
+{
+  "board": {
+    "3dviewports": [],
+    "design_settings": {},
+    "ipc2581": {},
+    "layer_presets": [],
+    "viewports": []
+  },
+  "boards": [],
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "erc": {
+    "erc_exclusions": [],
+    "meta": {
+      "version": 0
+    },
+    "pin_map": [],
+    "rule_severities": {}
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": [
+      "OpenMFAplusplus"
+    ]
+  },
+  "meta": {
+    "filename": "OpenMFAplusplus.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "bus_width": 12,
+        "clearance": 0.2,
+        "track_width": 0.25
+      }
+    ]
+  },
+  "pcbnew": {
+    "last_paths": {},
+    "page_layout_descr_file": ""
+  },
+  "schematic": {
+    "annotate_start_num": 1,
+    "drawing": {
+      "default_line_thickness": 6.0,
+      "default_text_size": 50.0
+    },
+    "meta": {
+      "version": 1
+    },
+    "net_format_name": "",
+    "ngspice": {},
+    "page_layout_descr_file": "",
+    "plot_directory": ""
+  },
+  "sheets": [
+    [
+      "45f7d62f-e923-5121-aac7-7f256ce46ee6",
+      ""
+    ],
+    [
+      "8e3024b0-7503-570e-a4d7-4fac6fba82bf",
+      "01_Power_Automotive"
+    ],
+    [
+      "ababd846-2e6b-54d8-81e8-8785de465ac3",
+      "02_MCU_Display_SD_GPS"
+    ],
+    [
+      "3c69d3e5-5f39-5ba8-8504-7773a01a985d",
+      "03_CAN_KLine"
+    ],
+    [
+      "d91d5207-6cb0-5905-857c-984f122c42d8",
+      "04_LEDs_MFA_Sensors_I2C"
+    ]
+  ],
+  "text_variables": {}
+}

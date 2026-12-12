@@ -30,12 +30,12 @@ fp-info-cache
 *.lck
 ~*.lck
 *.bck
+*.kicad_prl
 
-# === Mapy OSM i surowe logi sniffingu ===
+# === Mapy OSM ===
 *.osm.pbf
 *.pbf
 osm_tiles/
-Sniff/sniff_*.txt
 
 # === System / Edytory ===
 .DS_Store
