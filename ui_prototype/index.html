@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenMFA++ — HIL Bench &amp; UX/UI Prototyp (320×480 ST7796)</title>
+  <title>OpenMFA++ — Symulator Kokpitu VW Passat B5 FL (3B0 920) + FIS 320×480</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="ambient-night">
   <!-- PASEK NARZĘDZIOWY STANOWISKA HIL -->
   <header class="bench-bar">
     <div class="bench-id">
-      <span class="status-led"></span>
+      <span class="status-led" id="kl15Led"></span>
       <span class="bench-title">OPENMFA++</span>
       <span class="bench-sep">/</span>
-      <span class="bench-sub">HIL UI BENCH • 320×480 ST7796 • 3B0 920</span>
+      <span class="bench-sub">PASSAT B5 FL (3B0 920) • 1.9 TDI ATJ • ST7796 320×480</span>
     </div>
 
     <div class="bench-controls">
@@ -25,60 +25,60 @@
       </div>
 
       <div class="btn-group">
+        <button id="btnViewMode" class="active">KOKPIT 3B0</button>
         <button id="btnAmbient" class="active">NOC (KL58d)</button>
-        <button id="btnScale">SKALA 1.15×</button>
-        <button id="btnBezel" class="active">ZEGARY 3B0</button>
+        <button id="btnIgnition">ZAPŁON / ROZRUCH</button>
+        <button id="btnStaging">TEST WSKAZÓWEK</button>
       </div>
     </div>
   </header>
 
   <main class="bench-grid">
-    <!-- LEWA SEKCJA: LICZNIK 3B0 920 + EKRAN 320x480 + MANETKA -->
+    <!-- LEWA SEKCJA: REALISTYCZNY KOKPIT PASSAT B5 FL + MANETKA MFA -->
     <section class="bench-stage">
-      <div class="cluster-frame" id="clusterShell">
-        <!-- Lewa tarcza: Obrotomierz 1.9 TDI (0..5000 rpm, redline 4500) -->
-        <div class="dial-box dial-rpm" aria-hidden="true">
-          <svg class="dial-svg" id="svgRpmDial" viewBox="0 0 220 220"></svg>
-          <div class="dial-needle-wrap" id="rpmNeedle"><div class="dial-needle"></div></div>
-          <div class="dial-center-cap"></div>
-          <div class="dial-digital" id="dialRpmText">0860</div>
-        </div>
+      <!-- KONTENER KOKPITU (RESPONSYWNIE SKALOWANY LUB ZOOM 1:1 FIS) -->
+      <div class="cockpit-viewport" id="cockpitViewport">
+        <div class="cockpit-canvas" id="cockpitCanvas">
+          <!-- WARSTWA 1: OBUDOWA, CHROMOWANE RINGI, TARCZE I KONTROLKI VAG (SVG 1080x500) -->
+          <svg class="cluster-svg" id="clusterSvg" viewBox="0 0 1080 500" width="1080" height="500" aria-label="Licznik VW Passat B5 FL 3B0 920"></svg>
 
-        <!-- ŚRODEK: WYŚWIETLACZ 320×480 IPS -->
-        <div class="display-bay">
-          <div class="display-bezel" id="screenScaleWrap">
+          <!-- WARSTWA 2: DYNAMICZNE WSKAZÓWKI (4 ANALOGOWE SILNICZKI KROKOWE) -->
+          <div class="needle-pivot needle-rpm" id="needleRpm"><div class="needle-blade big"></div><div class="needle-cap big"></div></div>
+          <div class="needle-pivot needle-spd" id="needleSpd"><div class="needle-blade big"></div><div class="needle-cap big"></div></div>
+          <div class="needle-pivot needle-cool" id="needleCool"><div class="needle-blade small"></div><div class="needle-cap small"></div></div>
+          <div class="needle-pivot needle-fuel" id="needleFuel"><div class="needle-blade small"></div><div class="needle-cap small"></div></div>
+
+          <!-- WARSTWA 3: DWA FABRYCZNE WYŚWIETLACZE LCD W TARCZACH (ZEGAR + PRZEBIEG) -->
+          <div class="sub-lcd sub-lcd-clock" id="subLcdClock">12:45</div>
+          <div class="sub-lcd sub-lcd-odo" id="subLcdOdo">
+            <span class="odo-total" id="odoTotal">284120</span>
+            <span class="odo-trip" id="odoTrip">34.8</span>
+          </div>
+
+          <!-- WARSTWA 4: NASZ WYŚWIETLACZ OPENMFA++ 320x480 W OKNIE FIS -->
+          <div class="fis-cutout" id="fisCutout">
             <div class="lcd-screen theme-oem-plus" id="lcdScreen" role="region" aria-label="Wyświetlacz OpenMFA++ 320x480">
-              <!-- Cała zawartość renderowana per motyw / architektura -->
               <div class="lcd-root" id="lcdRoot"></div>
-
-              <!-- Transientny toast przy zmianie ekranu (jak w oryginalnych zegarach) -->
-              <div class="lcd-screen-toast hidden" id="lcdScreenToast"></div>
-
-              <!-- Pasek postępu długiego przytrzymania -->
               <div class="lcd-hold-bar hidden" id="lcdHoldBar">
-                <div class="lcd-hold-label" id="lcdHoldLabel"></div>
                 <div class="lcd-hold-track"><div class="lcd-hold-fill" id="lcdHoldFill"></div></div>
               </div>
-
-              <!-- Overlay alertów priorytetowych -->
               <div class="lcd-overlay hidden" id="lcdOverlay"></div>
+              <div class="lcd-power-curtain hidden" id="lcdPowerCurtain">
+                <div class="boot-brand">OPENMFA++</div>
+                <div class="boot-sub">3B0 920 • 1.9 TDI PD</div>
+              </div>
             </div>
           </div>
 
-          <div class="display-telemetry">
-            <span>ST7796 IPS 320×480</span>
-            <span id="brightnessMeta">BL_PWM 35% (AUTO)</span>
-            <span id="screenIndexMeta">SCR 1/6 [FIS]</span>
-          </div>
+          <!-- WARSTWA 5: DELIKATNE ODBICIE SZYBKI LICZNIKA -->
+          <div class="cluster-glass-sheen" aria-hidden="true"></div>
         </div>
+      </div>
 
-        <!-- Prawa tarcza: Prędkościomierz (0..260 km/h) -->
-        <div class="dial-box dial-spd" aria-hidden="true">
-          <svg class="dial-svg" id="svgSpdDial" viewBox="0 0 220 220"></svg>
-          <div class="dial-needle-wrap" id="speedNeedle"><div class="dial-needle"></div></div>
-          <div class="dial-center-cap"></div>
-          <div class="dial-digital" id="dialSpeedText">000</div>
-        </div>
+      <div class="stage-meta-strip">
+        <span>3B0 920 829A • 1/2 FIS → 3.5" IPS 320×480</span>
+        <span id="brightnessMeta">KL58d: NOC • BL_PWM 35%</span>
+        <span id="screenIndexMeta">SCR 1/6 [FIS]</span>
       </div>
 
       <!-- PANEL MANETKI MFA (3 PRZYCISKI -> 6 GESTÓW) -->
@@ -102,7 +102,7 @@
               <span class="key-code">RESET [SPACE / ENTER]</span>
               <span class="key-tag">SHORT / 0.90s</span>
             </div>
-            <div class="key-desc">Krótko: OK / MFA 1-2 &nbsp;|&nbsp; Długo: Zeruj / Źródło / DTC</div>
+            <div class="key-desc">Krótko: OK / MFA 1-2 / Wybierz utwór &nbsp;|&nbsp; Długo: Zeruj / DTC</div>
           </button>
 
           <button class="stalk-key" id="btnStalkDown" data-key="DOWN">
@@ -118,18 +118,19 @@
       </div>
     </section>
 
-    <!-- PRAWA SEKCJA: INSPEKTOR VehicleState / SYMULATOR HIL -->
+    <!-- PRAWA SEKCJA: INSPEKTOR HIL / SYMULATOR -->
     <aside class="hil-panel">
       <div class="hil-tabs">
-        <button class="hil-tab active" data-tab="sim">SYMULATOR</button>
-        <button class="hil-tab" data-tab="io">ALERTY / DRZWI</button>
-        <button class="hil-tab" data-tab="ux">MAPA UX</button>
+        <button class="hil-tab active" data-tab="sim">JAZDA</button>
+        <button class="hil-tab" data-tab="fis7">7× FIS + DRZWI</button>
+        <button class="hil-tab" data-tab="dials">TARCZE OE</button>
+        <button class="hil-tab" data-tab="ux">UX</button>
       </div>
 
-      <!-- TAB 1: SYMULATOR VehicleState -->
+      <!-- TAB 1: SYMULATOR JAZDY -->
       <div class="hil-pane active" id="pane-sim">
         <div class="hil-block">
-          <div class="hil-block-head">PRESETY STANU POJAZDU</div>
+          <div class="hil-block-head">PRESETY JAZDY</div>
           <div class="preset-grid">
             <button class="preset-btn" data-scenario="idle">POSTÓJ 860 RPM</button>
             <button class="preset-btn" data-scenario="city">MIASTO 54 KM/H</button>
@@ -140,7 +141,7 @@
           </div>
           <label class="hil-check" style="margin-top:8px;">
             <input type="checkbox" id="chkAutoDrive" />
-            <span>Włącz falowanie sygnałów w tle (CAN / ADC / K-Line)</span>
+            <span>Dynamiczna praca sygnałów (falowanie obrotów / turbo / serwa)</span>
           </label>
         </div>
 
@@ -149,11 +150,11 @@
 
           <div class="sig-row">
             <div class="sig-meta"><span>CAN_SPEED</span><strong id="valSpeed">0 km/h</strong></div>
-            <input type="range" id="rngSpeed" min="0" max="220" step="1" value="0" />
+            <input type="range" id="rngSpeed" min="0" max="260" step="1" value="0" />
           </div>
           <div class="sig-row">
-            <div class="sig-meta"><span>CAN_RPM</span><strong id="valRpm">860 rpm</strong></div>
-            <input type="range" id="rngRpm" min="0" max="5000" step="20" value="860" />
+            <div class="sig-meta"><span>CAN_RPM (1/min)</span><strong id="valRpm">860 rpm</strong></div>
+            <input type="range" id="rngRpm" min="0" max="5500" step="20" value="860" />
           </div>
           <div class="sig-row">
             <div class="sig-meta"><span>ADS1115_SERVO_VAC</span><strong id="valVac">-0.84 bar</strong></div>
@@ -164,12 +165,16 @@
             <input type="range" id="rngBoost" min="-0.10" max="1.80" step="0.02" value="0.05" />
           </div>
           <div class="sig-row">
-            <div class="sig-meta"><span>CAN_COOLANT_REAL</span><strong id="valCoolant">88 °C</strong></div>
-            <input type="range" id="rngCoolant" min="15" max="120" step="1" value="88" />
+            <div class="sig-meta"><span>COOLANT_REAL (wskazówka VW 90°C plateau!)</span><strong id="valCoolant">88 °C</strong></div>
+            <input type="range" id="rngCoolant" min="45" max="130" step="1" value="88" />
+          </div>
+          <div class="sig-row">
+            <div class="sig-meta"><span>FUEL_LEVEL (wskazówka 0–1/1)</span><strong id="valFuel">68 %</strong></div>
+            <input type="range" id="rngFuel" min="0" max="100" step="1" value="68" />
           </div>
           <div class="sig-row">
             <div class="sig-meta"><span>G266_OIL_TEMP</span><strong id="valOil">92 °C</strong></div>
-            <input type="range" id="rngOil" min="15" max="145" step="1" value="92" />
+            <input type="range" id="rngOil" min="20" max="145" step="1" value="92" />
           </div>
           <div class="sig-row">
             <div class="sig-meta"><span>ADS1115_VBAT</span><strong id="valVolt">14.2 V</strong></div>
@@ -194,10 +199,24 @@
         </div>
       </div>
 
-      <!-- TAB 2: ALERTY, KONTROLKI OE, DRZWI -->
-      <div class="hil-pane" id="pane-io">
+      <!-- TAB 2: 7 KONTROLEK ZASŁONIĘTYCH W FIS + DRZWI 2D -->
+      <div class="hil-pane" id="pane-fis7">
         <div class="hil-block">
-          <div class="hil-block-head">CAN COMFORT — DRZWI I KLAPY</div>
+          <div class="hil-block-head">7 KONTROLEK ŚRODKA (PRZENIESIONE DO FIS / PC817)</div>
+          <div class="io-grid-1">
+            <label class="io-toggle io-crit"><input type="checkbox" data-fault="coolantCrit" /><span>1. Płyn chłodzący — przegrzanie / poziom (CZERW.)</span></label>
+            <label class="io-toggle io-warn"><input type="checkbox" data-fault="brakePads" /><span>2. Zużyte klocki hamulcowe (ŻÓŁTY)</span></label>
+            <label class="io-toggle io-warn"><input type="checkbox" data-door="trunk" /><span>3. Otwarta klapa bagażnika (CAN / LED)</span></label>
+            <label class="io-toggle io-warn"><input type="checkbox" data-fault="fuelReserve" /><span>4. Rezerwa paliwa (ŻÓŁTY)</span></label>
+            <label class="io-toggle io-crit"><input type="checkbox" data-fault="oilPressure" /><span>5a. Olej CZERWONY — ciśnienie (STOP)</span></label>
+            <label class="io-toggle io-warn"><input type="checkbox" data-fault="oilLevel" /><span>5b. Olej ŻÓŁTY — poziom / G266</span></label>
+            <label class="io-toggle io-warn"><input type="checkbox" data-fault="washer" /><span>7. Płyn spryskiwaczy (ŻÓŁTY)</span></label>
+          </div>
+          <p class="hil-note">6. Otwarte drzwi sterowane poniżej (osobno LP/PP/LT/PT + maska). Dodatkowy alarm podciśnienia serwa działa automatycznie przy RPM &gt; 500.</p>
+        </div>
+
+        <div class="hil-block">
+          <div class="hil-block-head">6. OTWARTE DRZWI / MASKA (CAN COMFORT)</div>
           <div class="inline-switch">
             <span>NADWOZIE 3BG:</span>
             <button class="sw-btn active" data-body="variant">VARIANT</button>
@@ -205,36 +224,53 @@
           </div>
           <div class="io-grid-2">
             <label class="io-toggle"><input type="checkbox" data-door="hood" /><span>MASKA</span></label>
-            <label class="io-toggle"><input type="checkbox" data-door="trunk" /><span>BAGAŻNIK</span></label>
             <label class="io-toggle"><input type="checkbox" data-door="fl" /><span>DRZWI LP</span></label>
             <label class="io-toggle"><input type="checkbox" data-door="fr" /><span>DRZWI PP</span></label>
             <label class="io-toggle"><input type="checkbox" data-door="rl" /><span>DRZWI LT</span></label>
             <label class="io-toggle"><input type="checkbox" data-door="rr" /><span>DRZWI PT</span></label>
           </div>
         </div>
+      </div>
 
+      <!-- TAB 3: FABRYCZNE KONTROLKI NA TARCZACH BOCZNYCH I ŚRODKU -->
+      <div class="hil-pane" id="pane-dials">
         <div class="hil-block">
-          <div class="hil-block-head">WEJŚCIA KRYTYCZNE (CZERWONY OVERLAY)</div>
-          <div class="io-grid-1">
-            <label class="io-toggle io-crit"><input type="checkbox" data-fault="oilPressure" /><span>LED_OIL_RED — Ciśnienie oleju</span></label>
-            <label class="io-toggle io-crit"><input type="checkbox" data-fault="coolantCrit" /><span>LED_COOLANT — Przegrzanie / poziom</span></label>
-            <label class="io-toggle io-crit"><input type="checkbox" data-fault="brakeFluid" /><span>BRAKE_SYS — Usterka hamulców / płyn</span></label>
+          <div class="hil-block-head">GÓRA LICZNIKA (KIERUNKI + DROGOWE)</div>
+          <div class="io-grid-2">
+            <label class="io-toggle io-green"><input type="checkbox" data-lamp="turnLeft" /><span>KIERUNEK LEWY</span></label>
+            <label class="io-toggle io-green"><input type="checkbox" data-lamp="turnRight" /><span>KIERUNEK PRAWY</span></label>
+            <label class="io-toggle io-blue"><input type="checkbox" data-lamp="highBeam" /><span>ŚWIATŁA DŁUGIE</span></label>
+            <label class="io-toggle io-warn"><input type="checkbox" data-lamp="hazards" /><span>AWARYJNE (L+P)</span></label>
           </div>
-          <p class="hil-note">Alarm podciśnienia serwa aktywuje się automatycznie przy RPM &gt; 500 i ciśnieniu powyżej progu (domyślnie -0.45 bar).</p>
         </div>
 
         <div class="hil-block">
-          <div class="hil-block-head">WEJŚCIA OSTRZEGAWCZE (ŻÓŁTY OVERLAY / PC817)</div>
-          <div class="io-grid-1">
-            <label class="io-toggle io-warn"><input type="checkbox" data-fault="oilLevel" /><span>LED_OIL_YEL / G266 — Niski poziom oleju</span></label>
-            <label class="io-toggle io-warn"><input type="checkbox" data-fault="washer" /><span>LED_WASHER — Płyn spryskiwaczy</span></label>
-            <label class="io-toggle io-warn"><input type="checkbox" data-fault="brakePads" /><span>LED_BRAKE_PAD — Zużyte klocki</span></label>
-            <label class="io-toggle io-warn"><input type="checkbox" data-fault="fuelReserve" /><span>LED_FUEL_RES — Rezerwa paliwa</span></label>
+          <div class="hil-block-head">LEWA TARCZA (OBROTOMIERZ)</div>
+          <div class="io-grid-2">
+            <label class="io-toggle io-green"><input type="checkbox" data-lamp="cruise" /><span>TEMPOMAT</span></label>
+            <label class="io-toggle io-warn"><input type="checkbox" data-lamp="rearFog" /><span>PRZECIWMG. TYŁ</span></label>
+            <label class="io-toggle io-warn"><input type="checkbox" data-lamp="glowPlugs" /><span>ŚWIECE ŻAROWE</span></label>
+            <label class="io-toggle io-green"><input type="checkbox" data-lamp="trailer" /><span>PRZYCZEPA ◄1►</span></label>
+            <label class="io-toggle io-crit"><input type="checkbox" data-lamp="airbag" /><span>AIRBAG</span></label>
+            <label class="io-toggle io-warn"><input type="checkbox" data-lamp="epc" /><span>EPC</span></label>
+          </div>
+        </div>
+
+        <div class="hil-block">
+          <div class="hil-block-head">PRAWA TARCZA (PRĘDKOŚCIOMIERZ)</div>
+          <div class="io-grid-2">
+            <label class="io-toggle io-warn"><input type="checkbox" data-lamp="abs" /><span>ABS</span></label>
+            <label class="io-toggle io-warn"><input type="checkbox" data-lamp="immo" /><span>IMMO (KLUCZ)</span></label>
+            <label class="io-toggle io-crit"><input type="checkbox" data-lamp="brakeSys" /><span>RĘCZNY / (!)</span></label>
+            <label class="io-toggle io-warn"><input type="checkbox" data-lamp="esp" /><span>ESP / ASR</span></label>
+            <label class="io-toggle io-crit"><input type="checkbox" data-lamp="battery" /><span>ŁADOWANIE</span></label>
+            <label class="io-toggle io-warn"><input type="checkbox" data-lamp="checkEngine" /><span>CHECK ENGINE</span></label>
+            <label class="io-toggle io-crit"><input type="checkbox" data-lamp="seatbelt" /><span>PASY</span></label>
           </div>
         </div>
       </div>
 
-      <!-- TAB 3: MAPA UX -->
+      <!-- TAB 4: MAPA UX -->
       <div class="hil-pane" id="pane-ux">
         <div class="hil-block">
           <div class="hil-block-head">MATRYCA 6 GESTÓW MANETKI</div>
@@ -245,10 +281,10 @@
             <tbody>
               <tr><td>UP</td><td>Poprzednia poz. / strona</td><td>W górę / +wartość</td></tr>
               <tr><td>DOWN</td><td>Następna poz. / strona</td><td>W dół / -wartość</td></tr>
-              <tr><td>RESET</td><td>MFA 1-2 / Play / Peak / OK</td><td>Zatwierdź</td></tr>
+              <tr><td>RESET</td><td>MFA 1-2 / Odtwórz / Peak / OK</td><td>Zatwierdź</td></tr>
               <tr><td>LONG UP</td><td>Poprzedni ekran ←</td><td>Wstecz</td></tr>
               <tr><td>LONG DOWN</td><td>Następny ekran →</td><td>Szybki powrót na FIS</td></tr>
-              <tr><td>LONG RESET</td><td>Zeruj / Źródło / DTC Clear</td><td>Skrót OE FALLBACK</td></tr>
+              <tr><td>LONG RESET</td><td>Zeruj / Wróć na utwór / DTC</td><td>Skrót OE FALLBACK</td></tr>
             </tbody>
           </table>
         </div>
@@ -258,7 +294,7 @@
           <div class="jump-list" id="quickScreenJump">
             <button data-screen="0"><span>01</span><strong>FIS / MFA</strong><small>MFA 1/2, OSM, Audio</small></button>
             <button data-screen="1"><span>02</span><strong>MULTI-GAUGE</strong><small>2×2, Boost, Serwo</small></button>
-            <button data-screen="2"><span>03</span><strong>AUDIO</strong><small>Emulator ESP-NOW</small></button>
+            <button data-screen="2"><span>03</span><strong>AUDIO</strong><small>Podgląd listy + wybór</small></button>
             <button data-screen="3"><span>04</span><strong>PERFORMANCE</strong><small>0-100 / 80-120</small></button>
             <button data-screen="4"><span>05</span><strong>DIAGNOSTYKA</strong><small>Bloki ATJ + DTC</small></button>
             <button data-screen="5"><span>06</span><strong>USTAWIENIA</strong><small>Motywy, progi, OTA</small></button>
