@@ -65,7 +65,7 @@
               <div class="lcd-overlay hidden" id="lcdOverlay"></div>
               <div class="lcd-power-curtain hidden" id="lcdPowerCurtain">
                 <div class="boot-brand">OPENMFA++</div>
-                <div class="boot-sub">3B0 920 • 1.9 TDI PD</div>
+                <div class="boot-sub">PASSAT B5 FL</div>
               </div>
             </div>
           </div>
@@ -143,6 +143,18 @@
             <input type="checkbox" id="chkAutoDrive" />
             <span>Dynamiczna praca sygnałów (falowanie obrotów / turbo / serwa)</span>
           </label>
+        </div>
+
+        <div class="hil-block">
+          <div class="hil-block-head">SYMULACJA KONTROLI DROGOWYCH (MOŻNA ŁĄCZYĆ!)</div>
+          <div class="preset-grid">
+            <button class="preset-btn preset-warn" data-road="speedcam">+ FOTORADAR 50 (500m)</button>
+            <button class="preset-btn preset-crit" data-road="redlight">+ RED LIGHT (280m)</button>
+            <button class="preset-btn preset-act" data-road="opp">+ OPP 120 (4.0 km)</button>
+            <button class="preset-btn preset-crit" data-road="combo">COMBO: OPP+RED+RADAR</button>
+          </div>
+          <button class="preset-btn" data-road="clear" style="width:100%;margin-top:5px;text-align:center;">WYŁĄCZ WSZYSTKIE KONTROLE</button>
+          <p class="hil-note">Dwa kanały (ActiveOPP + kolejka kamer) działają jednocześnie. Dystans i średnia OPP liczą się z CAN_SPEED.</p>
         </div>
 
         <div class="hil-block">
@@ -295,7 +307,7 @@
             <button data-screen="0"><span>01</span><strong>FIS / MFA</strong><small>MFA 1/2, OSM, Audio</small></button>
             <button data-screen="1"><span>02</span><strong>MULTI-GAUGE</strong><small>2×2, Boost, Serwo</small></button>
             <button data-screen="2"><span>03</span><strong>AUDIO</strong><small>Podgląd listy + wybór</small></button>
-            <button data-screen="3"><span>04</span><strong>PERFORMANCE</strong><small>0-100 / 80-120</small></button>
+            <button data-screen="3"><span>04</span><strong>MFA++RACE</strong><small>0-100 / 80-120</small></button>
             <button data-screen="4"><span>05</span><strong>DIAGNOSTYKA</strong><small>Bloki ATJ + DTC</small></button>
             <button data-screen="5"><span>06</span><strong>USTAWIENIA</strong><small>Motywy, progi, OTA</small></button>
           </div>

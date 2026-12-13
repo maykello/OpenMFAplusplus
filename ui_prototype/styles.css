@@ -256,6 +256,7 @@ body.ambient-night .needle-blade {
 
 /* --- 2 FABRYCZNE WYŚWIETLACZE LCD (ZEGAR W OBROTOMIERZU + ODO W PRĘDKOŚCIOMIERZU) --- */
 .sub-lcd {
+  --font-mono: "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif;
   position: absolute;
   height: 36px;
   width: 96px;
@@ -487,7 +488,9 @@ body.ambient-day .dial-lit-icon {
 .lcd-screen.theme-oe-fallback {
   background: #080101;
   color: #ff2414;
-  font-family: var(--font-mono);
+  font-family: "Bahnschrift", "Lucida Console", "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 0;
 }
 
 .lcd-screen.theme-oe-fallback::after {
@@ -610,19 +613,19 @@ body.ambient-day .dial-lit-icon {
   letter-spacing: 1px;
 }
 
-.oe-list { display: flex; flex-direction: column; gap: 4px; }
+.oe-list { display: flex; flex-direction: column; gap: 2px; }
 .oe-list-title {
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 1.5px;
   border-bottom: 1px solid #8a120a;
-  padding-bottom: 5px;
-  margin-bottom: 6px;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
 }
 .oe-list-row {
   display: flex;
   justify-content: space-between;
-  padding: 5px 8px;
-  font-size: 14px;
+  padding: 3.5px 7px;
+  font-size: 13px;
   font-weight: 700;
 }
 .oe-list-row.sel {
@@ -678,8 +681,8 @@ body.ambient-day .dial-lit-icon {
   --amber: #f0a018;
   --green: #22c55e;
   --rule-grad: linear-gradient(90deg, rgba(10, 59, 255, 0) 0%, rgba(10, 59, 255, 0.92) 50%, rgba(10, 59, 255, 0) 100%);
-  --font-main: "Segoe UI", system-ui, sans-serif;
-  --font-num: "Cascadia Mono", "Consolas", monospace;
+  --font-main: "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --font-num: "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif;
 }
 
 .lcd-screen.theme-modern-dark {
@@ -693,7 +696,7 @@ body.ambient-day .dial-lit-icon {
   --green: #2dd4bf;
   --rule-grad: linear-gradient(90deg, #23272f 0%, #525b6b 50%, #23272f 100%);
   --font-main: "Segoe UI", system-ui, sans-serif;
-  --font-num: "Segoe UI", system-ui, sans-serif;
+  --font-num: "Bahnschrift", "Segoe UI", system-ui, sans-serif;
 }
 
 .lcd-screen.theme-sport {
@@ -706,8 +709,17 @@ body.ambient-day .dial-lit-icon {
   --amber: #ff9d00;
   --green: #24d15a;
   --rule-grad: linear-gradient(90deg, #ff2a2a 0%, #ff2a2a 32%, #331419 100%);
-  --font-main: "Segoe UI", system-ui, sans-serif;
-  --font-num: "Cascadia Mono", "Consolas", monospace;
+  --font-main: "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --font-num: "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif;
+}
+
+.lcd-screen {
+  --font-mono: "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif;
+  font-feature-settings: "tnum" 1, "zero" 0;
+}
+
+.lcd-screen * {
+  font-feature-settings: "tnum" 1, "zero" 0;
 }
 
 .au-shell {
@@ -799,6 +811,135 @@ body.ambient-day .dial-lit-icon {
   border-bottom: 1px solid #141820; font-size: 11.5px; color: #bcc5d4; flex-shrink: 0;
 }
 
+/* Belka kontroli drogowej (Fotoradar / RedLight / OPP ze średnią prędkością) */
+.au-road-strip {
+  padding: 7px 14px 5px;
+  background: #080b12;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.au-road-strip.state-ok {
+  border-left-color: var(--green);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.au-road-strip.state-warn {
+  border-left-color: var(--amber);
+  background: rgba(240, 160, 24, 0.1);
+}
+
+.au-road-strip.state-crit {
+  border-left-color: var(--red);
+  background: rgba(255, 26, 36, 0.16);
+}
+
+.road-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.road-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.road-title-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.road-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+}
+
+.road-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+.road-right {
+  text-align: right;
+  font-family: var(--font-num);
+  line-height: 1;
+}
+
+.road-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.state-ok .road-val { color: var(--green); }
+.state-crit .road-val { color: var(--red); animation: pulseOpacity 0.8s infinite; }
+
+.road-unit {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--dim);
+  margin-left: 2px;
+}
+
+.road-prog-track {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.road-prog-fill {
+  height: 100%;
+  background: var(--amber);
+}
+
+.state-ok .road-prog-fill { background: var(--green); }
+.state-crit .road-prog-fill { background: var(--red); }
+
+/* Doklejony 1-wierszowy pasek tła (np. aktywne OPP podczas zbliżania do RedLight/Fotoradaru) */
+.au-road-subbar {
+  height: 22px;
+  padding: 0 14px;
+  background: #06090f;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.au-road-subbar.state-crit {
+  border-left-color: var(--red);
+  background: rgba(255, 26, 36, 0.14);
+  color: var(--red);
+}
+
+.au-road-subbar.state-next {
+  border-left-color: var(--amber);
+  color: var(--amber);
+}
+
+.au-road-subbar span.sub-meta {
+  color: var(--dim);
+  font-weight: 600;
+}
+
 /* Circular Marquee (mirroring LVGL LV_LABEL_LONG_SCROLL_CIRCULAR) */
 .mq-box {
   overflow: hidden;
@@ -820,12 +961,61 @@ body.ambient-day .dial-lit-icon {
 }
 
 .au-body { flex: 1; padding: 14px 16px 10px; display: flex; flex-direction: column; overflow: hidden; }
-.au-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 6px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+.au-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
 .theme-sport .au-head { border-bottom: 2px solid var(--red); }
 .au-head-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.4px; color: var(--accent); }
 .theme-sport .au-head-title { font-style: italic; }
 .au-head-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--dim); }
 .au-head-meta.hi { color: var(--amber); font-weight: 700; }
+
+/* Wyraźny pasek zakładek podstron (Multi-Gauge / Performance / Diagnostyka / Błędy) */
+.subtabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+
+.subtab {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--dim);
+  padding: 5px 2px 6px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subtab.on {
+  color: #ffffff;
+  border-bottom-color: var(--accent-deep, var(--accent));
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.theme-oem-plus .subtab.on {
+  background: rgba(10, 59, 255, 0.16);
+}
+
+.theme-sport .subtab.on {
+  background: rgba(255, 42, 42, 0.16);
+}
+
+.subtab-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--amber);
+  margin-left: 3px;
+  vertical-align: middle;
+}
 
 .fis-layout { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 .fis-mem-bar { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; }
@@ -875,9 +1065,10 @@ body.ambient-day .dial-lit-icon {
 .boost-big .unit { font-family: var(--font-mono); font-size: 15px; color: var(--accent); font-weight: 700; }
 
 .scope-wrap { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-.scope-canvas { width: 100%; height: 175px; background: #040507; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: block; }
+.scope-canvas { width: 100%; height: 150px; background: #040507; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: block; }
 
-.audio-view, .perf-view { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.audio-view { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.perf-view { flex: 1; display: flex; flex-direction: column; }
 
 .audio-eq { display: flex; align-items: flex-end; gap: 2.5px; height: 16px; }
 .audio-eq span { width: 3px; background: var(--accent); }
@@ -935,8 +1126,39 @@ body.ambient-day .dial-lit-icon {
   background: rgba(240, 160, 24, 0.14);
 }
 
+.audio-head-folder {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  margin-right: 8px;
+}
+
+.audio-row-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.audio-row-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.audio-row.cursor.pending .audio-row-sub {
+  color: var(--amber);
+}
+
 .audio-row-marker {
-  width: 14px;
+  width: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -950,7 +1172,16 @@ body.ambient-day .dial-lit-icon {
   color: var(--amber);
 }
 
-.perf-hero { text-align: center; padding: 20px 0 16px; border-bottom: 1px solid var(--line); }
+.perf-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
 .perf-status { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.2px; color: var(--dim); margin-bottom: 10px; }
 .perf-status.armed { color: var(--amber); font-weight: 700; }
 .perf-status.running { color: var(--green); font-weight: 700; }
@@ -977,7 +1208,7 @@ body.ambient-day .dial-lit-icon {
 .dtc-entry.ok strong { color: var(--green); }
 
 .set-list { display: flex; flex-direction: column; flex: 1; }
-.set-row { display: flex; justify-content: space-between; align-items: center; padding: 7.5px 8px; border-bottom: 1px solid #141820; font-size: 12px; border-left: 2px solid transparent; }
+.set-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid #141820; font-size: 11.5px; border-left: 2px solid transparent; }
 .set-row.sel { border-left-color: var(--accent-deep, var(--accent)); background: rgba(10, 59, 255, 0.12); }
 .theme-modern-dark .set-row.sel { background: rgba(255, 255, 255, 0.06); }
 .theme-sport .set-row.sel { background: rgba(255, 42, 42, 0.14); }

@@ -35,11 +35,18 @@ Sterowanie odbywa się wyłącznie fabryczną manetką wycieraczek MFA (bez doty
 * `LONG RESET` — zeruj zapamiętane wartości Peak Hold
 * `LONG UP` / `LONG DOWN` — poprzedni / następny ekran
 
-### 3. Audio (Przeglądarka utworów — bez metadanych, same nazwy plików + marquee)
+### 3. Audio (Dwupoziomowa przeglądarka: Foldery → Utwory, bez metadanych)
 * Brak zbędnych informacji o źródle (BT/SD/AUX), ESP-NOW, autorze oraz numeracji `X/Y`.
-* `UP` / `DOWN` — **przewijanie podglądu listy utworów (w przód / w tył) BEZ przerywania aktualnie grającej piosenki** (długie nazwy przewijają się płynnie jako marquee).
-* `RESET` — **zatwierdź i odtwórz** podświetlony utwór z listy.
-* `LONG RESET` — powrót kursorem na aktualnie grający utwór (lub restart od `00:00`, gdy kursor już na nim stoi).
+* Na górze w obu widokach zostaje equalizer i pasek postępu aktualnie grającej piosenki.
+* **Widok utworów (wewnątrz folderu):**
+  * `UP` / `DOWN` — przewija podgląd listy utworów **bez przerywania grającej piosenki** (długie nazwy w marquee).
+  * `RESET` (krótko) — **zatwierdź i odtwórz** podświetlony utwór.
+  * `LONG RESET` (`0.9 s`) — **folder w górę** (przejście do listy 14 folderów).
+* **Widok folderów (14 płyt / folderów):**
+  * Na folderze, z którego aktualnie gra piosenka, widoczna jest ikona nuty oraz **podtytuł z nazwą grającego utworu** (marquee).
+  * `UP` / `DOWN` — przewija listę folderów (wybrany folder ma marquee).
+  * `RESET` (krótko) — **otwórz wybrany folder** (przejście do jego listy utworów bez przerywania muzyki).
+  * `LONG RESET` (`0.9 s`) — skok kursorem na folder z aktualnie grającym utworem.
 * `LONG UP` / `LONG DOWN` — wyjście na poprzedni / następny ekran.
 
 ### 4. Performance (0–100 / 80–120 km/h)

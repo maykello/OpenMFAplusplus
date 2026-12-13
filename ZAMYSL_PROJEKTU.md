@@ -10,65 +10,67 @@ Otwarty zamiennik wyświetlacza FIS/MFA+ dla **VW Passat B5 FL (3BG)** z licznik
 2. **Brak cięcia fabrycznych wiązek samochodu:** wszystkie sygnały fabryczne pobierane są bezinwazyjnie wewnątrz licznika (piny złączy `T32`/`T32a`, pady diod LED na PCB licznika). Jedynym dodatkowym przewodem spoza licznika jest niezależny EWENTUALNY I DODATKOWY **czujnik podciśnienia serwa hamulcowego**.
 3. **Zachowanie oryginalnej płyty licznika:** fabryczne PCB licznika zostaje w obudowie — obsługuje immobilizer (IMMO3), 4 analogowe wskazówki, przebieg, brzęczyk oraz gateway CAN.
 4. **OE FALLBACK:** tryb legacy imitujący oryginalny MFA+/FULL FIS 
-5. **Pełna niezależność od karty SIM i abonamentów:** ograniczenia prędkości działają offline na bazie map OpenStreetMap (OSM) na karcie microSD + GPS `ATGM336H`.
+5. **Pełna niezależność od karty SIM i abonamentów:** ograniczenia prędkości, **fotoradary stacjonarne, kamery RedLight oraz odcinkowe pomiary prędkości (OPP z liczeniem średniej prędkości na żywo)** działają w 100% offline na bazie map OpenStreetMap (OSM) na karcie microSD + GPS `ATGM336H`.
 6. **Łatwy rozwój i serwis:** aktualizacje oprogramowania przez **Wi-Fi OTA** (bez wyjmowania licznika z deski) oraz oddzielenie warstwy danych od UI (możliwość rozwijania interfejsu na biurku z symulatorem).
 
 ---
 
 ## 2. Funkcjonalności i widoki (UI / UX)
 
-### Sterowanie
-* **Oryginalna manetka wycieraczek z przyciskami MFA** (`GÓRA`, `DÓŁ`, `RESET` — krótkie i długie naciśnięcie).
+### Sterowanie (3 przyciski → 6 gestów)
+* **Oryginalna manetka wycieraczek z przyciskami MFA** (`GÓRA`, `DÓŁ`, `RESET` — krótkie i długie naciśnięcie; pełna specyfikacja w `ui_prototype/UX_NAWIGACJA.md`):
+  * Krótkie `GÓRA` / `DÓŁ` — nawigacja wewnątrz ekranu / przełączanie podkart / podgląd listy utworów.
+  * Długie `GÓRA` (`0.45 s`) — poprzedni ekran główny (lub **Wstecz** w podmenu/edycji).
+  * Długie `DÓŁ` (`0.45 s`) — następny ekran główny (lub szybki powrót na główny FIS).
+  * Krótkie `RESET` — akcja główna (MFA 1↔2, zatwierdzenie utworu, Peak Hold, uzbrojenie stopera, OK, wyciszenie alertu).
+  * Długie `RESET` (`0.9 s`) — zerowanie MFA / kasowanie DTC / skrót awaryjny `OE FALLBACK`.
+  * Przy przytrzymaniu u dołu pojawia się sam czysty pasek postępu (bez zbędnych etykiet i wyskakujących nazw ekranów).
 * Ekran w wersji **bez dotyku** (brak warstwy dotykowej = mniejsza grubość, brak zbędnych refleksów za szybką licznika).
+* **Wielojęzyczność (słownik `i18n`):** przełączalny w ustawieniach język interfejsu (**Polski / English** + słownik kodów DTC), oparty o centralną tablicę tłumaczeń (`i18n.h`), łatwy do rozszerzenia o kolejne języki (np. DE).
+* **Czysty język użytkownika:** na ekranie nie wyświetlamy technicznych nazw protokołów i czujników (`CAN`, `KWP1281`, `G266`, `ADS1115`, `ESP-NOW`) — wyłącznie zrozumiałe dla kierowcy parametry.
 
 ### Motywy wizualne (przełączalne w ustawieniach)
-* **`OE FALLBACK`:** wierna imitacja fabrycznego czerwono-czarnego MFA+/FULL FIS-a (tylko standardowe dane MFA i fabryczne piktogramy, brak wskaźników „tuningowych").
-* **`OEM+ B5 FL`:** nowoczesny, czytelny układ dopasowany kolorystycznie do starego wnętrza Passata B5 FL (głęboka czerń + akcenty czerwone, białe i niebieskie).
-* **`Modern Dark` / `Sport`:** alternatywne układy graficzne (m.in. z większym naciskiem na wskaźniki silnika).
+* **`OE FALLBACK`:** autentyczny, osobny 3-strefowy układ fabrycznego czerwono-czarnego VDO Full FIS (góra: tytuł audio / piktogramy ostrzegawcze / OPP; środek: pojedynczy duży odczyt klasycznego MFA z ramką pamięci `1`/`2` lub tekstowe menu z odwróconym podświetleniem; dół: duża temperatura zewnętrzna, bez zegara).
+* **`OEM+ B5 FL`:** nowoczesny, minimalistyczny układ na czystej czerni `#000000` dopasowany do oryginalnego podświetlenia Passata B5 FL — diody **465–470 nm VW Indigo Blue (`#0A3BFF` / `#2E6BFF`)** + **625–630 nm VW Super Red (`#FF1A24`)**, z możliwością dostrojenia **temperatury barwowej (`-5..+5`, 5500K–7500K)** pod konkretny egzemplarz panelu IPS.
+* **`Modern Dark` / `Sport`:** alternatywne motywy (surowy srebrno-biały minimalizm oraz wariant sportowy z czerwonymi akcentami i 20-segmentowymi bargrafami).
 
-### System alertów priorytetowych (Overlay)
-Niezależnie od aktualnie wybranego ekranu, krytyczne zdarzenia natychmiast przerywają widok i wyświetlają czytelny komunikat:
-* **Krytyczne (czerwone):**
-  * **Niskie podciśnienie serwa hamulcowego („UWAGA: PODCIŚNIENIE / TWARDY HAMULEC!”)** — zabezpieczenie przed typową awarią pompy tandemowej / nieszczelnością podciśnienia w TDI PD 8V,
-  * Niskie ciśnienie oleju, przegrzanie płynu chłodzącego, poziom płynu hamulcowego / usterka hamulców, brak ładowania.
-* **Ostrzegawcze (żółte/pomarańczowe):**
-  * Niski poziom oleju (`G266`), niski poziom płynu spryskiwaczy, zużyte klocki hamulcowe, rezerwa paliwa, ostrzeżenie o gołoledzi (`≤ 4°C`).
-* **Informacyjne:**
-  * Rzut 2D samochodu z wizualizacją konkretnych otwartych drzwi (LP/PP/LT/PT), bagażnika i maski.
+### System alertów priorytetowych i kontroli drogowych
+Niezależnie od aktualnie wybranego ekranu, zdarzenia obsługiwane są według priorytetów (z oryginalnymi wektorowymi piktogramami VAG dla 7 przeniesionych kontrolek środka):
+* **Krytyczne (czerwone Overlay):**
+  * **Niskie podciśnienie serwa hamulcowego („UWAGA: PODCIŚNIENIE / TWARDY HAMULEC”)** — zabezpieczenie przed typową awarią pompy tandemowej / nieszczelnością podciśnienia w TDI PD 8V,
+  * Niskie ciśnienie oleju (czerwona konewka), przegrzanie / brak płynu chłodzącego, usterka hamulców.
+  * Krótkie `RESET` wycisza planszę na 15 s, zostawiając pulsującą czerwoną ikonę w górnym pasku.
+* **Ostrzegawcze (żółte Overlay → deterministyczne ikony na górnym pasku):**
+  * Niski poziom oleju, płyn spryskiwaczy, zużyte klocki hamulcowe, rezerwa paliwa, ostrzeżenie o gołoledzi (`≤ 4°C`).
+  * Po zamknięciu planszy przez `RESET` w górnym pasku pozostają **wyłącznie deterministyczne ikony VAG** (bez tekstowych dopisków).
+* **Informacyjne i drogowe (Offline OSM + GPS):**
+  * Rzut 2D Passata B5 FL (**Variant** lub **Sedan**, przełączalne w ustawieniach) z wizualizacją konkretnych otwartych drzwi (LP/PP/LT/PT), klapy bagażnika i maski.
+  * **Fotoradary stacjonarne i kamery RedLight:** nieinwazyjna belka pod górnym paskiem z ikoną, limitem i odliczaniem dystansu (czerwony puls przy przekroczeniu limitu).
+  * **Odcinkowy Pomiar Prędkości (OPP):** belka z **bieżącą średnią prędkością na odcinku** (zielona w limicie / czerwona przy przekroczeniu), limitem i paskiem dystansu do bramki końcowej; przy nakładaniu się z RedLight/fotoradarem OPP spada do cienkiego paska tła i liczy średnią bez przerwy.
 
-### Ekrany / Widoki
+### Ekrany / Widoki (6 głównych ekranów)
 1. **Główny FIS (MFA 1 & MFA 2):**
-   * **Górny pasek:** godzina, temp. zewnętrzna, aktualny **znak ograniczenia prędkości (OSM)**, skrócony pasek **utworu z emulatora zmieniarki**.
+   * **Górny pasek:** duża temperatura zewnętrzna (bez godziny — zegar zostaje w lewej tarczy licznika), strefa deterministycznych ikon ostrzegawczych, aktualny **znak ograniczenia prędkości (OSM)**; pod spodem pasek aktualnie grającego utworu (z płynnym marquee) lub aktywna belka kontroli drogowej.
    * **Środek (przełączany manetką):** spalanie chwilowe (`l/h` na postoju, `l/100km` w ruchu), spalanie średnie, zasięg na baku, dystans, czas jazdy, średnia prędkość, prędkość cyfrowa, temperatura oleju.
+   * **Dolna czwórka podglądu:** `Olej`, `Temp. płynu`, `Zasięg`, `Prędkość`.
    * **Dwie niezależne pamięci jak w OE:**
-     * **MFA 1 (Trip):** zeruje się automatycznie po >2 h wyłączonego zapłonu (czas postoju liczony z zewnętrznego RTC `DS3231`) lub ręcznie (długi `RESET`).
-     * **MFA 2 (Stała):** przechowywana trwale w NVS/Flash (bezpieczny zapis przy wyłączaniu zapłonu), zerowana wyłącznie ręcznie przez użytkownika.
-2. **Multi-Gauge (Parametry live):**
-   * Rzeczywista temperatura płynu chłodzącego (bez fabrycznego „przyklejania” wskazówki do 90°C),
-   * Temperatura i poziom oleju (z czujnika `G266`),
-   * **Podciśnienie serwa hamulcowego** (w barach / wykres słupkowy + status OK/UWAGA),
-   * Napięcie akumulatora / ładowania,
-   * Ciśnienie doładowania turbo (z K-Line, gdy aktywny widok — ~3–5 Hz z wygładzaniem w UI, po 2–3 s inicjalizacji KWP1281).
-3. **Audio (Emulator zmieniarki):**
-   * Pełny widok aktualnego utworu, artysty, czasu trwania i źródła.
-   * Sterowanie emulatorem zmieniarki (Next / Prev / Play-Pause) bezpośrednio z manetki MFA.
-4. **Performance (0–100 km/h, 80–120 km/h):**
-   * Pomiar oparty o **prędkość licznikową z magistrali CAN** (powtarzalna, bez dryftu taniego GPS).
-   * Konfigurowalny współczynnik kalibracji prędkości (np. `-4%` pod rozmiar kół/opon).
-   * Zapis najlepszych czasów i historii przejazdów w pamięci nieulotnej / na karcie SD.
-5. **Diagnostyka TDI PD (K-Line / KWP1281):**
-   * Podgląd kluczowych bloków pomiarowych EDC15P+ na żywo:
-     * **Blok 011:** ciśnienie doładowania (zadane vs rzeczywiste) + wysterowanie zaworu N75,
-     * **Blok 013 / 023:** korekcje dawek 4 pompowtryskiwaczy + BIP-y,
-     * **Blok 004:** kąt synchronizacji rozrządu,
-     * **Blok 003 / 007:** przepływomierz (MAF), EGR, temp. paliwa i powietrza w dolocie (IAT).
-   * Mini-skaner błędów DTC w natywnym protokole VAG **`KWP1281`** (`0x07` odczyt / `0x05` kasowanie + polski słownik kodów VAG na SD/Flash — działa w pełni na `ATJ` mimo braku pełnego generic OBD-II) dla modułów: Silnik (`0x01`), ABS (`0x03`), Climatronic (`0x08`), Licznik (`0x17`), Komfort (`0x46`).
-6. **Ustawienia i Serwis:**
-   * **Jasność podświetlenia:** tryb **Auto** (powiązany z jasnością podświetlenia kokpitu `KL58d` / CAN jako punktem odniesienia + konfigurowalna krzywa min/max na dzień i noc) oraz tryb **Ręczny**.
-   * Wybór motywu (w tym `OE FALLBACK`).
-   * Kalibracja prędkości i spalania, próg alarmu podciśnienia serwa.
-   * Sterowanie K-Line (`Auto na ekranach diag` / `Pauza dla VCDS`).
-   * **Tryb serwisowy Wi-Fi:** aktualizacja firmware'u (OTA) + bezprzewodowe wgrywanie zaktualizowanych map OSM na kartę SD.
+     * **MFA 1 (Trip):** zeruje się automatycznie po >2 h wyłączonego zapłonu (czas postoju z `DS3231`) lub ręcznie (długi `RESET`).
+     * **MFA 2 (Stała):** przechowywana trwale w NVS/Flash, zerowana wyłącznie ręcznie.
+2. **Parametry (Multi-Gauge — 3 podkarty: `SILNIK | TURBO | SERWO`):**
+   * **Silnik:** rzeczywista temperatura płynu chłodzącego (bez fabrycznego „przyklejania” wskazówki do 90°C), temperatura i poziom oleju, podciśnienie serwa hamulcowego, napięcie akumulatora (+ tryb `Peak Hold`).
+   * **Turbo:** ciśnienie doładowania na żywo + wysterowanie N75.
+   * **Serwo:** live oscyloskop podciśnienia serwa hamulcowego z linią progu alarmowego.
+3. **Audio (Dwupoziomowa przeglądarka: Foldery → Utwory, bez metadanych):**
+   * U góry w obu widokach zostaje equalizer i pasek postępu aktualnie grającego utworu; cała reszta ekranu to lista nazw (bez autora, bez źródeł BT/SD/AUX i bez licznika `X/Y`, z płynnym marquee długich nazw).
+   * **Widok utworów:** 7-wierszowa lista plików `.mp3` w otwartym folderze; `GÓRA` / `DÓŁ` przewija podgląd **bez przerywania muzyki**, krótkie `RESET` zatwierdza i odtwarza, a **długie `RESET` wychodzi poziom wyżej (lista 14 folderów)**.
+   * **Widok folderów:** 14 folderów/płyt; wybrany folder ma marquee, a folder z aktualnie grającą piosenką wyświetla **podtytuł z nazwą grającego utworu**; krótkie `RESET` wchodzi w wybrany folder (nadal bez przerywania muzyki aż do wyboru utworu).
+4. **`MFA++RACE` (3 podkarty: `0–100 | 80–120 | HISTORIA`):**
+   * Stoper przyspieszenia oparty o kalibrowaną prędkość z CAN + zapis rekordów i historii przejazdów w NVS/SD.
+5. **Diagnostyka (5 podkart: `TURBO | WTRYSK | ROZRZ. | DOLOT | BŁĘDY`):**
+   * Podgląd parametrów silnika TDI PD na żywo (doładowanie zadane/rzeczywiste + N75, korekcje 4 pompowtryskiwaczy + BIP, kąt synchronizacji rozrządu, przepływomierz + EGR + temp. paliwa/dolotu).
+   * Skaner błędów (natywny `KWP1281` `0x07`/`0x05`, słownik PL/EN) z zakładkami modułów (`SILNIK`, `ABS`, `KLIMA`, `LICZNIK`, `KOMFORT`) i znacznikami aktywnych błędów.
+6. **Ustawienia:**
+   * Motyw wizualny (w tym `OE FALLBACK`), **Język (`POLSKI` / `ENGLISH`)**, Nadwozie 2D (`Variant` / `Sedan`), Jasność (`Auto KL58d` / `Ręczna`), **Temp. barwowa (`-5..+5`, 5500K–7500K)**, Próg alarmu serwa, Kalibracja prędkości, Diagnostyka (`Auto` / `Pauza VCDS`), **Aktualizacja Wi-Fi (OTA + mapy OSM)**.
 
 ---
 
@@ -132,35 +134,43 @@ W Passacie B5 FL diagnostyka OBD/VAG odbywa się wyłącznie po **K-Line**, nato
 
 Ponieważ oba urządzenia pracują na **ESP32-S3**, komunikacja będzie realizowana bezprzewodowo przez **ESP-NOW**:
 * **Zalety:** zero dodatkowych kabli między radiem a licznikiem, brak parowania jak w Bluetooth, czas reakcji ~2–5 ms, minimalne zużycie RAM-u, a moduł BLE pozostaje wolny na przyszłe funkcje.
-* **Wspólny protokół:** współdzielony plik nagłówkowy `changer_protocol.h` z prostymi, wersjonowanymi strukturami binarnymi:
-  * **Emulator → OpenMFA++:** status połączenia, źródło (`BT` / `SD` / `AUX`), stan (`PLAY` / `PAUSE`), tytuł, wykonawca, czas utworu (`elapsed` / `total`), numer ścieżki.
-  * **OpenMFA++ → Emulator:** komendy z manetki MFA (`NEXT`, `PREV`, `PLAY_PAUSE`, `SOURCE_NEXT`).
+* **Wspólny protokół:** współdzielony plik nagłówkowy `changer_protocol.h` z prostymi, wersjonowanymi strukturami binarnymi pod przeglądarkę utworów (14 płyt × 99 plików `.mp3`, bez metadanych artysty):
+  * **Emulator → OpenMFA++:** status połączenia, nazwa aktualnie odtwarzanego pliku `.mp3`, czas utworu (`elapsed` / `total`) oraz okno 7 sąsiednich nazw plików wokół kursora podglądu (`preview_window[7]`).
+  * **OpenMFA++ → Emulator:** komendy z manetki MFA (`PREVIEW_PREV`, `PREVIEW_NEXT`, `PLAY_PREVIEW`, `RESTART_CURRENT`).
 
 ---
 
-## 6. Offline ograniczenia prędkości z OpenStreetMap (Europa)
+## 6. Offline ograniczenia prędkości, fotoradary, RedLight i OPP (OpenStreetMap)
 
 Brak karty SIM i brak zależności od telefonu dzięki własnej, lekkiej bazie kafelkowej na karcie microSD:
 
 1. **Generator map na PC (skrypt Python w tym repozytorium):**
    * Pobiera darmowe pliki `.osm.pbf` z Geofabrik (np. Polska + wybrane kraje / cała Europa).
-   * Wyciąga wyłącznie drogi z tagiem `maxspeed` oraz uzupełnia brakujące limity domyślnymi wartościami kraju wg klasy drogi (`motorway`, `trunk`, `primary`, `residential` itd.).
-   * Upraszcza geometrię (np. algorytm Douglas-Peucker) i dzieli drogi na kompaktowe **binarne kafelki geograficzne** (np. siatka `0.05° × 0.05°`) ułożone w podkatalogach (np. `/osm/<lat>/<lon>.bin`), żeby nie zamulać systemu plików FAT32 przy mapie całej Europy.
+   * Wyciąga:
+     * drogi z tagiem `maxspeed` (z uzupełnianiem domyślnych limitów kraju wg klasy drogi), flagą `oneway` oraz opcjonalnym `opp_id` i kilometrażem odcinka,
+     * **fotoradary stacjonarne** (`highway=speed_camera` + `maxspeed` + azymut `direction` wyliczany z geometrii drogi, jeśli brak w tagu),
+     * **kamery przejazdu na czerwonym świetle — RedLight** (`enforcement=red_light` / `enforcement=traffic_signals`),
+     * **odcinkowe pomiary prędkości — OPP** (relacje `type=enforcement` + `enforcement=average_speed` wraz z bramkami `device`/`from`/`to` i odcinkami `section`).
+   * Obsługuje opcjonalny lokalny plik nadpisań **`custom_cameras.csv`** (np. do ręcznego dopisania świeżo uruchomionych skrzyżowań RedLight lub nowych odcinków OPP przed aktualizacją OSM).
+   * Upraszcza geometrię (Douglas-Peucker) i pakuje drogi oraz punkty/odcinki kontroli w kompaktowe **binarne kafelki geograficzne** (`/osm/<lat>/<lon>.bin`), żeby nie zamulać FAT32.
    * Gotową paczkę kopiuje się na kartę microSD lub wgrywa przez tryb Wi-Fi.
-2. **Wyszukiwanie na ESP32-S3:**
-   * Na podstawie pozycji `(lat, lon)` z `ATGM336H` otwierany jest wyłącznie bieżący kafelek (i buforowany w PSRAM).
-   * Dopasowanie do najbliższego odcinka drogi z uwzględnieniem **kierunku jazdy (`heading`)**, aby unikać łapania ograniczeń z wiaduktów i dróg równoległych.
-   * Wygładzanie/histereza, żeby znak nie „migał” na skrzyżowaniach.
+2. **Map Matching i logika wielozdarzeniowa na ESP32-S3 (GPS `ATGM336H` + CAN 50 Hz):**
+   * **Dopasowanie do właściwej drogi (Scoring):** ocena odcinków z buforowanego kafelka (`< 25 m`) na bazie: (a) odległości prostopadłej, (b) zgodności azymutu `heading` z kierunkiem drogi (odrzuca wiadukty ~90° i przeciwną nitkę `oneway` ~180°), (c) histerezy ciągłości („lepkość” bieżącej drogi chroniąca przed przeskokiem na drogę serwisową).
+   * **Detekcja kamer punktowych przed autem:** dodatni iloczyn skalarny wektora `GPS → Kamera` z kierunkiem jazdy (`< ±35°`), odległość od dopasowanej polilinii `< 15 m` oraz zgodność azymutu kamery (`±45°`); natychmiastowe wygaszenie po minięciu lub skręcie w bok.
+   * **Dwa niezależne kanały w `VehicleState` (`ActiveOPP` + `UpcomingCameras[]`):**
+     * Aktywny OPP działa w tle bez przerywania liczenia średniej; gdy podczas OPP zbliżamy się do **RedLight** lub **fotoradaru**, główna belka pokazuje pilne zdarzenie punktowe, a bezpośrednio pod nią cienki pasek tła wyświetla bieżącą średnią prędkość i dystans OPP (po minięciu punktu belka wraca do pełnego widoku OPP).
+   * **Tunelowe liczenie OPP z prędkości CAN:** po wykryciu wjazdu przez bramkę startową (`< 30 m`, zgodny azymut) dystans całkujemy z kalibrowanej prędkości CAN (`50 Hz`, $\Delta s = v_{\text{CAN}} \cdot \Delta t$) z korekcją GPS pod otwartym niebem — dzięki temu **OPP działa bezbłędnie także w tunelach** (gdzie GPS traci zasięg).
+   * **Zakończenie / anulowanie OPP:** (1) przejazd przez bramkę końcową lub `remDist <= 0`, (2) zjazd z trasy (ważny fix GPS poza korytarzem `opp_id` `> 40 m` przez `~8 s`), (3) zawrócenie (`Δheading > 135°` i oddalanie przez `> 5 s`).
 
 ---
 
 ## 7. Stack programistyczny i architektura oprogramowania
 
 ### Narzędzia i biblioteki
-* **IDE / Build:** **PlatformIO** z najnowszą platformą **`pioarduino`** (`Arduino-ESP32 3.x` oparte na najnowszym `ESP-IDF 5.x`) — łączy wygodę PlatformIO/Arduino z natywnym dostępem do nowoczesnych sterowników ESP-IDF (`esp_lcd` z DMA, RMT, FreeRTOS, ESP-NOW, OTA).
-* **Grafika / UI:** **LVGL 9.x** + sterownik `esp_lcd` (SPI z DMA i *partial renderingiem* dla płynnych 30–60 FPS na `320×480`).
-* **Projektowanie ekranów:** **EEZ Studio** (darmowe, open-source, generuje czysty kod LVGL).
-* **Narzędzia PC:** **Python 3** (generator map OSM → kafelki binarne + opcjonalny generator danych symulatora).
+* **IDE / Build:** **PlatformIO** z platformą **`pioarduino`** (`Arduino-ESP32 3.x` oparte na `ESP-IDF 5.x`) — łączy wygodę PlatformIO z natywnym dostępem do sterowników ESP-IDF (`esp_lcd` z DMA, RMT, FreeRTOS, ESP-NOW, OTA).
+* **Grafika / UI:** **LVGL 9.x** + sterownik `esp_lcd` (SPI z DMA i *partial renderingiem* dla płynnych 30–60 FPS na `320×480`), maski alfa A8 wygenerowane z wektorowych ikonek VAG, natywny marquee (`LV_LABEL_LONG_SCROLL_CIRCULAR`) oraz moduł wielojęzyczności **`i18n.h` (`PL` / `EN`)**.
+* **Prototypowanie UX/UI:** interaktywny symulator kokpitu `3B0 920` + `320×480` w katalogu `ui_prototype/` (zgodny 1:1 z docelowym układem LVGL 9).
+* **Narzędzia PC:** **Python 3** (generator kafelków OSM + fotoradary/RedLight/OPP, konwerter SVG → maski A8 LVGL, analizator logów CAN).
 
 ### Podział architektury (FreeRTOS — 2 rdzenie)
 ```text
@@ -205,12 +215,27 @@ Dzięki odseparowaniu `VehicleState` od UI możemy uruchomić na ESP32 (na biurk
 
 ---
 
-## 9. Plan etapów (Roadmapa)
+## 9. Aktualny plan rozwoju (Roadmapa)
 
-* **Faza 0 — Weryfikacja i schemat:** przymiarka ekranu w liczniku-dawcy, inwentaryzacja kontrolek, schemat elektryczny w KiCad, zgranie logów CAN z auta.
-* **Faza 1 — Szkielet projektu i UI na biurku:** konfiguracja PlatformIO (`pioarduino`) + LVGL 9 + ST7796 DMA + `VehicleState` + symulator biurkowy + podstawowe ekrany (MFA 1/2, Multi-Gauge, alerty, motyw `OE FALLBACK`).
-* **Faza 2 — Integracja fizycznych sygnałów:** CAN 500k + CAN 100k, dekoder `G266` (olej), `MCP23017` (kontrolki LED OE), `ADS1115` (czujnik podciśnienia serwa + alarm twardego hamulca), manetka MFA.
-* **Faza 3 — K-Line i Performance:** implementacja KWP1281 (bloki EDC15P+ + skaner DTC + detekcja VCDS) oraz stoper 0–100 / 80–120 z kalibracją.
-* **Faza 4 — Emulator zmieniarki:** wspólny protokół ESP-NOW, ekran Audio, sterowanie muzyką z manetki.
-* **Faza 5 — Offline ograniczenia prędkości (OSM):** skrypt Pythona do generowania kafelków z `.osm.pbf`, obsługa `ATGM336H` + microSD + dopasowanie z uwzględnieniem kierunku jazdy.
-* **Faza 6 — Zasilanie automotive i montaż:** układ zasilania z samopodtrzymaniem na `EN` (`KL30`/`KL15`/`POWER_HOLD`) + RTC `DS3231` + opcjonalne wybudzanie z `CANH` Comfort, auto-jasność PWM (`KL58d`/CAN), OTA przez Wi-Fi, testy drogowe, elementy mocujące z ASA/ABS i (opcjonalnie) zamówienie finalnej płytki PCB z KiCada.
+> Legenda: `[x]` ukończone • `[~]` w toku / czeka na testy w aucie • `[ ]` do realizacji
+
+* **[~] Faza 0 — Hardware, schemat i sniff CAN:**
+  * `[x]` Kompletny 5-arkuszowy schemat elektryczny w KiCad 10 (`hardware/`, 0 błędów ERC).
+  * `[x]` Gotowy firmware sniffera CAN `MCP2515` (`Sniff/esp32_can_sniffer/`, `500k`/`100k`, `LISTEN_ONLY`).
+  * `[ ]` Przymiarka mechaniczna ekranu w liczniku-dawcy `3B0 920` i inwentaryzacja padów LED.
+  * `[ ]` Zgranie logów CAN Drivetrain (`500k`, w tym tempomat `0x288`) i CAN Comfort (`100k`) bezpośrednio za licznikiem + korekta schematu pod wyniki sniffa.
+* **[x] Faza 1A — Projekt UX/UI i symulator kokpitu (`ui_prototype/`):**
+  * `[x]` Mapa 6 gestów manetki MFA (`UX_NAWIGACJA.md`), 6 ekranów (`FIS`, `Parametry`, `Audio`, `MFA++RACE`, `Diagnostyka`, `Ustawienia`), 4 motywy (w tym autentyczny 3-strefowy `OE FALLBACK` i `OEM+ B5 FL` 465–470 nm z kalibracją barwy).
+  * `[x]` 7 oryginalnych ikonek VAG, rzut 2D `Variant`/`Sedan`, dwukanałowe alerty drogowe (`OPP` + `RedLight`/`Fotoradar`), słownik **`i18n` (`PL` / `EN`)**.
+* **[ ] Faza 1B — Docelowy firmware `firmware/` (LVGL 9 na biurku):**
+  * Konfiguracja PlatformIO (`pioarduino`) + LVGL 9 + `esp_lcd` ST7796 DMA + `VehicleState` + `i18n.h` + symulator biurkowy + przeniesienie 1:1 zatwierdzonego UI (z automatyczną konwersją ikonek VAG SVG → maski A8).
+* **[ ] Faza 2 — Integracja fizycznych sygnałów (po wynikach sniffa):**
+  * Dekoder CAN `500k` + `100k` (w tym tempomat `0x288`, jeśli Bajt 4 dostępny), `G266` (olej), `MCP23017` (7 diod LED OE + manetka MFA), `ADS1115` (podciśnienie serwa + alarm twardego hamulca + VBAT).
+* **[ ] Faza 3 — K-Line i `MFA++RACE`:**
+  * Implementacja `KWP1281` (bloki pomiarowe EDC15P+ + skaner DTC ze słownikiem `PL`/`EN` + pauza pod VCDS) oraz stoper `0–100` / `80–120` z zapisem historii w NVS/SD.
+* **[ ] Faza 4 — Emulator zmieniarki (ESP-NOW):**
+  * Wspólny protokół `changer_protocol.h` pod 7-wierszową przeglądarkę `.mp3` (podgląd bez przerywania + zatwierdzanie `RESET`, obsługa 14 płyt × 99 utworów).
+* **[ ] Faza 5 — Offline mapy, fotoradary, RedLight i OPP (OSM):**
+  * Generator kafelków binarnych w Pythonie (`.osm.pbf` + `custom_cameras.csv`), obsługa GPS `ATGM336H` + microSD, lekki Map Matching na ESP32-S3, dwukanałowa kolejka kamer oraz tunelowy kalkulator średniej prędkości OPP z CAN 50 Hz.
+* **[ ] Faza 6 — Zasilanie automotive, OTA i montaż w aucie:**
+  * Układ samopodtrzymania na `EN` (`KL30`/`KL15`/`POWER_HOLD`) + RTC `DS3231` + opcjonalne wybudzanie z `CANH` Comfort, auto-jasność PWM (`KL58d`), serwis Wi-Fi (OTA + wgrywanie map), testy drogowe, mocowanie z ASA/ABS i (opcjonalnie) finalna płytka carrier PCB z KiCada.

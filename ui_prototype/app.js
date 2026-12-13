@@ -88,10 +88,36 @@
         `;
       case 'music':
         return `<path d="M9 18V5l10-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/>`;
+      case 'folder':
+        return `<path d="M3 6.5h6l2 2h10v10.5H3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="miter"/>`;
       case 'wifi':
         return `<path d="M3 9a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 17a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/>`;
       case 'diag':
         return `<rect x="3" y="6" width="18" height="12" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="7" y1="10" x2="7" y2="14" stroke="currentColor" stroke-width="2"/><line x1="11" y1="10" x2="11" y2="14" stroke="currentColor" stroke-width="2"/><line x1="15" y1="10" x2="18" y2="10" stroke="currentColor" stroke-width="2"/><line x1="15" y1="14" x2="18" y2="14" stroke="currentColor" stroke-width="2"/>`;
+      case 'camera': // Fotoradar stacjonarny (skrzynka na słupku + obiektyw)
+        return `
+          <rect x="6" y="3.5" width="12" height="12.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.9"/>
+          <circle cx="12" cy="8.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="12" cy="13.2" r="1" fill="currentColor"/>
+          <line x1="12" y1="16" x2="12" y2="21.5" stroke="currentColor" stroke-width="2.2"/>
+          <line x1="8.5" y1="21.5" x2="15.5" y2="21.5" stroke="currentColor" stroke-width="1.8"/>
+        `;
+      case 'redlight': // Kamera RedLight (sygnalizator z zapalonym górnym czerwonym światłem)
+        return `
+          <rect x="7.5" y="2.5" width="9" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+          <circle cx="12" cy="6.8" r="2.2" fill="#ff1a24"/>
+          <circle cx="12" cy="12" r="1.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.55"/>
+          <circle cx="12" cy="17.2" r="1.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.55"/>
+        `;
+      case 'opp': // Odcinkowy Pomiar Prędkości (bramka A -> B)
+        return `
+          <line x1="3.5" y1="5" x2="3.5" y2="19" stroke="currentColor" stroke-width="2"/>
+          <line x1="20.5" y1="5" x2="20.5" y2="19" stroke="currentColor" stroke-width="2"/>
+          <line x1="6.5" y1="12" x2="17.5" y2="12" stroke="currentColor" stroke-width="2"/>
+          <polyline points="14,8.5 17.5,12 14,15.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="2" y="4" width="3" height="3" fill="currentColor"/>
+          <rect x="19" y="4" width="3" height="3" fill="currentColor"/>
+        `;
 
       // === KONTROLKI BOCZNYCH TARCZ I GÓRY LICZNIKA (ZDJĘCIE 2) ===
       case 'highBeam': // Niebieskie światła drogowe ≡D
@@ -201,6 +227,199 @@
     return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" class="ico" style="color:${color}">${vagIconPaths(name)}</svg>`;
   }
 
+  // ---------- 0B. SŁOWNIK WIELOJĘZYCZNY (I18N: PL / EN) ----------
+  const I18N = {
+    pl: {
+      // MFA
+      mfa_trip: 'MFA TRIP', mfa_total: 'MFA STAŁA',
+      oe_mem1: 'PAMIĘĆ 1 (TRIP)', oe_mem2: 'PAMIĘĆ 2 (STAŁA)',
+      mfa_inst: 'Spalanie chwilowe', mfa_inst_oe: 'CHWILOWE',
+      mfa_avg: 'Spalanie średnie', mfa_avg_oe: 'Ø SPALANIE',
+      mfa_range: 'Zasięg na baku', mfa_range_oe: 'ZASIĘG',
+      mfa_dist: 'Dystans trasy', mfa_dist_oe: 'DYSTANS',
+      mfa_time: 'Czas jazdy', mfa_time_oe: 'CZAS JAZDY',
+      mfa_avgSpd: 'Średnia prędkość', mfa_avgSpd_oe: 'Ø PRĘDKOŚĆ',
+      mfa_digSpd: 'Prędkość cyfrowa', mfa_digSpd_oe: 'PRĘDKOŚĆ',
+      mfa_oil: 'Temperatura oleju', mfa_oil_oe: 'TEMP. OLEJU',
+      // FIS bottom 4
+      lbl_oil: 'Olej', lbl_coolant: 'Temp. płynu', lbl_range: 'Zasięg', lbl_speed: 'Prędkość',
+      // Multi-Gauge
+      hd_gauges: 'Parametry', live: 'NA ŻYWO', peak_hold: 'PEAK HOLD', pause_vcds: 'PAUZA VCDS',
+      tab_engine: 'SILNIK', tab_turbo: 'TURBO', tab_servo: 'SERWO',
+      coolant_full: 'Płyn chłodzący', norm_coolant: 'NORMA 85–95°C',
+      lvl_ok: 'POZIOM OK', lvl_low: 'POZIOM NISKI',
+      servo_full: 'Podciśnienie serwa', thresh: 'PRÓG',
+      battery: 'Akumulator', charging: 'ŁADOWANIE',
+      turbo_boost: 'DOŁADOWANIE TURBO', target: 'ZADANE',
+      rpm: 'Obroty', cool_oil: 'Płyn / Olej', servo_short: 'Serwo ham.',
+      alarm: 'ALARM', servo_ok: 'SERWO OK', scale_vac: 'ZAKRES -1.00 .. 0.00 BAR',
+      // Audio
+      hd_audio: 'Audio', hd_folders: 'Foldery', reset_play: 'RESET — ODTWÓRZ', reset_open: 'RESET — OTWÓRZ',
+      oe_preview_play: 'PODGLĄD [RESET=GRAJ]', oe_playlist: 'LISTA UTWORÓW', oe_folders: 'FOLDERY [RESET=OTWÓRZ]',
+      // MFA++RACE
+      tab_history: 'HISTORIA', saved_runs: 'ZAPISANE PRZEJAZDY', reset_clear: 'RESET — ZERUJ',
+      race_arm: 'RESET ABY UZBROIĆ', race_stop0: 'ZATRZYMAJ AUTO (0 KM/H)',
+      race_ready_go: 'GOTOWY — RUSZ GAZEM', race_slow78: 'ZWOLNIJ PONIŻEJ 78 KM/H',
+      race_ready_80: 'GOTOWY — PRZYSPIESZ DO 80', race_running: 'POMIAR W TOKU',
+      race_done: 'POMIAR ZAKOŃCZONY', best_time: 'Najlepszy czas', rpm_boost: 'Obroty / Doładowanie',
+      oe_timer: 'STOPER', oe_status: 'STATUS',
+      // Diagnostics
+      hd_diag: 'Diagnostyka', active: 'AKTYWNA',
+      tab_inj: 'WTRYSK', tab_timing: 'ROZRZ.', tab_intake: 'DOLOT', tab_faults: 'BŁĘDY',
+      boost_req: 'Doładowanie zadane', boost_act: 'Doładowanie rzeczywiste',
+      n75_valve: 'Zawór N75', eng_rpm: 'Obroty silnika',
+      inj_corr: 'KOREKCJE [mg/skok] (±2.8)', injectors: 'POMPOWTRYSKIWACZE', in_norm: 'W NORMIE',
+      timing_lbl: 'Kąt synchronizacji rozrządu', timing_norm: 'NORMA -1.0° .. +1.0°',
+      maf_req: 'Przepływ zadany', maf_act: 'Przepływ rzeczywisty', egr_valve: 'Zawór EGR',
+      fuel_iat: 'Temp. paliwa / dolotu',
+      faults_hd: 'Błędy', faults_short: 'BŁ.', no_faults: 'BRAK BŁĘDÓW',
+      no_faults_desc: 'Sterownik {m} nie zgłasza usterek.',
+      hold_clear: 'PRZYTRZYMAJ RESET — KASUJ', up_back: 'UP — WSTECZ',
+      dtc_title: 'Odczyt i kasowanie błędów', dtc_mods_line: 'Silnik • ABS • Klima • Licznik • Komfort',
+      dtc_stored: 'ZAPISANE BŁĘDY', press_reset_open: 'NACIŚNIJ RESET ABY OTWORZYĆ',
+      mod_01: 'SILNIK', mod_01_s: 'SILN', mod_03: 'ABS / ESP', mod_03_s: 'ABS',
+      mod_08: 'CLIMATRONIC', mod_08_s: 'KLIMA', mod_17: 'LICZNIK', mod_17_s: 'LICZN',
+      mod_46: 'KOMFORT', mod_46_s: 'KOMF',
+      dtc_17965: 'Regulacja ciśnienia doładowania: przekroczona górna granica (sporadyczny)',
+      dtc_01274: 'Silnik klapy spiętrzającej V71 — zablokowany lub brak napięcia',
+      dtc_00928: 'Siłownik zamka centralnego LP (F220) — niezrozumiały sygnał',
+      // Settings
+      hd_settings: 'Ustawienia', editing: 'EDYCJA', reset_change: 'RESET ZMIEŃ',
+      set_theme: 'Motyw wizualny', set_lang: 'Język', set_body: 'Nadwozie (2D)',
+      set_bright: 'Jasność ekranu', set_colortemp: 'Temp. barwowa',
+      set_servo: 'Próg serwa', set_calib: 'Kalibracja pręd.', set_diag: 'Diagnostyka',
+      set_wifi: 'Aktualizacja Wi-Fi',
+      val_auto: 'AUTO', val_manual: 'RĘCZNA', val_run: 'URUCHOM', val_lang: 'POLSKI',
+      oe_set: 'USTAWIENIA', oe_theme: 'MOTYW', oe_lang: 'JĘZYK', oe_body: 'NADWOZIE',
+      oe_bright: 'JASNOŚĆ', oe_color: 'BARWA LCD', oe_servo: 'SERWO', oe_calib: 'KALIBR.',
+      oe_diag: 'DIAGNOST.', oe_wifi: 'WI-FI', oe_back: 'POWRÓT',
+      wifi_title: 'Aktualizacja Wi-Fi', wifi_net: 'Sieć', wifi_desc: 'Wgraj aktualizację systemu lub mapy ograniczeń prędkości.',
+      wifi_exit: 'RESET ABY ZAKOŃCZYĆ',
+      // Road alerts
+      cam_title: 'FOTORADAR', slow_down: 'ZWOLNIJ!', in_limit: 'W LIMICIE',
+      redlight_title: 'RED LIGHT', redlight_sub: 'SKRZYŻOWANIE', next_prefix: 'DALEJ',
+      opp_short: 'OPP', opp_to_end: 'DO KOŃCA', avg_prefix: 'ŚR.',
+      oe_ctrl_ahead: 'KONTROLA PRZED TOBĄ', oe_avg_full: 'ŚREDNIA',
+      // Overlays
+      ov_crit: 'ALERT KRYTYCZNY', ov_warn: 'OSTRZEŻENIE', ov_open: 'OTWARTE',
+      ov_mute15: 'RESET (KRÓTKO) — WYCISZ NA 15 S', ov_close: 'RESET — ZAMKNIJ PLANSZĘ', ov_hide: 'RESET — UKRYJ PODGLĄD',
+      crit_vac_t: 'UWAGA: PODCIŚNIENIE', crit_vac_oe: 'STOP! PODCIŚNIENIE',
+      crit_vac_d: 'TWARDY HAMULEC. Serwo: {v} bar (próg {th} bar). Sprawdź pompę tandemową.',
+      crit_oil_t: 'CIŚNIENIE OLEJU — STOP', crit_oil_oe: 'STOP! CIŚNIENIE OLEJU',
+      crit_oil_d: 'Krytycznie niskie ciśnienie oleju. Natychmiast zatrzymaj pojazd i wyłącz silnik.',
+      crit_cool_t: 'PRZEGRZANIE PŁYNU', crit_cool_oe: 'STOP! PŁYN CHŁODZĄCY',
+      crit_cool_d: 'Temperatura płynu chłodzącego: {v} °C. Zatrzymaj pojazd i sprawdź poziom płynu.',
+      crit_brk_t: 'USTERKA HAMULCÓW', crit_brk_oe: 'STOP! USTERKA HAMULCÓW',
+      crit_brk_d: 'Niski poziom płynu hamulcowego lub usterka układu ABS/hamulców.',
+      warn_oil_t: 'SPRAWDŹ POZIOM OLEJU', warn_oil_d: 'Wykryto niski poziom oleju silnikowego. Sprawdź stan na bagnecie.',
+      warn_pads_t: 'SPRAWDŹ KLOCKI HAMULCOWE', warn_pads_d: 'Zużyte okładziny klocków hamulcowych przedniej osi.',
+      warn_wash_t: 'UZUPEŁNIJ PŁYN SPRYSKIWACZY', warn_wash_d: 'Niski poziom płynu w zbiorniku spryskiwaczy.',
+      warn_fuel_t: 'ZATANKUJ PALIWO', warn_fuel_d: 'Rezerwa paliwa. Szacowany zasięg: ~{v} km.',
+      door_hood: 'MASKA', door_fl: 'LP', door_fr: 'PP', door_rl: 'LT', door_rr: 'PT', door_trunk: 'KLAPA',
+      oe_doors: 'DRZWI', oe_coolant: 'PŁYN CHŁ.', oe_oil: 'OLEJ', oe_servo_l: 'SERWO HAM.', oe_bat: 'AKUMULATOR',
+      oe_boost: 'DOŁADOWANIE', oe_timing: 'ROZRZĄD', oe_inj: 'WTRYSKI 1/2', oe_faults: 'BŁĘDY',
+    },
+    en: {
+      // MFA
+      mfa_trip: 'MFA TRIP', mfa_total: 'MFA TOTAL',
+      oe_mem1: 'MEMORY 1 (TRIP)', oe_mem2: 'MEMORY 2 (TOTAL)',
+      mfa_inst: 'Inst. consumption', mfa_inst_oe: 'INST. CONS.',
+      mfa_avg: 'Avg. consumption', mfa_avg_oe: 'Ø CONSUMP.',
+      mfa_range: 'Range', mfa_range_oe: 'RANGE',
+      mfa_dist: 'Distance', mfa_dist_oe: 'DISTANCE',
+      mfa_time: 'Driving time', mfa_time_oe: 'DRIVE TIME',
+      mfa_avgSpd: 'Average speed', mfa_avgSpd_oe: 'Ø SPEED',
+      mfa_digSpd: 'Digital speed', mfa_digSpd_oe: 'SPEED',
+      mfa_oil: 'Oil temperature', mfa_oil_oe: 'OIL TEMP.',
+      // FIS bottom 4
+      lbl_oil: 'Oil', lbl_coolant: 'Coolant', lbl_range: 'Range', lbl_speed: 'Speed',
+      // Multi-Gauge
+      hd_gauges: 'Gauges', live: 'LIVE', peak_hold: 'PEAK HOLD', pause_vcds: 'VCDS PAUSE',
+      tab_engine: 'ENGINE', tab_turbo: 'BOOST', tab_servo: 'SERVO',
+      coolant_full: 'Coolant temp.', norm_coolant: 'NORM 85–95°C',
+      lvl_ok: 'LEVEL OK', lvl_low: 'LEVEL LOW',
+      servo_full: 'Brake servo vac.', thresh: 'LIMIT',
+      battery: 'Battery', charging: 'CHARGING',
+      turbo_boost: 'TURBO BOOST', target: 'TARGET',
+      rpm: 'Engine RPM', cool_oil: 'Coolant / Oil', servo_short: 'Brake servo',
+      alarm: 'ALARM', servo_ok: 'SERVO OK', scale_vac: 'RANGE -1.00 .. 0.00 BAR',
+      // Audio
+      hd_audio: 'Audio', hd_folders: 'Folders', reset_play: 'RESET — PLAY', reset_open: 'RESET — OPEN',
+      oe_preview_play: 'BROWSE [RESET=PLAY]', oe_playlist: 'TRACK LIST', oe_folders: 'FOLDERS [RESET=OPEN]',
+      // MFA++RACE
+      tab_history: 'HISTORY', saved_runs: 'SAVED RUNS', reset_clear: 'RESET — CLEAR',
+      race_arm: 'PRESS RESET TO ARM', race_stop0: 'STOP VEHICLE (0 KM/H)',
+      race_ready_go: 'READY — LAUNCH NOW', race_slow78: 'SLOW DOWN BELOW 78 KM/H',
+      race_ready_80: 'READY — ACCELERATE TO 80', race_running: 'TIMING IN PROGRESS',
+      race_done: 'RUN COMPLETE', best_time: 'Best time', rpm_boost: 'RPM / Boost',
+      oe_timer: 'TIMER', oe_status: 'STATUS',
+      // Diagnostics
+      hd_diag: 'Diagnostics', active: 'ACTIVE',
+      tab_inj: 'INJECT', tab_timing: 'TIMING', tab_intake: 'INTAKE', tab_faults: 'FAULTS',
+      boost_req: 'Specified boost', boost_act: 'Actual boost',
+      n75_valve: 'N75 duty cycle', eng_rpm: 'Engine speed',
+      inj_corr: 'DEVIATION [mg/str] (±2.8)', injectors: 'UNIT INJECTORS', in_norm: 'OK',
+      timing_lbl: 'Torsion / sync angle', timing_norm: 'SPEC -1.0° .. +1.0°',
+      maf_req: 'MAF specified', maf_act: 'MAF actual', egr_valve: 'EGR duty cycle',
+      fuel_iat: 'Fuel / Intake temp.',
+      faults_hd: 'Faults', faults_short: 'DTC', no_faults: 'NO FAULT CODES',
+      no_faults_desc: 'Module {m} reports no stored faults.',
+      hold_clear: 'HOLD RESET — CLEAR', up_back: 'UP — BACK',
+      dtc_title: 'Read & clear fault codes', dtc_mods_line: 'Engine • ABS • HVAC • Cluster • Comfort',
+      dtc_stored: 'STORED FAULTS', press_reset_open: 'PRESS RESET TO OPEN',
+      mod_01: 'ENGINE', mod_01_s: 'ENG', mod_03: 'ABS / ESP', mod_03_s: 'ABS',
+      mod_08: 'CLIMATRONIC', mod_08_s: 'HVAC', mod_17: 'CLUSTER', mod_17_s: 'CLUST',
+      mod_46: 'COMFORT', mod_46_s: 'COMF',
+      dtc_17965: 'Charge pressure control: positive deviation (intermittent)',
+      dtc_01274: 'Air flow flap positioning motor V71 — blocked or no voltage',
+      dtc_00928: 'Locking module for central locking FL (F220) — implausible signal',
+      // Settings
+      hd_settings: 'Settings', editing: 'EDITING', reset_change: 'RESET CHANGE',
+      set_theme: 'Visual theme', set_lang: 'Language', set_body: 'Body style (2D)',
+      set_bright: 'Display bright.', set_colortemp: 'Color temp.',
+      set_servo: 'Servo alarm', set_calib: 'Speed calib.', set_diag: 'Diagnostics',
+      set_wifi: 'Wi-Fi Update',
+      val_auto: 'AUTO', val_manual: 'MANUAL', val_run: 'START', val_lang: 'ENGLISH',
+      oe_set: 'SETTINGS', oe_theme: 'THEME', oe_lang: 'LANGUAGE', oe_body: 'BODY',
+      oe_bright: 'BRIGHT.', oe_color: 'COLOR', oe_servo: 'SERVO', oe_calib: 'CALIB.',
+      oe_diag: 'DIAG.', oe_wifi: 'WI-FI', oe_back: 'BACK',
+      wifi_title: 'Wi-Fi Update', wifi_net: 'SSID', wifi_desc: 'Upload firmware update or offline speed limit maps.',
+      wifi_exit: 'PRESS RESET TO EXIT',
+      // Road alerts
+      cam_title: 'SPEED CAM', slow_down: 'SLOW DOWN!', in_limit: 'WITHIN LIMIT',
+      redlight_title: 'RED LIGHT', redlight_sub: 'INTERSECTION CAM', next_prefix: 'NEXT',
+      opp_short: 'AVG ZONE', opp_to_end: 'REMAINING', avg_prefix: 'AVG',
+      oe_ctrl_ahead: 'CAMERA AHEAD', oe_avg_full: 'AVERAGE',
+      // Overlays
+      ov_crit: 'CRITICAL ALERT', ov_warn: 'WARNING', ov_open: 'OPEN',
+      ov_mute15: 'RESET (SHORT) — MUTE FOR 15 S', ov_close: 'RESET — DISMISS', ov_hide: 'RESET — HIDE VIEW',
+      crit_vac_t: 'LOW BRAKE VACUUM', crit_vac_oe: 'STOP! BRAKE VACUUM',
+      crit_vac_d: 'HARD BRAKE PEDAL. Servo: {v} bar (limit {th} bar). Check tandem pump / hoses.',
+      crit_oil_t: 'OIL PRESSURE — STOP', crit_oil_oe: 'STOP! OIL PRESSURE',
+      crit_oil_d: 'Critically low oil pressure. Stop immediately and switch off engine.',
+      crit_cool_t: 'COOLANT OVERHEAT', crit_cool_oe: 'STOP! COOLANT TEMP',
+      crit_cool_d: 'Coolant temperature: {v} °C. Stop vehicle and check coolant level.',
+      crit_brk_t: 'BRAKE FAULT', crit_brk_oe: 'STOP! BRAKE FAULT',
+      crit_brk_d: 'Low brake fluid level or brake / ABS system fault.',
+      warn_oil_t: 'CHECK OIL LEVEL', warn_oil_d: 'Low engine oil level detected. Check oil dipstick at next stop.',
+      warn_pads_t: 'CHECK BRAKE PADS', warn_pads_d: 'Front brake pad linings worn.',
+      warn_wash_t: 'TOP UP WASHER FLUID', warn_wash_d: 'Windshield washer fluid level low.',
+      warn_fuel_t: 'PLEASE REFUEL', warn_fuel_d: 'Fuel reserve active. Estimated range: ~{v} km.',
+      door_hood: 'HOOD', door_fl: 'FL', door_fr: 'FR', door_rl: 'RL', door_rr: 'RR', door_trunk: 'TRUNK',
+      oe_doors: 'DOORS', oe_coolant: 'COOLANT', oe_oil: 'OIL', oe_servo_l: 'BRAKE SERVO', oe_bat: 'BATTERY',
+      oe_boost: 'BOOST', oe_timing: 'TIMING', oe_inj: 'INJ. C1/C2', oe_faults: 'FAULTS',
+    },
+  };
+
+  function tr(key, vars = null) {
+    const dict = I18N[ui.settings.lang] || I18N.pl;
+    let str = dict[key] ?? I18N.pl[key] ?? key;
+    if (vars) {
+      Object.keys(vars).forEach(k => { str = str.replace(`{${k}}`, vars[k]); });
+    }
+    return str;
+  }
+
   // ---------- 1. STAN POJAZDU (VehicleState) + KONTROLKI TARCZ ----------
   const vehicle = {
     kl15: true,
@@ -268,52 +487,196 @@
     },
 
     audio: {
-      trackIdx: 0,
-      previewIdx: 0,
+      view: 'tracks',       // 'tracks' | 'folders'
+      playingFolderIdx: 0,
+      playingTrackIdx: 0,
+      browsedFolderIdx: 0,
+      previewTrackIdx: 0,
+      previewFolderIdx: 0,
       elapsedSec: 94,
-      tracks: [
-        { title: '01_Kavinsky_-_Nightcall_(Original_Drive_Mix).mp3', totalSec: 258 },
-        { title: '02_Linkin_Park_-_Numb_Remastered_20th_Anniversary.mp3', totalSec: 187 },
-        { title: '03_Daft_Punk_-_Instant_Crush.mp3', totalSec: 337 },
-        { title: '04_ATB_-_9PM_Till_I_Come_(Sequential_One_Club_Mix).mp3', totalSec: 314 },
-        { title: '05_Rammstein_-_Sonne.mp3', totalSec: 272 },
-        { title: '06_Robert_Miles_-_Children_(Dream_Version_Extended).mp3', totalSec: 425 },
-        { title: '07_Prodigy_-_Breathe_Live_Brixton_1997.mp3', totalSec: 335 },
-        { title: '08_Tiesto_-_Adagio_For_Strings_(Original_LP_Version).mp3', totalSec: 467 },
+      folders: [
+        {
+          name: '01_Night_Drive_Synthwave_Mix',
+          tracks: [
+            { title: '01_Kavinsky_-_Nightcall_(Original_Drive_Mix).mp3', totalSec: 258 },
+            { title: '02_The_Midnight_-_Sunset_Extended.mp3', totalSec: 277 },
+            { title: '03_Daft_Punk_-_Instant_Crush.mp3', totalSec: 337 },
+            { title: '04_Timecop1983_-_On_The_Run.mp3', totalSec: 244 },
+            { title: '05_FM-84_-_Running_In_The_Night.mp3', totalSec: 271 },
+            { title: '06_Perturbator_-_Future_Club.mp3', totalSec: 290 },
+            { title: '07_Carpenter_Brut_-_Turbo_Killer.mp3', totalSec: 208 },
+          ],
+        },
+        {
+          name: '02_Rock_Classics_90s_2000s',
+          tracks: [
+            { title: '01_Linkin_Park_-_Numb_Remastered_20th_Anniversary.mp3', totalSec: 187 },
+            { title: '02_Rammstein_-_Sonne.mp3', totalSec: 272 },
+            { title: '03_System_Of_A_Down_-_Toxicity.mp3', totalSec: 219 },
+            { title: '04_Audioslave_-_Show_Me_How_To_Live.mp3', totalSec: 278 },
+            { title: '05_Nirvana_-_Smells_Like_Teen_Spirit.mp3', totalSec: 301 },
+            { title: '06_Red_Hot_Chili_Peppers_-_Californication.mp3', totalSec: 329 },
+          ],
+        },
+        {
+          name: '03_Trance_Club_Anthems_Extended',
+          tracks: [
+            { title: '01_ATB_-_9PM_Till_I_Come_(Sequential_One_Club_Mix).mp3', totalSec: 314 },
+            { title: '02_Robert_Miles_-_Children_(Dream_Version_Extended).mp3', totalSec: 425 },
+            { title: '03_Tiesto_-_Adagio_For_Strings_(Original_LP_Version).mp3', totalSec: 467 },
+            { title: '04_Paul_van_Dyk_-_For_An_Angel_(PvD_E-Werk_Club_Mix).mp3', totalSec: 464 },
+            { title: '05_Darude_-_Sandstorm_Original_Mix.mp3', totalSec: 225 },
+            { title: '06_Gigi_DAgostino_-_L_Amour_Toujours.mp3', totalSec: 398 },
+          ],
+        },
+        {
+          name: '04_Polski_Rock_Na_Trase',
+          tracks: [
+            { title: '01_Kult_-_Arahja.mp3', totalSec: 276 },
+            { title: '02_Myslovitz_-_Dlugosc_Dzwieku_Samotnosci.mp3', totalSec: 251 },
+            { title: '03_T_Love_-_Warszawa.mp3', totalSec: 245 },
+            { title: '04_Lady_Pank_-_Zawsze_Tam_Gdzie_Ty.mp3', totalSec: 262 },
+            { title: '05_Perfekt_-_Autobiografia.mp3', totalSec: 280 },
+          ],
+        },
+        {
+          name: '05_Hip_Hop_Oldschool_90s',
+          tracks: [
+            { title: '01_Dr_Dre_-_Still_DRE_feat_Snoop_Dogg.mp3', totalSec: 270 },
+            { title: '02_2Pac_-_California_Love_(Original_Version).mp3', totalSec: 285 },
+            { title: '03_Eminem_-_Lose_Yourself_Soundtrack_Version.mp3', totalSec: 326 },
+            { title: '04_Notorious_BIG_-_Hypnotize.mp3', totalSec: 230 },
+            { title: '05_Ice_Cube_-_It_Was_A_Good_Day.mp3', totalSec: 260 },
+          ],
+        },
+        {
+          name: '06_Deep_House_Autobahn_Sessions',
+          tracks: [
+            { title: '01_Zhu_-_Faded_(Original_Club_Mix).mp3', totalSec: 223 },
+            { title: '02_Duke_Dumont_-_Ocean_Drive.mp3', totalSec: 206 },
+            { title: '03_Disclosure_-_Latch_feat_Sam_Smith.mp3', totalSec: 256 },
+            { title: '04_Robin_Schulz_-_Waves_Remix.mp3', totalSec: 208 },
+            { title: '05_Lane_8_-_Road_feat_Arctic_Lake.mp3', totalSec: 262 },
+          ],
+        },
+        {
+          name: '07_Prodigy_&_Big_Beat_90s',
+          tracks: [
+            { title: '01_Prodigy_-_Breathe_Live_Brixton_1997.mp3', totalSec: 335 },
+            { title: '02_Prodigy_-_Voodoo_People_(Pendulum_Remix).mp3', totalSec: 305 },
+            { title: '03_Chemical_Brothers_-_Galvanize.mp3', totalSec: 393 },
+            { title: '04_Fatboy_Slim_-_Right_Here_Right_Now.mp3', totalSec: 387 },
+            { title: '05_Pendulum_-_Propane_Nightmares.mp3', totalSec: 313 },
+          ],
+        },
+        {
+          name: '08_Eurodance_Passat_B5_Edition',
+          tracks: [
+            { title: '01_Haddaway_-_What_Is_Love_12inch_Mix.mp3', totalSec: 270 },
+            { title: '02_Snap_-_Rhythm_Is_A_Dancer.mp3', totalSec: 222 },
+            { title: '03_La_Bouche_-_Be_My_Lover.mp3', totalSec: 240 },
+            { title: '04_Culture_Beat_-_Mr_Vain.mp3', totalSec: 257 },
+            { title: '05_Eiffel_65_-_Blue_(Da_Ba_Dee).mp3', totalSec: 283 },
+          ],
+        },
+        {
+          name: '09_Drum_And_Bass_Liquid',
+          tracks: [
+            { title: '01_Sub_Focus_-_Tidal_Wave.mp3', totalSec: 227 },
+            { title: '02_Netsky_-_Memory_Lane.mp3', totalSec: 311 },
+            { title: '03_Chase_And_Status_-_Blind_Faith.mp3', totalSec: 233 },
+            { title: '04_Hybrid_Minds_-_Touch.mp3', totalSec: 264 },
+            { title: '05_Dimension_-_Desire.mp3', totalSec: 215 },
+          ],
+        },
+        {
+          name: '10_Chillout_Nocna_Jazda',
+          tracks: [
+            { title: '01_Massive_Attack_-_Teardrop.mp3', totalSec: 330 },
+            { title: '02_Moby_-_Porcelain.mp3', totalSec: 241 },
+            { title: '03_Air_-_La_Femme_DArgent.mp3', totalSec: 430 },
+            { title: '04_Zero_7_-_In_The_Waiting_Line.mp3', totalSec: 275 },
+            { title: '05_Bonobo_-_Kiara.mp3', totalSec: 230 },
+          ],
+        },
+        {
+          name: '11_Techno_Berlin_Underground',
+          tracks: [
+            { title: '01_Paul_Kalkbrenner_-_Sky_And_Sand.mp3', totalSec: 230 },
+            { title: '02_Boris_Brejcha_-_Gravity.mp3', totalSec: 530 },
+            { title: '03_Charlotte_de_Witte_-_Doppler.mp3', totalSec: 382 },
+            { title: '04_Amelie_Lens_-_Follow.mp3', totalSec: 390 },
+            { title: '05_Ben_Bohmer_-_Breathing.mp3', totalSec: 240 },
+          ],
+        },
+        {
+          name: '12_80s_Retro_Hits',
+          tracks: [
+            { title: '01_Depeche_Mode_-_Enjoy_The_Silence.mp3', totalSec: 256 },
+            { title: '02_a-ha_-_Take_On_Me.mp3', totalSec: 225 },
+            { title: '03_Tears_For_Fears_-_Everybody_Wants_To_Rule.mp3', totalSec: 251 },
+            { title: '04_New_Order_-_Blue_Monday_1988.mp3', totalSec: 449 },
+            { title: '05_Queen_-_Another_One_Bites_The_Dust.mp3', totalSec: 215 },
+          ],
+        },
+        {
+          name: '13_Soundtracks_Filmowe',
+          tracks: [
+            { title: '01_Hans_Zimmer_-_Time_(Inception_OST).mp3', totalSec: 275 },
+            { title: '02_Hans_Zimmer_-_Cornfield_Chase.mp3', totalSec: 126 },
+            { title: '03_Vangelis_-_Blade_Runner_Blues.mp3', totalSec: 533 },
+            { title: '04_Daft_Punk_-_Derezzed_(Tron_Legacy).mp3', totalSec: 104 },
+            { title: '05_Ludovico_Einaudi_-_Experience.mp3', totalSec: 315 },
+          ],
+        },
+        {
+          name: '14_Mix_Rozne_Ulubione',
+          tracks: [
+            { title: '01_Gorillaz_-_Feel_Good_Inc.mp3', totalSec: 222 },
+            { title: '02_Arctic_Monkeys_-_Do_I_Wanna_Know.mp3', totalSec: 272 },
+            { title: '03_Muse_-_Supermassive_Black_Hole.mp3', totalSec: 209 },
+            { title: '04_M83_-_Midnight_City.mp3', totalSec: 243 },
+            { title: '05_Justice_-_Genesis.mp3', totalSec: 234 },
+          ],
+        },
       ],
     },
 
     dtcModules: [
-      {
-        addr: '01', name: 'SILNIK EDC15P+',
-        codes: [{ code: '17965', desc: 'Regulacja ciśnienia doładowania: przekroczona górna granica (sporadyczny)' }],
-      },
-      { addr: '03', name: 'ABS / ESP', codes: [] },
-      {
-        addr: '08', name: 'CLIMATRONIC',
-        codes: [{ code: '01274', desc: 'Silnik klapy spiętrzającej V71 — zablokowany lub brak napięcia' }],
-      },
-      { addr: '17', name: 'LICZNIK 3B0 920', codes: [] },
-      {
-        addr: '46', name: 'KOMFORT 1C0',
-        codes: [{ code: '00928', desc: 'Siłownik zamka centralnego LP (F220) — niezrozumiały sygnał' }],
-      },
+      { addr: '01', nameKey: 'mod_01', shortKey: 'mod_01_s', codes: [{ code: '17965', descKey: 'dtc_17965' }] },
+      { addr: '03', nameKey: 'mod_03', shortKey: 'mod_03_s', codes: [] },
+      { addr: '08', nameKey: 'mod_08', shortKey: 'mod_08_s', codes: [{ code: '01274', descKey: 'dtc_01274' }] },
+      { addr: '17', nameKey: 'mod_17', shortKey: 'mod_17_s', codes: [] },
+      { addr: '46', nameKey: 'mod_46', shortKey: 'mod_46_s', codes: [{ code: '00928', descKey: 'dtc_00928' }] },
     ],
 
     vacuumHistory: Array.from({ length: 64 }, () => -0.84),
+
+    // Offline OSM Kontrola drogowa — 2 niezależne kanały:
+    // 1) Strefa ciągła OPP (działa w tle i liczy średnią nawet gdy wyskoczy RedLight/Fotoradar)
+    activeOpp: {
+      active: false,
+      limitKmh: 120,
+      totalDistM: 4000,
+      remDistM: 4000,
+      traveledM: 0,
+      elapsedSec: 0,
+    },
+    // 2) Kolejka zbliżających się kamer punktowych (Fotoradar / RedLight), sortowana wg remDistM
+    pointAlerts: [],
   };
 
   // ---------- 2. STAN UI / ANIMACJI ----------
-  const SCREENS = ['FIS', 'GAUGE', 'AUDIO', 'PERF', 'DIAG', 'UST'];
+  const SCREENS = ['FIS', 'GAUGE', 'AUDIO', 'RACE', 'DIAG', 'UST'];
   const MFA_ITEMS = [
-    { id: 'inst', label: 'Spalanie chwilowe', oeTag: 'CHWILOWE' },
-    { id: 'avg', label: 'Spalanie średnie', oeTag: 'Ø SPALANIE' },
-    { id: 'range', label: 'Zasięg na baku', oeTag: 'ZASIĘG' },
-    { id: 'dist', label: 'Dystans trasy', oeTag: 'DYSTANS' },
-    { id: 'time', label: 'Czas jazdy', oeTag: 'CZAS JAZDY' },
-    { id: 'avgSpd', label: 'Średnia prędkość', oeTag: 'Ø PRĘDKOŚĆ' },
-    { id: 'digSpd', label: 'Prędkość cyfrowa', oeTag: 'PRĘDKOŚĆ' },
-    { id: 'oil', label: 'Temperatura oleju', oeTag: 'TEMP. OLEJU' },
+    { id: 'inst', labelKey: 'mfa_inst', oeKey: 'mfa_inst_oe' },
+    { id: 'avg', labelKey: 'mfa_avg', oeKey: 'mfa_avg_oe' },
+    { id: 'range', labelKey: 'mfa_range', oeKey: 'mfa_range_oe' },
+    { id: 'dist', labelKey: 'mfa_dist', oeKey: 'mfa_dist_oe' },
+    { id: 'time', labelKey: 'mfa_time', oeKey: 'mfa_time_oe' },
+    { id: 'avgSpd', labelKey: 'mfa_avgSpd', oeKey: 'mfa_avgSpd_oe' },
+    { id: 'digSpd', labelKey: 'mfa_digSpd', oeKey: 'mfa_digSpd_oe' },
+    { id: 'oil', labelKey: 'mfa_oil', oeKey: 'mfa_oil_oe' },
   ];
 
   const ui = {
@@ -345,6 +708,7 @@
     inOtaView: false,
     settings: {
       theme: 'oem-plus',
+      lang: 'pl',          // 'pl' | 'en'
       bodyType: 'variant',
       brightnessMode: 'AUTO',
       brightnessManualPct: 80,
@@ -663,6 +1027,15 @@
     el.clusterSvg.querySelectorAll('.dial-lit-stroke, .dial-lit-text, .dial-lit-icon').forEach(n => n.classList.toggle('kl15-off', !vehicle.kl15));
   }
 
+  function getPlayingTrack() {
+    const a = vehicle.audio;
+    return a.folders[a.playingFolderIdx].tracks[a.playingTrackIdx];
+  }
+
+  function getBrowsedFolder() {
+    return vehicle.audio.folders[vehicle.audio.browsedFolderIdx];
+  }
+
   // ---------- 5. OBLICZENIA I POMOCNIKI ----------
   function getCalibratedSpeed() {
     return Math.max(0, Math.round(vehicle.speedKmh * (1 + ui.settings.speedCalibPct / 100)));
@@ -701,33 +1074,29 @@
     if (isVacuumCritical()) {
       return {
         id: 'vacuum', icon: 'vacuum',
-        title: 'UWAGA: PODCIŚNIENIE', oeTitle: 'STOP! PODCIŚNIENIE',
-        desc: `TWARDY HAMULEC. Serwo: ${vehicle.vacuumBar.toFixed(2)} bar (próg ${ui.settings.vacuumThreshold.toFixed(2)} bar). Sprawdź pompę tandemową.`,
-        short: `TWARDY HAMULEC • SERWO ${vehicle.vacuumBar.toFixed(2)} BAR`,
+        title: tr('crit_vac_t'), oeTitle: tr('crit_vac_oe'),
+        desc: tr('crit_vac_d', { v: vehicle.vacuumBar.toFixed(2), th: ui.settings.vacuumThreshold.toFixed(2) }),
       };
     }
     if (vehicle.faults.oilPressure) {
       return {
         id: 'oilPressure', icon: 'oil',
-        title: 'CIŚNIENIE OLEJU — STOP', oeTitle: 'STOP! CIŚNIENIE OLEJU',
-        desc: 'Krytycznie niskie ciśnienie oleju. Natychmiast zatrzymaj pojazd i wyłącz silnik.',
-        short: 'STOP — NISKIE CIŚNIENIE OLEJU',
+        title: tr('crit_oil_t'), oeTitle: tr('crit_oil_oe'),
+        desc: tr('crit_oil_d'),
       };
     }
     if (vehicle.faults.coolantCrit || vehicle.coolantC >= 115) {
       return {
         id: 'coolantCrit', icon: 'coolant',
-        title: 'PRZEGRZANIE PŁYNU', oeTitle: 'STOP! PŁYN CHŁODZĄCY',
-        desc: `Temperatura płynu chłodzącego: ${vehicle.coolantC} °C. Zatrzymaj pojazd i sprawdź poziom płynu.`,
-        short: `PRZEGRZANIE PŁYNU (${vehicle.coolantC} °C)`,
+        title: tr('crit_cool_t'), oeTitle: tr('crit_cool_oe'),
+        desc: tr('crit_cool_d', { v: vehicle.coolantC }),
       };
     }
     if (vehicle.faults.brakeFluid) {
       return {
         id: 'brakeFluid', icon: 'brakeSys',
-        title: 'USTERKA HAMULCÓW', oeTitle: 'STOP! USTERKA HAMULCÓW',
-        desc: 'Niski poziom płynu hamulcowego lub usterka układu ABS/hamulców.',
-        short: 'STOP — USTERKA UKŁADU HAMULCOWEGO',
+        title: tr('crit_brk_t'), oeTitle: tr('crit_brk_oe'),
+        desc: tr('crit_brk_d'),
       };
     }
     return null;
@@ -737,16 +1106,16 @@
     if (!vehicle.kl15) return [];
     const list = [];
     if (vehicle.faults.oilLevel) {
-      list.push({ id: 'oilLevel', badge: 'OLEJ', icon: 'oil', title: 'SPRAWDŹ POZIOM OLEJU', desc: 'Czujnik G266 zgłasza niski poziom oleju silnikowego.' });
+      list.push({ id: 'oilLevel', badge: 'OIL', icon: 'oil', title: tr('warn_oil_t'), desc: tr('warn_oil_d') });
     }
     if (vehicle.faults.brakePads) {
-      list.push({ id: 'brakePads', badge: 'KLOCKI', icon: 'pads', title: 'SPRAWDŹ KLOCKI HAMULCOWE', desc: 'Zużyte okładziny klocków hamulcowych przedniej osi.' });
+      list.push({ id: 'brakePads', badge: 'PADS', icon: 'pads', title: tr('warn_pads_t'), desc: tr('warn_pads_d') });
     }
     if (vehicle.faults.washer) {
-      list.push({ id: 'washer', badge: 'SPRYSK', icon: 'washer', title: 'UZUPEŁNIJ PŁYN SPRYSKIWACZY', desc: 'Niski poziom płynu w zbiorniku spryskiwaczy.' });
+      list.push({ id: 'washer', badge: 'WASH', icon: 'washer', title: tr('warn_wash_t'), desc: tr('warn_wash_d') });
     }
     if (vehicle.faults.fuelReserve || vehicle.fuelPct <= 14) {
-      list.push({ id: 'fuelReserve', badge: 'REZ', icon: 'fuel', title: 'ZATANKUJ PALIWO', desc: `Rezerwa paliwa. Szacowany zasięg: ~${Math.min(vehicle.fuelRangeKm, 75)} km.` });
+      list.push({ id: 'fuelReserve', badge: 'FUEL', icon: 'fuel', title: tr('warn_fuel_t'), desc: tr('warn_fuel_d', { v: Math.min(vehicle.fuelRangeKm, 75) }) });
     }
     return list;
   }
@@ -780,6 +1149,13 @@
       case 'oil': return { val: String(vehicle.oilC), unit: '°C' };
       default: return { val: '--', unit: '' };
     }
+  }
+
+  function renderSubTabs(labels, activeIdx, dots = null) {
+    return `<div class="subtabs">${labels.map((lbl, i) => {
+      const dot = dots && dots[i] ? '<i class="subtab-dot"></i>' : '';
+      return `<div class="subtab ${i === activeIdx ? 'on' : ''}">${lbl}${dot}</div>`;
+    }).join('')}</div>`;
   }
 
   function renderSegBar(ratio, mode = 'accent') {
@@ -987,29 +1363,42 @@
         break;
 
       case 2: {
-        const len = vehicle.audio.tracks.length;
-        if (gesture === 'UP_SHORT') {
-          vehicle.audio.previewIdx = (vehicle.audio.previewIdx + len - 1) % len;
-          showGestureToast('UP_SHORT -> AUDIO_PREVIEW_PREV');
-        } else if (gesture === 'DOWN_SHORT') {
-          vehicle.audio.previewIdx = (vehicle.audio.previewIdx + 1) % len;
-          showGestureToast('DOWN_SHORT -> AUDIO_PREVIEW_NEXT');
-        } else if (gesture === 'RESET_SHORT') {
-          if (vehicle.audio.previewIdx !== vehicle.audio.trackIdx) {
-            vehicle.audio.trackIdx = vehicle.audio.previewIdx;
-            vehicle.audio.elapsedSec = 0;
-            showGestureToast('RESET_SHORT -> AUDIO_PLAY_SELECTED');
-          } else {
-            vehicle.audio.elapsedSec = 0;
-            showGestureToast('RESET_SHORT -> AUDIO_RESTART');
+        const a = vehicle.audio;
+        if (a.view === 'folders') {
+          const fLen = a.folders.length;
+          if (gesture === 'UP_SHORT') {
+            a.previewFolderIdx = (a.previewFolderIdx + fLen - 1) % fLen;
+            showGestureToast('UP_SHORT -> FOLDER_PREV');
+          } else if (gesture === 'DOWN_SHORT') {
+            a.previewFolderIdx = (a.previewFolderIdx + 1) % fLen;
+            showGestureToast('DOWN_SHORT -> FOLDER_NEXT');
+          } else if (gesture === 'RESET_SHORT') {
+            a.browsedFolderIdx = a.previewFolderIdx;
+            a.previewTrackIdx = (a.browsedFolderIdx === a.playingFolderIdx) ? a.playingTrackIdx : 0;
+            a.view = 'tracks';
+            showGestureToast(`RESET_SHORT -> OPEN_FOLDER_${a.browsedFolderIdx + 1}`);
+          } else if (gesture === 'RESET_LONG') {
+            a.previewFolderIdx = a.playingFolderIdx;
+            showGestureToast('RESET_LONG -> JUMP_PLAYING_FOLDER');
           }
-        } else if (gesture === 'RESET_LONG') {
-          if (vehicle.audio.previewIdx !== vehicle.audio.trackIdx) {
-            vehicle.audio.previewIdx = vehicle.audio.trackIdx;
-            showGestureToast('RESET_LONG -> BACK_TO_CURRENT');
-          } else {
-            vehicle.audio.elapsedSec = 0;
-            showGestureToast('RESET_LONG -> RESTART_TRACK');
+        } else {
+          const tracks = getBrowsedFolder().tracks;
+          const tLen = tracks.length;
+          if (gesture === 'UP_SHORT') {
+            a.previewTrackIdx = (a.previewTrackIdx + tLen - 1) % tLen;
+            showGestureToast('UP_SHORT -> TRACK_PREVIEW_PREV');
+          } else if (gesture === 'DOWN_SHORT') {
+            a.previewTrackIdx = (a.previewTrackIdx + 1) % tLen;
+            showGestureToast('DOWN_SHORT -> TRACK_PREVIEW_NEXT');
+          } else if (gesture === 'RESET_SHORT') {
+            a.playingFolderIdx = a.browsedFolderIdx;
+            a.playingTrackIdx = a.previewTrackIdx;
+            a.elapsedSec = 0;
+            showGestureToast('RESET_SHORT -> PLAY_SELECTED_TRACK');
+          } else if (gesture === 'RESET_LONG') {
+            a.previewFolderIdx = a.browsedFolderIdx;
+            a.view = 'folders';
+            showGestureToast('RESET_LONG -> FOLDER_UP');
           }
         }
         break;
@@ -1035,12 +1424,12 @@
         break;
 
       case 5: {
-        const numSettings = 8;
+        const numSettings = 9;
         if (gesture === 'UP_SHORT') { ui.settingsCursor = (ui.settingsCursor + numSettings - 1) % numSettings; showGestureToast('UP_SHORT -> SET_UP'); }
         else if (gesture === 'DOWN_SHORT') { ui.settingsCursor = (ui.settingsCursor + 1) % numSettings; showGestureToast('DOWN_SHORT -> SET_DOWN'); }
         else if (gesture === 'RESET_SHORT') {
-          if (ui.settingsCursor === 7) { ui.inOtaView = true; showGestureToast('RESET_SHORT -> START_OTA'); }
-          else if ([0, 1, 2, 6].includes(ui.settingsCursor)) { adjustSetting(ui.settingsCursor, +1); showGestureToast('RESET_SHORT -> SET_TOGGLE'); }
+          if (ui.settingsCursor === 8) { ui.inOtaView = true; showGestureToast('RESET_SHORT -> START_OTA'); }
+          else if ([0, 1, 2, 3, 7].includes(ui.settingsCursor)) { adjustSetting(ui.settingsCursor, +1); showGestureToast('RESET_SHORT -> SET_TOGGLE'); }
           else { ui.settingsEditing = true; showGestureToast('RESET_SHORT -> SET_EDIT'); }
         } else if (gesture === 'RESET_LONG') {
           setTheme(ui.settings.theme === 'oe-fallback' ? 'oem-plus' : 'oe-fallback');
@@ -1056,15 +1445,19 @@
     const themes = ['oem-plus', 'oe-fallback', 'modern-dark', 'sport'];
     switch (idx) {
       case 0: setTheme(themes[(themes.indexOf(ui.settings.theme) + dir + themes.length) % themes.length]); break;
-      case 1: setBodyType(ui.settings.bodyType === 'variant' ? 'sedan' : 'variant'); break;
-      case 2: ui.settings.brightnessMode = ui.settings.brightnessMode === 'AUTO' ? 'MANUAL' : 'AUTO'; break;
-      case 3:
+      case 1:
+        ui.settings.lang = ui.settings.lang === 'pl' ? 'en' : 'pl';
+        showGestureToast(`LANG -> ${ui.settings.lang.toUpperCase()}`);
+        break;
+      case 2: setBodyType(ui.settings.bodyType === 'variant' ? 'sedan' : 'variant'); break;
+      case 3: ui.settings.brightnessMode = ui.settings.brightnessMode === 'AUTO' ? 'MANUAL' : 'AUTO'; break;
+      case 4:
         ui.settings.colorTempStep = Math.max(-5, Math.min(5, ui.settings.colorTempStep + dir));
         applyColorCalibration();
         break;
-      case 4: ui.settings.vacuumThreshold = Math.max(-0.70, Math.min(-0.20, +(ui.settings.vacuumThreshold + dir * 0.05).toFixed(2))); break;
-      case 5: ui.settings.speedCalibPct = Math.max(-10, Math.min(10, ui.settings.speedCalibPct + dir)); break;
-      case 6:
+      case 5: ui.settings.vacuumThreshold = Math.max(-0.70, Math.min(-0.20, +(ui.settings.vacuumThreshold + dir * 0.05).toFixed(2))); break;
+      case 6: ui.settings.speedCalibPct = Math.max(-10, Math.min(10, ui.settings.speedCalibPct + dir)); break;
+      case 7:
         ui.settings.klineMode = ui.settings.klineMode === 'AUTO' ? 'PAUSE_VCDS' : 'AUTO';
         vehicle.klinePausedForVcds = ui.settings.klineMode === 'PAUSE_VCDS';
         break;
@@ -1110,7 +1503,7 @@
 
   // ---------- 7A. RENDERER: OE FALLBACK (AUTENTYCZNY VDO 3B0 FULL FIS) ----------
   function renderOeFallback() {
-    const tr = vehicle.audio.tracks[vehicle.audio.trackIdx];
+    const trk = getPlayingTrack();
     const crit = getActiveCriticalAlert();
     const warns = getActiveWarnings();
     const isIce = vehicle.extTempC <= 4.0;
@@ -1133,12 +1526,35 @@
       }
     }
 
+    const opp = vehicle.activeOpp;
+    const nextCam = vehicle.pointAlerts.length ? vehicle.pointAlerts[0] : null;
     if (activeTopIcons.length > 0) {
       topHtml = `<div style="display:flex;align-items:center;justify-content:center;gap:18px;">${activeTopIcons.join('')}</div>`;
+    } else if (nextCam && opp.active) {
+      const avg = opp.elapsedSec > 0.4 ? Math.round((opp.traveledM / opp.elapsedSec) * 3.6) : getCalibratedSpeed();
+      const over = avg > opp.limitKmh;
+      const distOpp = opp.remDistM >= 1000 ? `${(opp.remDistM / 1000).toFixed(1)}KM` : `${Math.round(opp.remDistM)}M`;
+      const camLbl = nextCam.type === 'REDLIGHT' ? tr('redlight_title') : `${tr('cam_title')} ${nextCam.limitKmh}`;
+      topHtml = `
+        <div class="oe-rds-line1" style="color:#ff2414;"><span>${camLbl}</span><span>${Math.round(nextCam.remDistM)} M</span></div>
+        <div class="oe-rds-line2" style="color:${over ? '#ff2414' : '#ff9d00'};font-weight:700;">${tr('opp_short')} ${tr('avg_prefix')}${avg}/${opp.limitKmh} • ${distOpp}</div>`;
+    } else if (nextCam) {
+      const lbl = nextCam.type === 'REDLIGHT' ? tr('redlight_title') : `${tr('cam_title')} ${nextCam.limitKmh}`;
+      const more = vehicle.pointAlerts.length > 1 ? ` (+${vehicle.pointAlerts.length - 1})` : '';
+      topHtml = `
+        <div class="oe-rds-line1" style="color:#ff9d00;"><span>${lbl}${more}</span><span>${Math.round(nextCam.remDistM)} M</span></div>
+        <div class="oe-rds-line2">${tr('oe_ctrl_ahead')}</div>`;
+    } else if (opp.active) {
+      const avg = opp.elapsedSec > 0.4 ? Math.round((opp.traveledM / opp.elapsedSec) * 3.6) : getCalibratedSpeed();
+      const over = avg > opp.limitKmh;
+      const distTxt = opp.remDistM >= 1000 ? `${(opp.remDistM / 1000).toFixed(1)} KM` : `${Math.round(opp.remDistM)} M`;
+      topHtml = `
+        <div class="oe-rds-line1" style="color:${over ? '#ff2414' : '#ff9d00'};"><span>${tr('opp_short')} MAX ${opp.limitKmh}</span><span>${distTxt}</span></div>
+        <div class="oe-rds-line2" style="color:${over ? '#ff2414' : '#ff9d00'};font-weight:700;">${tr('oe_avg_full')}: ${avg} KM/H</div>`;
     } else {
       topHtml = `
         <div class="oe-rds-line1"><span>AUDIO</span><span>${formatMMSS(vehicle.audio.elapsedSec)}</span></div>
-        <div class="oe-rds-line2">${renderMarquee(tr.title.toUpperCase())}</div>`;
+        <div class="oe-rds-line2">${renderMarquee(trk.title.toUpperCase())}</div>`;
     }
 
     let midHtml = '';
@@ -1146,54 +1562,73 @@
       const item = MFA_ITEMS[ui.mfaItemIdx];
       const rd = getMfaReadout(item.id);
       midHtml = `
-        <div class="oe-mfa-icon">${item.oeTag}</div>
+        <div class="oe-mfa-icon">${tr(item.oeKey)}</div>
         <div class="oe-mfa-mem">${ui.mfaMemory}</div>
         <div class="oe-mfa-row">
           <span class="oe-mfa-val">${rd.val}</span>
           <span class="oe-mfa-unit">${rd.unit}</span>
         </div>
-        <div class="oe-mfa-sub">${ui.mfaMemory === 1 ? 'PAMIĘĆ 1 (TRIP)' : 'PAMIĘĆ 2 (STAŁA)'}</div>
+        <div class="oe-mfa-sub">${ui.mfaMemory === 1 ? tr('oe_mem1') : tr('oe_mem2')}</div>
       `;
     } else if (ui.screenIdx === 5) {
       if (ui.inOtaView) {
-        midHtml = `<div class="oe-list"><div class="oe-list-title">SERWIS WI-FI OTA</div><div class="oe-list-row"><span>AP</span><span>OpenMFA_B5FL</span></div><div class="oe-list-row"><span>IP</span><span>192.168.4.1</span></div><div class="oe-list-row sel"><span>POWRÓT</span><span>[RESET]</span></div></div>`;
+        midHtml = `<div class="oe-list"><div class="oe-list-title">${tr('wifi_title').toUpperCase()}</div><div class="oe-list-row"><span>${tr('wifi_net').toUpperCase()}</span><span>OpenMFA_B5FL</span></div><div class="oe-list-row"><span>IP</span><span>192.168.4.1</span></div><div class="oe-list-row sel"><span>${tr('oe_back')}</span><span>[RESET]</span></div></div>`;
       } else {
         const themeNames = { 'oem-plus': 'OEM+ B5', 'oe-fallback': 'OE FIS', 'modern-dark': 'MODERN', 'sport': 'SPORT' };
         const rows = [
-          ['MOTYW', themeNames[ui.settings.theme]],
-          ['NADWOZIE', ui.settings.bodyType === 'variant' ? 'VARIANT' : 'SEDAN'],
-          ['JASNOŚĆ', ui.settings.brightnessMode === 'AUTO' ? 'AUTO' : `${ui.settings.brightnessManualPct}%`],
-          ['BARWA LCD', `${6500 + ui.settings.colorTempStep * 200}K`],
-          ['SERWO', `${ui.settings.vacuumThreshold.toFixed(2)}`],
-          ['KALIBR.', `${ui.settings.speedCalibPct}%`],
-          ['K-LINE', ui.settings.klineMode === 'AUTO' ? 'AUTO' : 'VCDS'],
-          ['WI-FI OTA', '>'],
+          [tr('oe_theme'), themeNames[ui.settings.theme]],
+          [tr('oe_lang'), tr('val_lang')],
+          [tr('oe_body'), ui.settings.bodyType === 'variant' ? 'VARIANT' : 'SEDAN'],
+          [tr('oe_bright'), ui.settings.brightnessMode === 'AUTO' ? tr('val_auto') : `${ui.settings.brightnessManualPct}%`],
+          [tr('oe_color'), `${6500 + ui.settings.colorTempStep * 200}K`],
+          [tr('oe_servo'), `${ui.settings.vacuumThreshold.toFixed(2)}`],
+          [tr('oe_calib'), `${ui.settings.speedCalibPct}%`],
+          [tr('oe_diag'), ui.settings.klineMode === 'AUTO' ? tr('val_auto') : 'VCDS'],
+          [tr('oe_wifi'), '>'],
         ];
-        midHtml = `<div class="oe-list"><div class="oe-list-title">USTAWIENIA</div>` +
+        midHtml = `<div class="oe-list"><div class="oe-list-title">${tr('oe_set')}</div>` +
           rows.map((r, i) => `<div class="oe-list-row ${i === ui.settingsCursor ? 'sel' : ''}"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('') +
           `</div>`;
       }
     } else if (ui.screenIdx === 2) {
-      const len = vehicle.audio.tracks.length;
-      const rows = [];
-      for (let off = -2; off <= 2; off++) {
-        const idx = (vehicle.audio.previewIdx + off + len) % len;
-        const isCur = idx === vehicle.audio.previewIdx;
-        const isPlay = idx === vehicle.audio.trackIdx;
-        const name = vehicle.audio.tracks[idx].title.toUpperCase();
-        rows.push(`<div class="oe-list-row ${isCur ? 'sel' : ''}"><span style="width:14px;flex-shrink:0;">${isPlay ? '>' : ' '}</span>${isCur ? renderMarquee(name) : `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${name}</span>`}</div>`);
+      const a = vehicle.audio;
+      if (a.view === 'folders') {
+        const fLen = a.folders.length;
+        const rows = [];
+        for (let off = -2; off <= 2; off++) {
+          const idx = (a.previewFolderIdx + off + fLen) % fLen;
+          const isCur = idx === a.previewFolderIdx;
+          const isPlayF = idx === a.playingFolderIdx;
+          const fName = a.folders[idx].name.toUpperCase();
+          rows.push(`<div class="oe-list-row ${isCur ? 'sel' : ''}"><span style="width:14px;flex-shrink:0;">${isPlayF ? '>' : ' '}</span>${isCur ? renderMarquee(fName) : `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${fName}</span>`}</div>`);
+          if (isPlayF) {
+            rows.push(`<div style="font-size:10.5px;padding:0 7px 3px 21px;color:#d61c0e;">${renderMarquee(trk.title.toUpperCase())}</div>`);
+          }
+        }
+        midHtml = `<div class="oe-list"><div class="oe-list-title">${tr('oe_folders')}</div>${rows.join('')}</div>`;
+      } else {
+        const folder = getBrowsedFolder();
+        const tLen = folder.tracks.length;
+        const rows = [];
+        for (let off = -2; off <= 2; off++) {
+          const idx = (a.previewTrackIdx + off + tLen) % tLen;
+          const isCur = idx === a.previewTrackIdx;
+          const isPlay = (a.browsedFolderIdx === a.playingFolderIdx && idx === a.playingTrackIdx);
+          const name = folder.tracks[idx].title.toUpperCase();
+          rows.push(`<div class="oe-list-row ${isCur ? 'sel' : ''}"><span style="width:14px;flex-shrink:0;">${isPlay ? '>' : ' '}</span>${isCur ? renderMarquee(name) : `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${name}</span>`}</div>`);
+        }
+        const browsing = !(a.browsedFolderIdx === a.playingFolderIdx && a.previewTrackIdx === a.playingTrackIdx);
+        midHtml = `<div class="oe-list"><div class="oe-list-title">${browsing ? tr('oe_preview_play') : folder.name.slice(0, 18).toUpperCase()}</div>${rows.join('')}</div>`;
       }
-      const browsing = vehicle.audio.previewIdx !== vehicle.audio.trackIdx;
-      midHtml = `<div class="oe-list"><div class="oe-list-title">${browsing ? 'PODGLĄD [RESET=GRAJ]' : 'LISTA UTWORÓW'}</div>${rows.join('')}</div>`;
     } else if (ui.screenIdx === 1) {
-      midHtml = `<div class="oe-list"><div class="oe-list-title">STATUS POJAZDU</div><div class="oe-list-row"><span>PŁYN CHŁ.</span><span>${vehicle.coolantC} °C</span></div><div class="oe-list-row"><span>OLEJ G266</span><span>${vehicle.oilC} °C</span></div><div class="oe-list-row"><span>SERWO HAM.</span><span>${vehicle.vacuumBar.toFixed(2)} bar</span></div><div class="oe-list-row"><span>AKUMULATOR</span><span>${vehicle.voltageV.toFixed(1)} V</span></div></div>`;
+      midHtml = `<div class="oe-list"><div class="oe-list-title">${tr('hd_gauges').toUpperCase()} (${ui.gaugePage + 1}/3)</div><div class="oe-list-row"><span>${tr('oe_coolant')}</span><span>${vehicle.coolantC} °C</span></div><div class="oe-list-row"><span>${tr('oe_oil')}</span><span>${vehicle.oilC} °C</span></div><div class="oe-list-row"><span>${tr('oe_servo_l')}</span><span>${vehicle.vacuumBar.toFixed(2)} bar</span></div><div class="oe-list-row"><span>${tr('oe_bat')}</span><span>${vehicle.voltageV.toFixed(1)} V</span></div></div>`;
     } else if (ui.screenIdx === 3) {
-      midHtml = `<div class="oe-list"><div class="oe-list-title">STOPER ${ui.perfMode === 0 ? '0-100' : '80-120'}</div><div class="oe-mfa-row" style="justify-content:center;margin:16px 0;"><span class="oe-mfa-val" style="font-size:52px;">${(ui.perfElapsedMs / 1000).toFixed(2)}</span><span class="oe-mfa-unit">s</span></div><div class="oe-list-row"><span>STATUS</span><span>${ui.perfState}</span></div></div>`;
+      midHtml = `<div class="oe-list"><div class="oe-list-title">${tr('oe_timer')} ${ui.perfMode === 0 ? '0-100' : ui.perfMode === 1 ? '80-120' : tr('tab_history')} (${ui.perfMode + 1}/3)</div><div class="oe-mfa-row" style="justify-content:center;margin:16px 0;"><span class="oe-mfa-val" style="font-size:52px;">${(ui.perfElapsedMs / 1000).toFixed(2)}</span><span class="oe-mfa-unit">s</span></div><div class="oe-list-row"><span>${tr('oe_status')}</span><span>${ui.perfState}</span></div></div>`;
     } else {
       const mod = vehicle.dtcModules[ui.dtcModuleIdx];
       midHtml = ui.inDtcSubmenu
-        ? `<div class="oe-list"><div class="oe-list-title">DTC ${mod.addr} ${mod.name.slice(0, 12)}</div>${mod.codes.length ? mod.codes.map(c => `<div class="oe-list-row sel"><span>${c.code}</span></div><div style="font-size:11px;padding:4px 0;">${c.desc.toUpperCase()}</div>`).join('') : `<div class="oe-list-row"><span>BRAK BŁĘDÓW</span><span>OK</span></div>`}</div>`
-        : `<div class="oe-list"><div class="oe-list-title">DIAGNOSTYKA KWP1281</div><div class="oe-list-row"><span>BOOST 011</span><span>${vehicle.boostBar.toFixed(2)} bar</span></div><div class="oe-list-row"><span>SYNCHRO 004</span><span>${vehicle.synchroDeg.toFixed(1)} KW</span></div><div class="oe-list-row"><span>C1/C2 013</span><span>${vehicle.injCorr[0].toFixed(2)}/${vehicle.injCorr[1].toFixed(2)}</span></div><div class="oe-list-row ${ui.diagPage === 4 ? 'sel' : ''}"><span>SKANER DTC</span><span>[RESET]</span></div></div>`;
+        ? `<div class="oe-list"><div class="oe-list-title">${tr('oe_faults')}: ${tr(mod.nameKey)} (${ui.dtcModuleIdx + 1}/5)</div>${mod.codes.length ? mod.codes.map(c => `<div class="oe-list-row sel"><span>${c.code}</span></div><div style="font-size:11px;padding:4px 0;">${tr(c.descKey).toUpperCase()}</div>`).join('') : `<div class="oe-list-row"><span>${tr('no_faults')}</span><span>OK</span></div>`}</div>`
+        : `<div class="oe-list"><div class="oe-list-title">${tr('hd_diag').toUpperCase()} (${ui.diagPage + 1}/5)</div><div class="oe-list-row"><span>${tr('oe_boost')}</span><span>${vehicle.boostBar.toFixed(2)} bar</span></div><div class="oe-list-row"><span>${tr('oe_timing')}</span><span>${vehicle.synchroDeg.toFixed(1)}°</span></div><div class="oe-list-row"><span>${tr('oe_inj')}</span><span>${vehicle.injCorr[0].toFixed(2)}/${vehicle.injCorr[1].toFixed(2)}</span></div><div class="oe-list-row ${ui.diagPage === 4 ? 'sel' : ''}"><span>${tr('oe_faults')}</span><span>[RESET]</span></div></div>`;
     }
 
     const botHtml = `
@@ -1201,8 +1636,8 @@
         <div class="oe-temp-val">${isIce ? vagIcon('snow', 28, '#ff2414') : ''}<span>${tempSign}${vehicle.extTempC.toFixed(1)}°C</span></div>
       </div>
       <div class="oe-bot-status">
-        <span>3B0 920 • OE FIS</span>
-        <span>${vehicle.doors.trunk ? vagIcon('trunk', 16, '#ff2414') : ''}${anyDoorOpen() ? ' DRZWI' : 'OK'}</span>
+        <span>MFA ${ui.mfaMemory}</span>
+        <span>${vehicle.doors.trunk ? vagIcon('trunk', 16, '#ff2414') : ''}${anyDoorOpen() ? ' ' + tr('oe_doors') : 'OK'}</span>
       </div>`;
 
     return `<div class="oe-shell"><div class="oe-zone-top">${topHtml}</div><div class="oe-zone-mid">${midHtml}</div><div class="oe-zone-bot">${botHtml}</div></div>`;
@@ -1214,7 +1649,6 @@
     const calSpd = getCalibratedSpeed();
     const overspeed = vehicle.osmLimit > 0 && calSpd > vehicle.osmLimit + 5;
 
-    // Górny pasek ostrzeżeń: WYŁĄCZNIE deterministyczne ikonki VAG (zero napisów!)
     const icons = [];
     const crit = getActiveCriticalAlert();
     if (crit && Date.now() < ui.criticalMutedUntil) {
@@ -1228,10 +1662,10 @@
 
     if (anyDoorOpen() && ui.doorsDismissed) {
       if (vehicle.doors.fl || vehicle.doors.fr || vehicle.doors.rl || vehicle.doors.rr || vehicle.doors.hood) {
-        icons.push(`<span class="au-warn-ico" title="Otwarte drzwi">${vagIcon('door', 20, 'currentColor')}</span>`);
+        icons.push(`<span class="au-warn-ico" title="${tr('oe_doors')}">${vagIcon('door', 20, 'currentColor')}</span>`);
       }
       if (vehicle.doors.trunk) {
-        icons.push(`<span class="au-warn-ico" title="Otwarta klapa">${vagIcon('trunk', 20, 'currentColor')}</span>`);
+        icons.push(`<span class="au-warn-ico" title="${tr('door_trunk')}">${vagIcon('trunk', 20, 'currentColor')}</span>`);
       }
     }
 
@@ -1251,9 +1685,84 @@
         ${osmHtml}
       </div>`;
 
-    if (ui.screenIdx === 0) {
-      const tr = vehicle.audio.tracks[vehicle.audio.trackIdx];
-      html += `<div class="au-audio-line">${vagIcon('music', 13, 'var(--accent)')}${renderMarquee(tr.title)}</div>`;
+    const opp = vehicle.activeOpp;
+    const nextCam = vehicle.pointAlerts.length ? vehicle.pointAlerts[0] : null;
+    const secondCam = vehicle.pointAlerts.length > 1 ? vehicle.pointAlerts[1] : null;
+
+    if (nextCam) {
+      const progPct = Math.max(0, Math.min(100, ((nextCam.totalDistM - nextCam.remDistM) / Math.max(1, nextCam.totalDistM)) * 100));
+      const nextHint = secondCam
+        ? ` • ${tr('next_prefix')}: ${secondCam.type === 'REDLIGHT' ? 'RED' : 'CAM'} ${Math.round(secondCam.remDistM)}m`
+        : '';
+
+      if (nextCam.type === 'SPEEDCAM') {
+        const over = calSpd > nextCam.limitKmh;
+        html += `
+          <div class="au-road-strip ${over ? 'state-crit' : 'state-warn'}">
+            <div class="road-row">
+              <div class="road-left">
+                ${vagIcon('camera', 22, over ? 'var(--red)' : 'var(--amber)')}
+                <div class="road-title-wrap">
+                  <span class="road-title">${tr('cam_title')} • ${nextCam.limitKmh}</span>
+                  <span class="road-sub">${over ? tr('slow_down') : tr('in_limit')}${nextHint}</span>
+                </div>
+              </div>
+              <div class="road-right"><span class="road-val">${Math.round(nextCam.remDistM)}</span><span class="road-unit">m</span></div>
+            </div>
+            <div class="road-prog-track"><div class="road-prog-fill" style="width:${progPct.toFixed(1)}%"></div></div>
+          </div>`;
+      } else {
+        html += `
+          <div class="au-road-strip state-crit">
+            <div class="road-row">
+              <div class="road-left">
+                ${vagIcon('redlight', 22, '#ffffff')}
+                <div class="road-title-wrap">
+                  <span class="road-title">${tr('redlight_title')}</span>
+                  <span class="road-sub">${tr('redlight_sub')}${nextHint}</span>
+                </div>
+              </div>
+              <div class="road-right"><span class="road-val">${Math.round(nextCam.remDistM)}</span><span class="road-unit">m</span></div>
+            </div>
+            <div class="road-prog-track"><div class="road-prog-fill" style="width:${progPct.toFixed(1)}%"></div></div>
+          </div>`;
+      }
+
+      if (opp.active) {
+        const avg = opp.elapsedSec > 0.4 ? (opp.traveledM / opp.elapsedSec) * 3.6 : calSpd;
+        const overOpp = avg > opp.limitKmh;
+        const distOpp = opp.remDistM >= 1000 ? `${(opp.remDistM / 1000).toFixed(1)} km` : `${Math.round(opp.remDistM)} m`;
+        html += `
+          <div class="au-road-subbar ${overOpp ? 'state-crit' : ''}">
+            <span>${tr('opp_short')} ${tr('avg_prefix')} ${Math.round(avg)} / ${opp.limitKmh} km/h</span>
+            <span class="sub-meta">${distOpp}</span>
+          </div>`;
+      }
+    } else if (opp.active) {
+      const avg = opp.elapsedSec > 0.4 ? (opp.traveledM / opp.elapsedSec) * 3.6 : calSpd;
+      const avgRound = Math.round(avg);
+      const over = avg > opp.limitKmh;
+      const progPct = Math.max(0, Math.min(100, ((opp.totalDistM - opp.remDistM) / Math.max(1, opp.totalDistM)) * 100));
+      const distTxt = opp.remDistM >= 1000 ? `${(opp.remDistM / 1000).toFixed(1)} km` : `${Math.round(opp.remDistM)} m`;
+      html += `
+        <div class="au-road-strip ${over ? 'state-crit' : 'state-ok'}">
+          <div class="road-row">
+            <div class="road-left">
+              ${vagIcon('opp', 22, over ? 'var(--red)' : 'var(--green)')}
+              <div class="road-title-wrap">
+                <span class="road-title">${tr('opp_short')} • MAX ${opp.limitKmh}</span>
+                <span class="road-sub">${tr('opp_to_end')}: ${distTxt}</span>
+              </div>
+            </div>
+            <div class="road-right">
+              <span class="road-unit" style="margin-right:3px;">${tr('avg_prefix')}</span><span class="road-val">${avgRound}</span><span class="road-unit">km/h</span>
+            </div>
+          </div>
+          <div class="road-prog-track"><div class="road-prog-fill" style="width:${progPct.toFixed(1)}%"></div></div>
+        </div>`;
+    } else if (ui.screenIdx === 0) {
+      const trk = getPlayingTrack();
+      html += `<div class="au-audio-line">${vagIcon('music', 13, 'var(--accent)')}${renderMarquee(trk.title)}</div>`;
     }
     return html;
   }
@@ -1271,27 +1780,27 @@
     return `
       <div class="fis-layout">
         <div class="fis-mem-bar">
-          <span class="fis-mem-tag"><span class="fis-mem-num ${ui.mfaMemory === 2 ? 'm2' : ''}">${ui.mfaMemory}</span><span>${ui.mfaMemory === 1 ? 'MFA TRIP' : 'MFA STAŁA'}</span></span>
+          <span class="fis-mem-tag"><span class="fis-mem-num ${ui.mfaMemory === 2 ? 'm2' : ''}">${ui.mfaMemory}</span><span>${ui.mfaMemory === 1 ? tr('mfa_trip') : tr('mfa_total')}</span></span>
           <span style="color:var(--dim);">${ui.mfaItemIdx + 1} / ${MFA_ITEMS.length}</span>
         </div>
         <div class="fis-center">
-          <div class="fis-label">${item.label}</div>
+          <div class="fis-label">${tr(item.labelKey)}</div>
           <div class="fis-big-val">${rd.val}</div>
           <div class="fis-big-unit">${rd.unit}</div>
           <div class="fis-ticks">${ticks}</div>
         </div>
         <div class="fis-data-grid">
-          <div class="fis-datum ${oilCrit ? 'crit' : oilWarn ? 'warn' : ''}"><span>Olej</span><strong>${vehicle.oilC}<small> °C</small></strong></div>
-          <div class="fis-datum ${coolCrit ? 'crit' : coolWarn ? 'warn' : ''}"><span>Temp. płynu</span><strong>${vehicle.coolantC}<small> °C</small></strong></div>
-          <div class="fis-datum"><span>Zasięg</span><strong>${vehicle.fuelRangeKm}<small> km</small></strong></div>
-          <div class="fis-datum"><span>Prędkość</span><strong>${calSpd}<small> km/h</small></strong></div>
+          <div class="fis-datum ${oilCrit ? 'crit' : oilWarn ? 'warn' : ''}"><span>${tr('lbl_oil')}</span><strong>${vehicle.oilC}<small> °C</small></strong></div>
+          <div class="fis-datum ${coolCrit ? 'crit' : coolWarn ? 'warn' : ''}"><span>${tr('lbl_coolant')}</span><strong>${vehicle.coolantC}<small> °C</small></strong></div>
+          <div class="fis-datum"><span>${tr('lbl_range')}</span><strong>${vehicle.fuelRangeKm}<small> km</small></strong></div>
+          <div class="fis-datum"><span>${tr('lbl_speed')}</span><strong>${calSpd}<small> km/h</small></strong></div>
         </div>
       </div>`;
   }
 
   function renderModernGauge() {
-    const meta = ui.peakHold ? 'PEAK HOLD' : `STR ${ui.gaugePage + 1}/3`;
     const isSport = ui.settings.theme === 'sport';
+    const subTabs = renderSubTabs([tr('tab_engine'), tr('tab_turbo'), tr('tab_servo')], ui.gaugePage);
 
     if (ui.gaugePage === 0) {
       const coolSt = vehicle.coolantC > 108 ? 'crit' : vehicle.coolantC > 96 ? 'warn' : (isSport ? 'sport-ramp' : 'accent');
@@ -1300,91 +1809,136 @@
       const voltSt = vehicle.voltageV < 12.2 || vehicle.voltageV > 14.9 ? 'warn' : 'accent';
 
       return `
-        <div class="au-head"><span class="au-head-title">Parametry silnika</span><span class="au-head-meta ${ui.peakHold ? 'hi' : ''}">${meta}</span></div>
+        <div class="au-head"><span class="au-head-title">${tr('hd_gauges')}</span><span class="au-head-meta ${ui.peakHold ? 'hi' : ''}">${ui.peakHold ? tr('peak_hold') : tr('live')}</span></div>
+        ${subTabs}
         <div class="inst-stack">
           <div class="inst-row">
-            <div class="inst-row-top"><span class="inst-name">${vagIcon('coolant', 14)} Płyn (real CAN)</span><span class="inst-readout ${coolSt === 'crit' ? 'crit' : coolSt === 'warn' ? 'warn' : ''}">${vehicle.coolantC}<small>°C</small></span></div>
+            <div class="inst-row-top"><span class="inst-name">${vagIcon('coolant', 14)} ${tr('coolant_full')}</span><span class="inst-readout ${coolSt === 'crit' ? 'crit' : coolSt === 'warn' ? 'warn' : ''}">${vehicle.coolantC}<small>°C</small></span></div>
             ${renderSegBar((vehicle.coolantC - 45) / 85, coolSt)}
-            <div class="inst-sub"><span>45°</span><span>${ui.peakHold ? 'MAX ' + ui.peaks.coolant + '°C' : 'BEZ PLATEAU 90°'}</span><span>130°</span></div>
+            <div class="inst-sub"><span>45°</span><span>${ui.peakHold ? 'MAX ' + ui.peaks.coolant + '°C' : tr('norm_coolant')}</span><span>130°</span></div>
           </div>
           <div class="inst-row">
-            <div class="inst-row-top"><span class="inst-name">${vagIcon('oil', 14)} Olej G266</span><span class="inst-readout ${oilSt === 'crit' ? 'crit' : oilSt === 'warn' ? 'warn' : ''}">${vehicle.oilC}<small>°C</small></span></div>
+            <div class="inst-row-top"><span class="inst-name">${vagIcon('oil', 14)} ${tr('lbl_oil')}</span><span class="inst-readout ${oilSt === 'crit' ? 'crit' : oilSt === 'warn' ? 'warn' : ''}">${vehicle.oilC}<small>°C</small></span></div>
             ${renderSegBar((vehicle.oilC - 40) / 100, oilSt)}
-            <div class="inst-sub"><span>40°</span><span>${ui.peakHold ? 'MAX ' + ui.peaks.oil + '°C' : (vehicle.faults.oilLevel ? 'POZIOM NISKI' : 'POZIOM OK')}</span><span>140°</span></div>
+            <div class="inst-sub"><span>40°</span><span>${ui.peakHold ? 'MAX ' + ui.peaks.oil + '°C' : (vehicle.faults.oilLevel ? tr('lvl_low') : tr('lvl_ok'))}</span><span>140°</span></div>
           </div>
           <div class="inst-row">
-            <div class="inst-row-top"><span class="inst-name">${vagIcon('brakeSys', 14)} Serwo ham.</span><span class="inst-readout ${vacSt === 'crit' ? 'crit' : vacSt === 'warn' ? 'warn' : ''}">${vehicle.vacuumBar.toFixed(2)}<small>bar</small></span></div>
+            <div class="inst-row-top"><span class="inst-name">${vagIcon('brakeSys', 14)} ${tr('servo_full')}</span><span class="inst-readout ${vacSt === 'crit' ? 'crit' : vacSt === 'warn' ? 'warn' : ''}">${vehicle.vacuumBar.toFixed(2)}<small>bar</small></span></div>
             ${renderSegBar(Math.abs(vehicle.vacuumBar), vacSt)}
-            <div class="inst-sub"><span>0.0</span><span>${ui.peakHold ? 'MIN ' + ui.peaks.minVac.toFixed(2) : 'PRÓG ' + ui.settings.vacuumThreshold.toFixed(2)}</span><span>-1.0</span></div>
+            <div class="inst-sub"><span>0.0</span><span>${ui.peakHold ? 'MIN ' + ui.peaks.minVac.toFixed(2) : tr('thresh') + ' ' + ui.settings.vacuumThreshold.toFixed(2)}</span><span>-1.0</span></div>
           </div>
           <div class="inst-row">
-            <div class="inst-row-top"><span class="inst-name">${vagIcon('battery', 14)} Napięcie</span><span class="inst-readout ${voltSt === 'warn' ? 'warn' : ''}">${vehicle.voltageV.toFixed(1)}<small>V</small></span></div>
+            <div class="inst-row-top"><span class="inst-name">${vagIcon('battery', 14)} ${tr('battery')}</span><span class="inst-readout ${voltSt === 'warn' ? 'warn' : ''}">${vehicle.voltageV.toFixed(1)}<small>V</small></span></div>
             ${renderSegBar((vehicle.voltageV - 11.0) / 4.2, voltSt)}
-            <div class="inst-sub"><span>11.0V</span><span>${ui.peakHold ? 'MIN ' + ui.peaks.minVolt.toFixed(1) + 'V' : 'ADS1115'}</span><span>15.2V</span></div>
+            <div class="inst-sub"><span>11.0V</span><span>${ui.peakHold ? 'MIN ' + ui.peaks.minVolt.toFixed(1) + 'V' : tr('charging')}</span><span>15.2V</span></div>
           </div>
         </div>`;
     }
 
     if (ui.gaugePage === 1) {
       return `
-        <div class="au-head"><span class="au-head-title">Doładowanie Turbo</span><span class="au-head-meta ${vehicle.klinePausedForVcds ? 'hi' : ''}">${vehicle.klinePausedForVcds ? 'PAUZA VCDS' : 'KWP1281 • 4Hz'}</span></div>
+        <div class="au-head"><span class="au-head-title">${tr('hd_gauges')}</span><span class="au-head-meta ${vehicle.klinePausedForVcds || ui.peakHold ? 'hi' : ''}">${vehicle.klinePausedForVcds ? tr('pause_vcds') : (ui.peakHold ? tr('peak_hold') : tr('live'))}</span></div>
+        ${subTabs}
         <div class="boost-main">
-          <div class="inst-sub"><span>BLOK 011 • ATJ 1.9 TDI PD</span><span>N75: ${vehicle.n75Pct}%</span></div>
+          <div class="inst-sub"><span>${tr('turbo_boost')}</span><span>N75: ${vehicle.n75Pct}%</span></div>
           <div class="boost-big"><span class="num">${vehicle.klinePausedForVcds ? '---' : vehicle.boostBar.toFixed(2)}</span><span class="unit">BAR</span></div>
           ${renderSegBar(vehicle.klinePausedForVcds ? 0 : (vehicle.boostBar + 0.1) / 1.9, isSport ? 'sport-ramp' : (vehicle.boostBar > 1.45 ? 'warn' : 'accent'))}
-          <div class="inst-sub" style="margin-top:5px;"><span>0.0</span><span>${ui.peakHold ? 'PEAK ' + ui.peaks.boost.toFixed(2) + ' BAR' : 'ZADANE ' + vehicle.boostTargetBar.toFixed(2)}</span><span>1.8</span></div>
+          <div class="inst-sub" style="margin-top:5px;"><span>0.0</span><span>${ui.peakHold ? 'PEAK ' + ui.peaks.boost.toFixed(2) + ' BAR' : tr('target') + ' ' + vehicle.boostTargetBar.toFixed(2) + ' BAR'}</span><span>1.8</span></div>
         </div>
         <div class="fis-data-grid" style="border-top:none;padding-top:4px;">
-          <div class="fis-datum"><span>Obroty</span><strong>${vehicle.rpm}<small> rpm</small></strong></div>
-          <div class="fis-datum"><span>Płyn / Olej</span><strong>${vehicle.coolantC}° / ${vehicle.oilC}°</strong></div>
-          <div class="fis-datum"><span>Serwo ham.</span><strong>${vehicle.vacuumBar.toFixed(2)}<small> bar</small></strong></div>
-          <div class="fis-datum"><span>Ładowanie</span><strong>${vehicle.voltageV.toFixed(1)}<small> V</small></strong></div>
+          <div class="fis-datum"><span>${tr('rpm')}</span><strong>${vehicle.rpm}<small> rpm</small></strong></div>
+          <div class="fis-datum"><span>${tr('cool_oil')}</span><strong>${vehicle.coolantC}° / ${vehicle.oilC}°</strong></div>
+          <div class="fis-datum"><span>${tr('servo_short')}</span><strong>${vehicle.vacuumBar.toFixed(2)}<small> bar</small></strong></div>
+          <div class="fis-datum"><span>${tr('battery')}</span><strong>${vehicle.voltageV.toFixed(1)}<small> V</small></strong></div>
         </div>`;
     }
 
     return `
-      <div class="au-head"><span class="au-head-title">Oscyloskop Podciśnienia</span><span class="au-head-meta ${isVacuumCritical() ? 'hi' : ''}">${isVacuumCritical() ? 'ALARM' : 'SERWO OK'}</span></div>
+      <div class="au-head"><span class="au-head-title">${tr('hd_gauges')}</span><span class="au-head-meta ${isVacuumCritical() ? 'hi' : ''}">${isVacuumCritical() ? tr('alarm') : tr('servo_ok')}</span></div>
+      ${subTabs}
       <div class="scope-wrap">
-        <div class="boost-big" style="margin:0;"><span class="num" style="font-size:42px;color:${isVacuumCritical() ? 'var(--red)' : 'var(--fg)'}">${vehicle.vacuumBar.toFixed(2)}</span><span class="unit">BAR</span></div>
-        <canvas class="scope-canvas" id="vacSparkCanvas" width="288" height="175"></canvas>
-        <div class="inst-sub"><span>ZAKRES -1.00 .. 0.00 BAR</span><span style="color:var(--red);">PRÓG ${ui.settings.vacuumThreshold.toFixed(2)} BAR</span></div>
+        <div class="boost-big" style="margin:0;"><span class="num" style="font-size:40px;color:${isVacuumCritical() ? 'var(--red)' : 'var(--fg)'}">${vehicle.vacuumBar.toFixed(2)}</span><span class="unit">BAR</span></div>
+        <canvas class="scope-canvas" id="vacSparkCanvas" width="288" height="150"></canvas>
+        <div class="inst-sub"><span>${tr('scale_vac')}</span><span style="color:var(--red);">${tr('thresh')} ${ui.settings.vacuumThreshold.toFixed(2)} BAR</span></div>
       </div>`;
   }
 
   function renderModernAudio() {
-    const tr = vehicle.audio.tracks[vehicle.audio.trackIdx];
-    const pct = Math.min(100, (vehicle.audio.elapsedSec / tr.totalSec) * 100);
+    const a = vehicle.audio;
+    const playingTrk = getPlayingTrack();
+    const pct = Math.min(100, (a.elapsedSec / playingTrk.totalSec) * 100);
     const t = performance.now() / 180;
     const eqH = [0, 1, 2, 3, 4, 5, 6].map(i => Math.round(4 + (Math.sin(t * (1.1 + i * 0.27) + i * 1.1) * 0.5 + 0.5) * 12));
-    const len = vehicle.audio.tracks.length;
-    const browsing = vehicle.audio.previewIdx !== vehicle.audio.trackIdx;
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
+    if (a.view === 'folders') {
+      const fLen = a.folders.length;
+      const listRows = [];
+      for (let off = -2; off <= 2; off++) {
+        const idx = (a.previewFolderIdx + off + fLen) % fLen;
+        const isCursor = idx === a.previewFolderIdx;
+        const isPlayingFolder = idx === a.playingFolderIdx;
+        const fName = a.folders[idx].name;
+        const cls = `audio-row${isPlayingFolder ? ' playing' : ''}${isCursor ? ' cursor' : ''}${isCursor && !isPlayingFolder ? ' pending' : ''}`;
+        const marker = isPlayingFolder ? vagIcon('music', 13, 'var(--accent)') : vagIcon('folder', 13, isCursor ? '#ffffff' : 'var(--dim)');
+        const titleHtml = isCursor
+          ? renderMarquee(fName)
+          : `<div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(fName)}</div>`;
+        const subHtml = isPlayingFolder
+          ? `<div class="audio-row-sub">${renderMarquee(playingTrk.title)}</div>`
+          : '';
+        listRows.push(`<div class="${cls}"><span class="audio-row-marker">${marker}</span><div class="audio-row-body">${titleHtml}${subHtml}</div></div>`);
+      }
+
+      return `
+        <div class="audio-view">
+          <div class="au-head" style="margin-bottom:8px;">
+            <span class="au-head-title audio-head-folder">${vagIcon('folder', 13, 'var(--accent)')}<span>${tr('hd_folders')}</span></span>
+            <div class="audio-eq">${eqH.map(h => `<span style="height:${h}px"></span>`).join('')}</div>
+          </div>
+
+          <div class="audio-top-prog">
+            <div class="audio-prog-track"><div class="audio-prog-fill" style="width:${pct}%"></div></div>
+            <div class="audio-time-row">
+              <span>${formatMMSS(a.elapsedSec)}</span>
+              <span class="audio-browse-hint">${tr('reset_open')}</span>
+            </div>
+          </div>
+
+          <div class="audio-playlist">${listRows.join('')}</div>
+        </div>`;
+    }
+
+    // Widok utworów wewnątrz otwartego folderu
+    const folder = getBrowsedFolder();
+    const tLen = folder.tracks.length;
+    const browsing = !(a.browsedFolderIdx === a.playingFolderIdx && a.previewTrackIdx === a.playingTrackIdx);
     const listRows = [];
     for (let off = -3; off <= 3; off++) {
-      const idx = (vehicle.audio.previewIdx + off + len) % len;
-      const isCursor = idx === vehicle.audio.previewIdx;
-      const isPlaying = idx === vehicle.audio.trackIdx;
-      const itemTitle = vehicle.audio.tracks[idx].title;
+      const idx = (a.previewTrackIdx + off + tLen) % tLen;
+      const isCursor = idx === a.previewTrackIdx;
+      const isPlaying = (a.browsedFolderIdx === a.playingFolderIdx && idx === a.playingTrackIdx);
+      const itemTitle = folder.tracks[idx].title;
       const cls = `audio-row${isPlaying ? ' playing' : ''}${isCursor ? ' cursor' : ''}${isCursor && !isPlaying ? ' pending' : ''}`;
       const marker = isPlaying ? vagIcon('music', 12, 'var(--accent)') : (isCursor ? '>' : '');
       const titleHtml = isCursor
         ? renderMarquee(itemTitle)
-        : `<div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">${itemTitle.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</div>`;
+        : `<div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">${esc(itemTitle)}</div>`;
       listRows.push(`<div class="${cls}"><span class="audio-row-marker">${marker}</span>${titleHtml}</div>`);
     }
 
     return `
       <div class="audio-view">
         <div class="au-head" style="margin-bottom:8px;">
-          <span class="au-head-title">Audio</span>
+          <div class="au-head-title audio-head-folder">${vagIcon('folder', 13, 'var(--accent)')}${renderMarquee(folder.name)}</div>
           <div class="audio-eq">${eqH.map(h => `<span style="height:${h}px"></span>`).join('')}</div>
         </div>
 
         <div class="audio-top-prog">
           <div class="audio-prog-track"><div class="audio-prog-fill" style="width:${pct}%"></div></div>
           <div class="audio-time-row">
-            <span>${formatMMSS(vehicle.audio.elapsedSec)}</span>
-            <span class="${browsing ? 'audio-browse-hint' : ''}">${browsing ? 'RESET — ODTWÓRZ' : formatMMSS(tr.totalSec)}</span>
+            <span>${formatMMSS(a.elapsedSec)}</span>
+            <span class="${browsing ? 'audio-browse-hint' : ''}">${browsing ? tr('reset_play') : formatMMSS(playingTrk.totalSec)}</span>
           </div>
         </div>
 
@@ -1394,56 +1948,73 @@
 
   function renderModernPerf() {
     const calSpd = getCalibratedSpeed();
-    const titles = ['0–100 km/h', '80–120 km/h', 'Historia'];
+    const titles = ['0–100 km/h', '80–120 km/h', tr('tab_history')];
+    const subTabs = renderSubTabs(['0–100', '80–120', tr('tab_history')], ui.perfMode);
+
     if (ui.perfMode === 2) {
       return `
         <div class="perf-view">
-          <div class="au-head"><span class="au-head-title">Performance • Historia</span><span class="au-head-meta">KALIB ${ui.settings.speedCalibPct}%</span></div>
+          <div class="au-head"><span class="au-head-title">MFA++RACE</span><span class="au-head-meta"></span></div>
+          ${subTabs}
           <div class="kv-table" style="flex:1;">${ui.perfHistory.map((r, i) => `<div class="kv-row"><span>#${i + 1} • ${r.mode} km/h (${r.date})</span><strong>${r.time.toFixed(2)} s</strong></div>`).join('')}</div>
-          <div class="inst-sub"><span>ŹRÓDŁO: CAN ABS/LICZNIK</span><span>UP/DOWN TRYB</span></div>
+          <div class="inst-sub"><span>${tr('saved_runs')}</span><span>${tr('reset_clear')}</span></div>
         </div>`;
     }
     const best = ui.perfMode === 0 ? ui.perfBest0100 : ui.perfBest80120;
-    let stText = 'RESET ABY UZBROIĆ';
-    if (ui.perfState === 'ARMED') stText = ui.perfMode === 0 ? (calSpd > 2 ? 'ZATRZYMAJ AUTO (0 KM/H)' : 'GOTOWY — RUSZ GAZEM') : (calSpd > 78 ? 'ZWOLNIJ PONIŻEJ 78 KM/H' : 'GOTOWY — PRZYSPIESZ DO 80');
-    else if (ui.perfState === 'RUNNING') stText = 'POMIAR W TOKU';
-    else if (ui.perfState === 'DONE') stText = 'POMIAR ZAKOŃCZONY';
+    let stText = tr('race_arm');
+    if (ui.perfState === 'ARMED') stText = ui.perfMode === 0 ? (calSpd > 2 ? tr('race_stop0') : tr('race_ready_go')) : (calSpd > 78 ? tr('race_slow78') : tr('race_ready_80'));
+    else if (ui.perfState === 'RUNNING') stText = tr('race_running');
+    else if (ui.perfState === 'DONE') stText = tr('race_done');
     return `
       <div class="perf-view">
-        <div class="au-head"><span class="au-head-title">Performance • ${titles[ui.perfMode]}</span><span class="au-head-meta">KALIB ${ui.settings.speedCalibPct}%</span></div>
+        <div class="au-head"><span class="au-head-title">MFA++RACE</span><span class="au-head-meta"></span></div>
+        ${subTabs}
         <div class="perf-hero"><div class="perf-status ${ui.perfState.toLowerCase()}">${stText}</div><div class="perf-digits">${(ui.perfElapsedMs / 1000).toFixed(2)}<small> s</small></div></div>
         <div class="kv-table">
-          <div class="kv-row"><span>Prędkość skalibrowana (CAN)</span><strong>${calSpd} km/h</strong></div>
-          <div class="kv-row"><span>Najlepszy czas (${titles[ui.perfMode]})</span><strong>${best.toFixed(2)} s</strong></div>
-          <div class="kv-row"><span>Obroty / Doładowanie</span><strong>${vehicle.rpm} / ${vehicle.boostBar.toFixed(2)} bar</strong></div>
+          <div class="kv-row"><span>${tr('lbl_speed')}</span><strong>${calSpd} km/h</strong></div>
+          <div class="kv-row"><span>${tr('best_time')} (${titles[ui.perfMode]})</span><strong>${best.toFixed(2)} s</strong></div>
+          <div class="kv-row"><span>${tr('rpm_boost')}</span><strong>${vehicle.rpm} / ${vehicle.boostBar.toFixed(2)} bar</strong></div>
         </div>
       </div>`;
   }
 
   function renderModernDiag() {
-    const klineMeta = vehicle.klinePausedForVcds ? 'PAUZA VCDS' : 'KWP1281';
+    const diagMeta = vehicle.klinePausedForVcds ? tr('pause_vcds') : tr('active');
+
     if (ui.inDtcSubmenu) {
       const mod = vehicle.dtcModules[ui.dtcModuleIdx];
+      const modTabs = renderSubTabs(
+        vehicle.dtcModules.map(m => tr(m.shortKey)),
+        ui.dtcModuleIdx,
+        vehicle.dtcModules.map(m => m.codes.length > 0)
+      );
       return `
-        <div class="au-head"><span class="au-head-title">DTC ${mod.addr} • ${mod.name}</span><span class="au-head-meta">${ui.dtcModuleIdx + 1}/${vehicle.dtcModules.length}</span></div>
-        <div class="dtc-list">${mod.codes.length ? mod.codes.map(c => `<div class="dtc-entry"><strong>${c.code}</strong>${c.desc}</div>`).join('') : `<div class="dtc-entry ok"><strong>BRAK BŁĘDÓW DTC</strong>Sterownik ${mod.addr} nie zgłasza usterek.</div>`}</div>
-        <div class="inst-sub"><span>RESET [0.9s] KASUJ 0x05</span><span>UP [0.45s] WSTECZ</span></div>`;
+        <div class="au-head"><span class="au-head-title">${tr('faults_hd')} • ${tr(mod.nameKey)}</span><span class="au-head-meta">${mod.codes.length ? mod.codes.length + ' ' + tr('faults_short') : 'OK'}</span></div>
+        ${modTabs}
+        <div class="dtc-list">${mod.codes.length ? mod.codes.map(c => `<div class="dtc-entry"><strong>${c.code}</strong>${tr(c.descKey)}</div>`).join('') : `<div class="dtc-entry ok"><strong>${tr('no_faults')}</strong>${tr('no_faults_desc', { m: tr(mod.nameKey) })}</div>`}</div>
+        <div class="inst-sub"><span>${tr('hold_clear')}</span><span>${tr('up_back')}</span></div>`;
     }
+
+    const totalDtc = vehicle.dtcModules.reduce((acc, m) => acc + m.codes.length, 0);
+    const subTabs = renderSubTabs([tr('tab_turbo'), tr('tab_inj'), tr('tab_timing'), tr('tab_intake'), tr('tab_faults')], ui.diagPage, [false, false, false, false, totalDtc > 0]);
+
     if (ui.diagPage === 0) {
       return `
-        <div class="au-head"><span class="au-head-title">TDI PD • Blok 011 Turbo</span><span class="au-head-meta ${vehicle.klinePausedForVcds ? 'hi' : ''}">${klineMeta}</span></div>
+        <div class="au-head"><span class="au-head-title">${tr('hd_diag')}</span><span class="au-head-meta ${vehicle.klinePausedForVcds ? 'hi' : ''}">${diagMeta}</span></div>
+        ${subTabs}
         <div class="kv-table" style="flex:1;">
-          <div class="kv-row"><span>Ciśnienie zadane</span><strong>${Math.round((vehicle.boostTargetBar + 1.0) * 1000)} mbar</strong></div>
-          <div class="kv-row"><span>Ciśnienie rzeczywiste</span><strong>${Math.round((vehicle.boostBar + 1.0) * 1000)} mbar</strong></div>
-          <div class="kv-row"><span>Zawór N75</span><strong>${vehicle.n75Pct} %</strong></div>
-          <div class="kv-row"><span>Obroty ECU</span><strong>${vehicle.rpm} rpm</strong></div>
+          <div class="kv-row"><span>${tr('boost_req')}</span><strong>${Math.round((vehicle.boostTargetBar + 1.0) * 1000)} mbar</strong></div>
+          <div class="kv-row"><span>${tr('boost_act')}</span><strong>${Math.round((vehicle.boostBar + 1.0) * 1000)} mbar</strong></div>
+          <div class="kv-row"><span>${tr('n75_valve')}</span><strong>${vehicle.n75Pct} %</strong></div>
+          <div class="kv-row"><span>${tr('eng_rpm')}</span><strong>${vehicle.rpm} rpm</strong></div>
         </div>
         ${renderSegBar(vehicle.n75Pct / 100, 'accent')}`;
     }
     if (ui.diagPage === 1) {
       return `
-        <div class="au-head"><span class="au-head-title">Blok 013 / 023 • Wtryski + BIP</span><span class="au-head-meta">${klineMeta}</span></div>
-        <div class="inst-sub" style="margin-bottom:8px;"><span>KOREKCJE [mg/skok] (±2.8)</span><span>BIP</span></div>
+        <div class="au-head"><span class="au-head-title">${tr('hd_diag')}</span><span class="au-head-meta ${vehicle.klinePausedForVcds ? 'hi' : ''}">${diagMeta}</span></div>
+        ${subTabs}
+        <div class="inst-sub" style="margin-bottom:8px;"><span>${tr('inj_corr')}</span><span>BIP</span></div>
         <div class="inj-grid" style="flex:1;">
           ${vehicle.injCorr.map((val, i) => {
             const pct = Math.min(48, (Math.abs(val) / 2.8) * 50);
@@ -1452,61 +2023,64 @@
             return `<div class="inj-line"><span>CYL ${i + 1}</span><div class="inj-track"><div class="inj-zero"></div><div class="inj-bar" style="left:${left}%;width:${pct}%;background:${col};"></div></div><span style="text-align:right;">${val >= 0 ? '+' : ''}${val.toFixed(2)}</span><span style="text-align:right;color:var(--dim);">${vehicle.injBip[i]}</span></div>`;
           }).join('')}
         </div>
-        <div class="inst-sub"><span>ATJ POMPOWTRYSKIWACZE</span><span style="color:var(--green);">W NORMIE</span></div>`;
+        <div class="inst-sub"><span>${tr('injectors')}</span><span style="color:var(--green);">${tr('in_norm')}</span></div>`;
     }
     if (ui.diagPage === 2) {
       const ok = Math.abs(vehicle.synchroDeg) <= 1.0;
       return `
-        <div class="au-head"><span class="au-head-title">Blok 004 • Synchro rozrządu</span><span class="au-head-meta">${klineMeta}</span></div>
-        <div class="fis-center" style="flex:1;"><div class="fis-label">Kąt synchronizacji wałka</div><div class="fis-big-val" style="font-size:56px;color:${ok ? 'var(--green)' : 'var(--amber)'}">${vehicle.synchroDeg >= 0 ? '+' : ''}${vehicle.synchroDeg.toFixed(1)}°</div><div class="fis-big-unit">KW (IDEAŁ -1.0° .. +1.0°)</div></div>`;
+        <div class="au-head"><span class="au-head-title">${tr('hd_diag')}</span><span class="au-head-meta ${vehicle.klinePausedForVcds ? 'hi' : ''}">${diagMeta}</span></div>
+        ${subTabs}
+        <div class="fis-center" style="flex:1;"><div class="fis-label">${tr('timing_lbl')}</div><div class="fis-big-val" style="font-size:56px;color:${ok ? 'var(--green)' : 'var(--amber)'}">${vehicle.synchroDeg >= 0 ? '+' : ''}${vehicle.synchroDeg.toFixed(1)}°</div><div class="fis-big-unit">${tr('timing_norm')}</div></div>`;
     }
     if (ui.diagPage === 3) {
       return `
-        <div class="au-head"><span class="au-head-title">Blok 003 / 007 • MAF & Temp</span><span class="au-head-meta">${klineMeta}</span></div>
+        <div class="au-head"><span class="au-head-title">${tr('hd_diag')}</span><span class="au-head-meta ${vehicle.klinePausedForVcds ? 'hi' : ''}">${diagMeta}</span></div>
+        ${subTabs}
         <div class="kv-table" style="flex:1;">
-          <div class="kv-row"><span>MAF zadany</span><strong>${vehicle.mafSpec} mg/skok</strong></div>
-          <div class="kv-row"><span>MAF rzeczywisty</span><strong>${vehicle.mafAct} mg/skok</strong></div>
-          <div class="kv-row"><span>Wysterowanie EGR</span><strong>${vehicle.egrPct} %</strong></div>
-          <div class="kv-row"><span>Temp. paliwa / IAT</span><strong>${vehicle.fuelTempC}° / ${vehicle.iatTempC}°C</strong></div>
+          <div class="kv-row"><span>${tr('maf_req')}</span><strong>${vehicle.mafSpec} mg/str</strong></div>
+          <div class="kv-row"><span>${tr('maf_act')}</span><strong>${vehicle.mafAct} mg/str</strong></div>
+          <div class="kv-row"><span>${tr('egr_valve')}</span><strong>${vehicle.egrPct} %</strong></div>
+          <div class="kv-row"><span>${tr('fuel_iat')}</span><strong>${vehicle.fuelTempC}° / ${vehicle.iatTempC}°C</strong></div>
         </div>`;
     }
-    const totalDtc = vehicle.dtcModules.reduce((acc, m) => acc + m.codes.length, 0);
     return `
-      <div class="au-head"><span class="au-head-title">Skaner Błędów DTC</span><span class="au-head-meta">KWP1281</span></div>
+      <div class="au-head"><span class="au-head-title">${tr('hd_diag')}</span><span class="au-head-meta ${totalDtc ? 'hi' : ''}">${totalDtc ? totalDtc + ' ' + tr('faults_short') : 'OK'}</span></div>
+      ${subTabs}
       <div class="fis-center" style="flex:1;gap:10px;text-align:center;">
-        ${vagIcon('diag', 44, 'var(--accent)')}
-        <div style="font-size:15px;font-weight:700;">Natywny skaner VAG (0x07 / 0x05)</div>
-        <div style="font-size:11.5px;color:var(--dim);">01 Silnik • 03 ABS • 08 Klima • 17 Licznik • 46 Komfort</div>
-        <div style="font-family:var(--font-mono);font-size:13px;font-weight:700;color:${totalDtc ? 'var(--amber)' : 'var(--green)'};">ZAPISANE BŁĘDY: ${totalDtc}</div>
-        <div style="font-family:var(--font-mono);font-size:11px;color:var(--dim);margin-top:8px;">NACIŚNIJ RESET ABY OTWORZYĆ</div>
+        ${vagIcon('diag', 42, 'var(--accent)')}
+        <div style="font-size:15px;font-weight:700;">${tr('dtc_title')}</div>
+        <div style="font-size:11.5px;color:var(--dim);">${tr('dtc_mods_line')}</div>
+        <div style="font-family:var(--font-mono);font-size:13px;font-weight:700;color:${totalDtc ? 'var(--amber)' : 'var(--green)'};">${tr('dtc_stored')}: ${totalDtc}</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--dim);margin-top:6px;">${tr('press_reset_open')}</div>
       </div>`;
   }
 
   function renderModernSettings() {
     if (ui.inOtaView) {
       return `
-        <div class="au-head"><span class="au-head-title">Serwis Wi-Fi OTA / OSM</span><span class="au-head-meta hi">AP ON</span></div>
+        <div class="au-head"><span class="au-head-title">${tr('wifi_title')}</span><span class="au-head-meta hi">${tr('active')}</span></div>
         <div class="fis-center" style="flex:1;gap:10px;text-align:center;">
           ${vagIcon('wifi', 44, 'var(--accent)')}
-          <div style="font-family:var(--font-mono);font-size:15px;font-weight:700;">SSID: OpenMFA_B5FL</div>
+          <div style="font-family:var(--font-mono);font-size:15px;font-weight:700;">${tr('wifi_net')}: OpenMFA_B5FL</div>
           <div style="font-family:var(--font-mono);font-size:14px;color:var(--accent);">http://192.168.4.1</div>
-          <div style="font-size:11.5px;color:var(--dim);line-height:1.4;">Wgraj firmware .bin lub kafelki OSM na microSD.</div>
-          <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--amber);margin-top:10px;">RESET ABY ZAKOŃCZYĆ</div>
+          <div style="font-size:11.5px;color:var(--dim);line-height:1.4;">${tr('wifi_desc')}</div>
+          <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--amber);margin-top:10px;">${tr('wifi_exit')}</div>
         </div>`;
     }
     const themeNames = { 'oem-plus': 'OEM+ B5 FL', 'oe-fallback': 'OE FALLBACK', 'modern-dark': 'MODERN DARK', 'sport': 'SPORT' };
     const rows = [
-      ['Motyw wizualny', themeNames[ui.settings.theme]],
-      ['Nadwozie (2D)', ui.settings.bodyType === 'variant' ? 'VARIANT' : 'SEDAN'],
-      ['Jasność LCD', ui.settings.brightnessMode === 'AUTO' ? 'AUTO CAN' : `RĘCZNA ${ui.settings.brightnessManualPct}%`],
-      ['Temp. barwowa', `<i class="color-swatch"></i>${getColorTempLabel()}`],
-      ['Próg serwa', `${ui.settings.vacuumThreshold.toFixed(2)} bar`],
-      ['Kalibracja pręd.', `${ui.settings.speedCalibPct >= 0 ? '+' : ''}${ui.settings.speedCalibPct}%`],
-      ['K-Line (VCDS)', ui.settings.klineMode === 'AUTO' ? 'AUTO DIAG' : 'PAUZA VCDS'],
-      ['Tryb Wi-Fi OTA', 'URUCHOM'],
+      [tr('set_theme'), themeNames[ui.settings.theme]],
+      [tr('set_lang'), tr('val_lang')],
+      [tr('set_body'), ui.settings.bodyType === 'variant' ? 'VARIANT' : 'SEDAN'],
+      [tr('set_bright'), ui.settings.brightnessMode === 'AUTO' ? tr('val_auto') : `${tr('val_manual')} ${ui.settings.brightnessManualPct}%`],
+      [tr('set_colortemp'), `<i class="color-swatch"></i>${getColorTempLabel()}`],
+      [tr('set_servo'), `${ui.settings.vacuumThreshold.toFixed(2)} bar`],
+      [tr('set_calib'), `${ui.settings.speedCalibPct >= 0 ? '+' : ''}${ui.settings.speedCalibPct}%`],
+      [tr('set_diag'), ui.settings.klineMode === 'AUTO' ? tr('val_auto') : tr('pause_vcds')],
+      [tr('set_wifi'), tr('val_run')],
     ];
     return `
-      <div class="au-head"><span class="au-head-title">Ustawienia i Serwis</span><span class="au-head-meta ${ui.settingsEditing ? 'hi' : ''}">${ui.settingsEditing ? 'EDYCJA' : 'RESET ZMIEŃ'}</span></div>
+      <div class="au-head"><span class="au-head-title">${tr('hd_settings')}</span><span class="au-head-meta ${ui.settingsEditing ? 'hi' : ''}">${ui.settingsEditing ? tr('editing') : tr('reset_change')}</span></div>
       <div class="set-list">${rows.map((r, i) => `<div class="set-row ${i === ui.settingsCursor ? (ui.settingsEditing ? 'edit' : 'sel') : ''}"><span>${r[0]}</span><span class="set-val">${i === ui.settingsCursor && ui.settingsEditing ? '< ' : ''}${r[1]}${i === ui.settingsCursor && ui.settingsEditing ? ' >' : ''}</span></div>`).join('')}</div>`;
   }
 
@@ -1583,37 +2157,37 @@
     if (ov.kind === 'critical') {
       cls = 'lcd-overlay type-critical';
       html = `
-        <span class="ov-tag">${isOe ? 'STOP' : 'ALERT KRYTYCZNY'}</span>
+        <span class="ov-tag">${isOe ? 'STOP' : tr('ov_crit')}</span>
         ${vagIcon(ov.data.icon, 78, '#e5202e')}
         <div>
           <div class="ov-title" style="color:${isOe ? '#ff2414' : '#ffffff'};">${isOe ? ov.data.oeTitle : ov.data.title}</div>
           <div class="ov-desc" style="color:${isOe ? '#d61c0e' : '#a6b0c2'};">${ov.data.desc}</div>
         </div>
-        <div class="ov-foot">RESET (KRÓTKO) — WYCISZ NA 15 S</div>`;
+        <div class="ov-foot">${tr('ov_mute15')}</div>`;
     } else if (ov.kind === 'warning') {
       cls = 'lcd-overlay type-warning';
       html = `
-        <span class="ov-tag">OSTRZEŻENIE</span>
+        <span class="ov-tag">${tr('ov_warn')}</span>
         ${vagIcon(ov.data.icon, 78, '#f0a018')}
         <div>
           <div class="ov-title" style="color:${isOe ? '#ff9d00' : '#ffffff'};">${ov.data.title}</div>
           <div class="ov-desc" style="color:${isOe ? '#d98a16' : '#a6b0c2'};">${ov.data.desc}</div>
         </div>
-        <div class="ov-foot">RESET — ZAMKNIJ PLANSZĘ</div>`;
+        <div class="ov-foot">${tr('ov_close')}</div>`;
     } else if (ov.kind === 'doors') {
       const openNames = [];
-      if (vehicle.doors.hood) openNames.push('MASKA');
-      if (vehicle.doors.fl) openNames.push('LP');
-      if (vehicle.doors.fr) openNames.push('PP');
-      if (vehicle.doors.rl) openNames.push('LT');
-      if (vehicle.doors.rr) openNames.push('PT');
-      if (vehicle.doors.trunk) openNames.push('KLAPA');
+      if (vehicle.doors.hood) openNames.push(tr('door_hood'));
+      if (vehicle.doors.fl) openNames.push(tr('door_fl'));
+      if (vehicle.doors.fr) openNames.push(tr('door_fr'));
+      if (vehicle.doors.rl) openNames.push(tr('door_rl'));
+      if (vehicle.doors.rr) openNames.push(tr('door_rr'));
+      if (vehicle.doors.trunk) openNames.push(tr('door_trunk'));
       cls = 'lcd-overlay type-doors';
       html = `
-        <span class="ov-tag">OTWARTE: ${openNames.join(' / ')}</span>
+        <span class="ov-tag">${tr('ov_open')}: ${openNames.join(' / ')}</span>
         ${renderCar2DSvg(isOe)}
         <div style="font-family:var(--font-mono);font-size:11px;color:${isOe ? '#ff2414' : '#8a94a6'};">PASSAT B5 FL ${ui.settings.bodyType === 'variant' ? 'VARIANT' : 'SEDAN'}</div>
-        <div class="ov-foot">RESET — UKRYJ PODGLĄD</div>`;
+        <div class="ov-foot">${tr('ov_hide')}</div>`;
     }
 
     const key = cls + '|' + html;
@@ -1629,7 +2203,9 @@
     const cheatMap = [
       `<span><strong>UP/DOWN</strong>: 8 pozycji MFA</span><span><strong>RESET</strong>: MFA 1/2</span><span><strong>RESET 0.9s</strong>: Zeruj MFA</span><span><strong>UP/DOWN 0.45s</strong>: Karuzela ekranów</span>`,
       `<span><strong>UP/DOWN</strong>: Strona 1-3</span><span><strong>RESET</strong>: Peak Hold</span><span><strong>RESET 0.9s</strong>: Zeruj Peak</span><span><strong>UP/DOWN 0.45s</strong>: Ekran</span>`,
-      `<span><strong>UP/DOWN</strong>: Podgląd listy (bez przerywania)</span><span><strong>RESET</strong>: Odtwórz wybrany</span><span><strong>RESET 0.9s</strong>: Wróć na grający</span><span><strong>UP/DOWN 0.45s</strong>: Wyjdź</span>`,
+      vehicle.audio.view === 'folders'
+        ? `<span><strong>UP/DOWN</strong>: Podgląd 14 folderów</span><span><strong>RESET</strong>: Otwórz folder</span><span><strong>RESET 0.9s</strong>: Skocz na grający</span><span><strong>UP/DOWN 0.45s</strong>: Wyjdź</span>`
+        : `<span><strong>UP/DOWN</strong>: Podgląd utworów (bez przerywania)</span><span><strong>RESET</strong>: Odtwórz wybrany</span><span><strong>RESET 0.9s</strong>: Folder w górę (lista folderów)</span><span><strong>UP/DOWN 0.45s</strong>: Wyjdź</span>`,
       `<span><strong>UP/DOWN</strong>: 0-100 / 80-120 / Hist.</span><span><strong>RESET</strong>: Uzbrój/Stop</span><span><strong>RESET 0.9s</strong>: Zeruj</span><span><strong>UP/DOWN 0.45s</strong>: Ekran</span>`,
       `<span><strong>UP/DOWN</strong>: Bloki 011/013/004/003/DTC</span><span><strong>RESET</strong>: Pauza VCDS / DTC</span><span><strong>RESET 0.9s</strong>: Kasuj DTC</span><span><strong>UP 0.45s</strong>: Wstecz</span>`,
       `<span><strong>UP/DOWN</strong>: Lista / Edycja</span><span><strong>RESET</strong>: Zmień / Zapisz</span><span><strong>RESET 0.9s</strong>: Skrót OE FALLBACK</span><span><strong>DOWN 0.45s</strong>: Powrót na FIS</span>`,
@@ -1658,7 +2234,7 @@
       el.lcdPowerCurtain.innerHTML = '';
     } else if (ui.bootSplash) {
       el.lcdPowerCurtain.classList.remove('hidden');
-      el.lcdPowerCurtain.innerHTML = `<div class="boot-brand">OPENMFA++</div><div class="boot-sub">3B0 920 • 1.9 TDI PD</div>`;
+      el.lcdPowerCurtain.innerHTML = `<div class="boot-brand">OPENMFA++</div><div class="boot-sub">PASSAT B5 FL</div>`;
     } else {
       el.lcdPowerCurtain.classList.add('hidden');
     }
@@ -2005,8 +2581,49 @@
     });
 
     document.getElementById('chkAutoDrive').addEventListener('change', (e) => { ui.autoDrive = e.target.checked; });
-    document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => applyScenario(btn.dataset.scenario)));
+    document.querySelectorAll('.preset-btn[data-scenario]').forEach(btn => btn.addEventListener('click', () => applyScenario(btn.dataset.scenario)));
+    document.querySelectorAll('.preset-btn[data-road]').forEach(btn => btn.addEventListener('click', () => triggerRoadAlert(btn.dataset.road)));
     window.addEventListener('resize', fitCockpitScale);
+  }
+
+  function triggerRoadAlert(kind) {
+    const opp = vehicle.activeOpp;
+    if (kind === 'clear') {
+      opp.active = false;
+      vehicle.pointAlerts = [];
+      showGestureToast('OSM_ALERT -> CLEAR_ALL');
+    } else if (kind === 'speedcam') {
+      vehicle.pointAlerts = vehicle.pointAlerts.filter(a => a.type !== 'SPEEDCAM');
+      vehicle.pointAlerts.push({ type: 'SPEEDCAM', limitKmh: 50, totalDistM: 500, remDistM: 500 });
+      vehicle.pointAlerts.sort((a, b) => a.remDistM - b.remDistM);
+      if (!opp.active) vehicle.osmLimit = 50;
+      if (vehicle.speedKmh < 20) { vehicle.speedKmh = 62; vehicle.rpm = 1950; }
+      showGestureToast('OSM -> +FOTORADAR 50 (500m)');
+    } else if (kind === 'redlight') {
+      vehicle.pointAlerts = vehicle.pointAlerts.filter(a => a.type !== 'REDLIGHT');
+      vehicle.pointAlerts.push({ type: 'REDLIGHT', limitKmh: 50, totalDistM: 280, remDistM: 280 });
+      vehicle.pointAlerts.sort((a, b) => a.remDistM - b.remDistM);
+      if (vehicle.speedKmh < 15) { vehicle.speedKmh = 54; vehicle.rpm = 1800; }
+      showGestureToast('OSM -> +RED LIGHT (280m)');
+    } else if (kind === 'opp') {
+      opp.active = true; opp.limitKmh = 120; opp.totalDistM = 4000; opp.remDistM = 4000;
+      opp.traveledM = 0; opp.elapsedSec = 0;
+      vehicle.osmLimit = 120;
+      if (vehicle.speedKmh < 60) { vehicle.speedKmh = 118; vehicle.rpm = 2350; }
+      showGestureToast('OSM -> +OPP 120 KM/H (4.0 km)');
+    } else if (kind === 'combo') {
+      opp.active = true; opp.limitKmh = 90; opp.totalDistM = 3500; opp.remDistM = 3500;
+      opp.traveledM = 0; opp.elapsedSec = 0;
+      vehicle.pointAlerts = [
+        { type: 'REDLIGHT', limitKmh: 70, totalDistM: 240, remDistM: 240 },
+        { type: 'SPEEDCAM', limitKmh: 70, totalDistM: 520, remDistM: 520 },
+      ];
+      vehicle.osmLimit = 70;
+      vehicle.speedKmh = 84; vehicle.rpm = 2050;
+      showGestureToast('OSM -> COMBO: OPP + RED LIGHT + FOTORADAR');
+    }
+    syncSlidersFromVehicle();
+    render();
   }
 
   // Przekaźnik kierunkowskazów VAG (~1.4 Hz -> zmiana co 360 ms)
@@ -2021,13 +2638,15 @@
   setInterval(() => {
     if (!vehicle.kl15) return;
 
-    const tr = vehicle.audio.tracks[vehicle.audio.trackIdx];
-    vehicle.audio.elapsedSec += 0.2;
-    if (vehicle.audio.elapsedSec >= tr.totalSec) {
-      vehicle.audio.elapsedSec = 0;
-      const wasSynced = vehicle.audio.previewIdx === vehicle.audio.trackIdx;
-      vehicle.audio.trackIdx = (vehicle.audio.trackIdx + 1) % vehicle.audio.tracks.length;
-      if (wasSynced) vehicle.audio.previewIdx = vehicle.audio.trackIdx;
+    const a = vehicle.audio;
+    const playingTrk = getPlayingTrack();
+    a.elapsedSec += 0.2;
+    if (a.elapsedSec >= playingTrk.totalSec) {
+      a.elapsedSec = 0;
+      const playFolder = a.folders[a.playingFolderIdx];
+      const wasSynced = (a.browsedFolderIdx === a.playingFolderIdx && a.previewTrackIdx === a.playingTrackIdx);
+      a.playingTrackIdx = (a.playingTrackIdx + 1) % playFolder.tracks.length;
+      if (wasSynced) a.previewTrackIdx = a.playingTrackIdx;
     }
 
     if (vehicle.speedKmh > 0) {
@@ -2035,6 +2654,26 @@
       vehicle.odoKm += dKm;
       vehicle.mfa1.distKm += dKm;
       vehicle.mfa2.distKm += dKm;
+    }
+
+    // Aktualizacja dystansu i średniej prędkości na obu niezależnych kanałach (ActiveOPP + pointAlerts[])
+    const calSpd = getCalibratedSpeed();
+    const stepM = (calSpd / 3.6) * 0.2;
+
+    if (vehicle.activeOpp.active) {
+      vehicle.activeOpp.traveledM += stepM;
+      vehicle.activeOpp.elapsedSec += 0.2;
+      vehicle.activeOpp.remDistM = Math.max(0, vehicle.activeOpp.remDistM - stepM);
+      if (vehicle.activeOpp.remDistM <= 0) {
+        vehicle.activeOpp.active = false;
+        showGestureToast('OSM -> KONIEC ODCINKA OPP');
+      }
+    }
+
+    if (vehicle.pointAlerts.length > 0) {
+      vehicle.pointAlerts.forEach(a => { a.remDistM = Math.max(0, a.remDistM - stepM); });
+      vehicle.pointAlerts = vehicle.pointAlerts.filter(a => a.remDistM > 0);
+      vehicle.pointAlerts.sort((a, b) => a.remDistM - b.remDistM);
     }
 
     if (ui.launchSimActive) {
