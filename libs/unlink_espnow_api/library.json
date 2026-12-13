@@ -1,0 +1,9 @@
+{
+  "name": "unlink_espnow_api",
+  "version": "1.0.0",
+  "description": "Shared ESP-NOW protocol and client/host API between OpenMFA++ and Unlinkplusplus",
+  "keywords": ["esp-now", "esp32", "openmfa", "unilink", "audio"],
+  "frameworks": ["arduino"],
+  "platforms": ["espressif32"],
+  "headers": ["UnlinkProtocol.h", "UnlinkTransport.h", "UnlinkClient.h", "UnlinkHost.h"]
+}

@@ -220,7 +220,7 @@ Dzięki odseparowaniu `VehicleState` od UI możemy uruchomić na ESP32 (na biurk
 > Legenda: `[x]` ukończone • `[~]` w toku / czeka na testy w aucie • `[ ]` do realizacji
 
 * **[~] Faza 0 — Hardware, schemat i sniff CAN:**
-  * `[x]` Kompletny 5-arkuszowy schemat elektryczny w KiCad 10 (`hardware/`, 0 błędów ERC).
+  * `[x]` Uproszczony, 1-arkuszowy schemat elektryczny w KiCad 10 (`hardware/OpenMFAplusplus.kicad_sch`, Rev v0.3, 0 błędów ERC).
   * `[x]` Gotowy firmware sniffera CAN `MCP2515` (`Sniff/esp32_can_sniffer/`, `500k`/`100k`, `LISTEN_ONLY`).
   * `[ ]` Przymiarka mechaniczna ekranu w liczniku-dawcy `3B0 920` i inwentaryzacja padów LED.
   * `[ ]` Zgranie logów CAN Drivetrain (`500k`, w tym tempomat `0x288`) i CAN Comfort (`100k`) bezpośrednio za licznikiem + korekta schematu pod wyniki sniffa.
