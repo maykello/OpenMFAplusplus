@@ -261,15 +261,15 @@ body.ambient-night .needle-blade {
   width: 96px;
   top: 344px;
   transform: translateX(-50%);
-  background: #1436a6;
+  background: #0d2aa8;
   border: 2px solid #090b10;
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7), 0 0 12px rgba(34, 88, 255, 0.48);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.72), 0 0 14px rgba(10, 59, 255, 0.58);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  color: #050a18;
+  color: #040818;
   font-weight: 800;
   letter-spacing: 1px;
   z-index: 4;
@@ -392,24 +392,24 @@ body.ambient-day .telltale-off {
   filter: drop-shadow(0 0 8px rgba(30, 136, 255, 1));
 }
 
-/* Backlight color classes inside SVG dials (oddzielnie stroke / fill / icon!) */
+/* Backlight color classes inside SVG dials (VW B5 FL 465-470nm Indigo Blue) */
 .dial-lit-stroke {
   fill: none;
-  stroke: #3c82ff;
-  filter: drop-shadow(0 0 3px rgba(38, 114, 255, 0.78));
+  stroke: #184eff;
+  filter: drop-shadow(0 0 3.5px rgba(10, 59, 255, 0.88));
   transition: stroke 0.25s, filter 0.25s;
 }
 
 .dial-lit-text {
-  fill: #4f94ff;
+  fill: #2e6bff;
   stroke: none;
-  filter: drop-shadow(0 0 3px rgba(38, 114, 255, 0.72));
+  filter: drop-shadow(0 0 3.5px rgba(10, 59, 255, 0.82));
   transition: fill 0.25s, filter 0.25s;
 }
 
 .dial-lit-icon {
-  color: #4f94ff;
-  filter: drop-shadow(0 0 2px rgba(38, 114, 255, 0.7));
+  color: #2e6bff;
+  filter: drop-shadow(0 0 3px rgba(10, 59, 255, 0.8));
   transition: color 0.25s, filter 0.25s;
 }
 
@@ -670,13 +670,14 @@ body.ambient-day .dial-lit-icon {
 .lcd-screen.theme-oem-plus {
   --bg: #000000;
   --fg: #f4f6f9;
-  --dim: #737f93;
-  --line: #1e293b;
-  --accent: #3b82f6;
-  --red: #e5202e;
+  --dim: #738099;
+  --line: #0e2466;
+  --accent: #2e6bff;       /* Czytelny VW B5 FL Indigo na czarnym IPS */
+  --accent-deep: #0a3bff;  /* Czyste 465-470nm VW Indigo (paski, linie, kursor) */
+  --red: #ff1a24;          /* VW 625-630nm Super Red */
   --amber: #f0a018;
   --green: #22c55e;
-  --rule-grad: linear-gradient(90deg, rgba(59, 130, 246, 0) 0%, rgba(59, 130, 246, 0.8) 50%, rgba(59, 130, 246, 0) 100%);
+  --rule-grad: linear-gradient(90deg, rgba(10, 59, 255, 0) 0%, rgba(10, 59, 255, 0.92) 50%, rgba(10, 59, 255, 0) 100%);
   --font-main: "Segoe UI", system-ui, sans-serif;
   --font-num: "Cascadia Mono", "Consolas", monospace;
 }
@@ -754,17 +755,27 @@ body.ambient-day .dial-lit-icon {
 .au-temp-big small { font-size: 15px; color: var(--dim); font-weight: 600; }
 .au-temp-big.ice small { color: var(--amber); }
 
-.au-top-warns { display: flex; align-items: center; gap: 6px; }
-.au-mini-flag {
+.au-top-warns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  padding: 0 6px;
+}
+
+.au-warn-ico {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
+  justify-content: center;
   color: var(--amber);
-  border-bottom: 1px solid var(--amber);
-  padding-bottom: 1px;
+  filter: drop-shadow(0 0 3px rgba(240, 160, 24, 0.55));
+}
+
+.au-warn-ico.crit {
+  color: var(--red);
+  filter: drop-shadow(0 0 5px rgba(255, 26, 36, 0.85));
+  animation: pulseOpacity 0.75s infinite;
 }
 
 .au-osm-sign {
@@ -819,7 +830,8 @@ body.ambient-day .dial-lit-icon {
 .fis-layout { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 .fis-mem-bar { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; }
 .fis-mem-tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; letter-spacing: 1px; }
-.fis-mem-num { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; font-size: 12px; font-weight: 800; background: var(--accent); color: #000; }
+.fis-mem-num { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; font-size: 12px; font-weight: 800; background: var(--accent-deep, var(--accent)); color: #ffffff; }
+.theme-modern-dark .fis-mem-num { color: #000000; }
 .fis-mem-num.m2 { background: var(--red); color: #fff; }
 .fis-center { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 0 10px; }
 .fis-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.6px; color: var(--dim); font-weight: 700; margin-bottom: 8px; }
@@ -851,7 +863,7 @@ body.ambient-day .dial-lit-icon {
 
 .seg-bar { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; height: 8px; }
 .seg-bar i { display: block; background: #161a22; }
-.seg-bar i.on-accent { background: var(--accent); }
+.seg-bar i.on-accent { background: var(--accent-deep, var(--accent)); }
 .seg-bar i.on-ok { background: var(--green); }
 .seg-bar i.on-warn { background: var(--amber); }
 .seg-bar i.on-crit { background: var(--red); }
@@ -965,11 +977,20 @@ body.ambient-day .dial-lit-icon {
 .dtc-entry.ok strong { color: var(--green); }
 
 .set-list { display: flex; flex-direction: column; flex: 1; }
-.set-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 8px; border-bottom: 1px solid #141820; font-size: 12.5px; border-left: 2px solid transparent; }
-.set-row.sel { border-left-color: var(--accent); background: rgba(255, 255, 255, 0.05); }
-.set-row.edit { border-left-color: var(--amber); background: rgba(240, 160, 24, 0.12); }
-.set-val { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent); }
+.set-row { display: flex; justify-content: space-between; align-items: center; padding: 7.5px 8px; border-bottom: 1px solid #141820; font-size: 12px; border-left: 2px solid transparent; }
+.set-row.sel { border-left-color: var(--accent-deep, var(--accent)); background: rgba(10, 59, 255, 0.12); }
+.theme-modern-dark .set-row.sel { background: rgba(255, 255, 255, 0.06); }
+.theme-sport .set-row.sel { background: rgba(255, 42, 42, 0.14); }
+.set-row.edit { border-left-color: var(--amber); background: rgba(240, 160, 24, 0.14); }
+.set-val { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent); display: inline-flex; align-items: center; gap: 5px; }
 .set-row.edit .set-val { color: var(--amber); }
+.color-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  background: var(--accent-deep, var(--accent));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
 
 .au-foot { height: 16px; padding: 0 16px 6px; display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .au-foot i { flex: 1; height: 2px; background: #1a1f29; }

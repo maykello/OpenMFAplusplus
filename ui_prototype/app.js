@@ -348,6 +348,7 @@
       bodyType: 'variant',
       brightnessMode: 'AUTO',
       brightnessManualPct: 80,
+      colorTempStep: 0,    // -5 (5500K / 462nm głęboki indygo) .. 0 (6500K / 468nm VW OEM) .. +5 (7500K / 476nm)
       vacuumThreshold: -0.45,
       speedCalibPct: -4,
       klineMode: 'AUTO',
@@ -1034,12 +1035,12 @@
         break;
 
       case 5: {
-        const numSettings = 7;
+        const numSettings = 8;
         if (gesture === 'UP_SHORT') { ui.settingsCursor = (ui.settingsCursor + numSettings - 1) % numSettings; showGestureToast('UP_SHORT -> SET_UP'); }
         else if (gesture === 'DOWN_SHORT') { ui.settingsCursor = (ui.settingsCursor + 1) % numSettings; showGestureToast('DOWN_SHORT -> SET_DOWN'); }
         else if (gesture === 'RESET_SHORT') {
-          if (ui.settingsCursor === 6) { ui.inOtaView = true; showGestureToast('RESET_SHORT -> START_OTA'); }
-          else if ([0, 1, 2, 5].includes(ui.settingsCursor)) { adjustSetting(ui.settingsCursor, +1); showGestureToast('RESET_SHORT -> SET_TOGGLE'); }
+          if (ui.settingsCursor === 7) { ui.inOtaView = true; showGestureToast('RESET_SHORT -> START_OTA'); }
+          else if ([0, 1, 2, 6].includes(ui.settingsCursor)) { adjustSetting(ui.settingsCursor, +1); showGestureToast('RESET_SHORT -> SET_TOGGLE'); }
           else { ui.settingsEditing = true; showGestureToast('RESET_SHORT -> SET_EDIT'); }
         } else if (gesture === 'RESET_LONG') {
           setTheme(ui.settings.theme === 'oe-fallback' ? 'oem-plus' : 'oe-fallback');
@@ -1057,18 +1058,48 @@
       case 0: setTheme(themes[(themes.indexOf(ui.settings.theme) + dir + themes.length) % themes.length]); break;
       case 1: setBodyType(ui.settings.bodyType === 'variant' ? 'sedan' : 'variant'); break;
       case 2: ui.settings.brightnessMode = ui.settings.brightnessMode === 'AUTO' ? 'MANUAL' : 'AUTO'; break;
-      case 3: ui.settings.vacuumThreshold = Math.max(-0.70, Math.min(-0.20, +(ui.settings.vacuumThreshold + dir * 0.05).toFixed(2))); break;
-      case 4: ui.settings.speedCalibPct = Math.max(-10, Math.min(10, ui.settings.speedCalibPct + dir)); break;
-      case 5:
+      case 3:
+        ui.settings.colorTempStep = Math.max(-5, Math.min(5, ui.settings.colorTempStep + dir));
+        applyColorCalibration();
+        break;
+      case 4: ui.settings.vacuumThreshold = Math.max(-0.70, Math.min(-0.20, +(ui.settings.vacuumThreshold + dir * 0.05).toFixed(2))); break;
+      case 5: ui.settings.speedCalibPct = Math.max(-10, Math.min(10, ui.settings.speedCalibPct + dir)); break;
+      case 6:
         ui.settings.klineMode = ui.settings.klineMode === 'AUTO' ? 'PAUSE_VCDS' : 'AUTO';
         vehicle.klinePausedForVcds = ui.settings.klineMode === 'PAUSE_VCDS';
         break;
     }
   }
 
+  function getColorTempLabel() {
+    const s = ui.settings.colorTempStep;
+    const kelvin = 6500 + s * 200;
+    return `${s > 0 ? '+' : ''}${s} (${kelvin}K)`;
+  }
+
+  function applyColorCalibration() {
+    // Kalibracja temperatury barwowej IPS ST7796 pod fizyczne diody 465-470nm licznika B5 FL
+    const s = ui.settings.colorTempStep; // -5..+5
+    if (ui.settings.theme === 'oem-plus') {
+      // Korygujemy balans R/G w odcieniu niebieskiego VW (od głębokiego 462nm indygo po chłodniejszy 476nm)
+      const deepR = Math.max(0, Math.min(48, Math.round(10 - s * 4)));
+      const deepG = Math.max(24, Math.min(115, Math.round(59 + s * 10)));
+      const txtR  = Math.max(18, Math.min(82, Math.round(46 - s * 5)));
+      const txtG  = Math.max(72, Math.min(155, Math.round(107 + s * 9)));
+      el.lcdScreen.style.setProperty('--accent-deep', `rgb(${deepR}, ${deepG}, 255)`);
+      el.lcdScreen.style.setProperty('--accent', `rgb(${txtR}, ${txtG}, 255)`);
+      el.lcdScreen.style.setProperty('--rule-grad', `linear-gradient(90deg, rgba(${deepR},${deepG},255,0) 0%, rgba(${deepR},${deepG},255,0.92) 50%, rgba(${deepR},${deepG},255,0) 100%)`);
+    } else {
+      el.lcdScreen.style.removeProperty('--accent-deep');
+      el.lcdScreen.style.removeProperty('--accent');
+      el.lcdScreen.style.removeProperty('--rule-grad');
+    }
+  }
+
   function setTheme(theme) {
     ui.settings.theme = theme;
     el.lcdScreen.className = `lcd-screen theme-${theme}`;
+    applyColorCalibration();
     document.querySelectorAll('#themeQuickSwitch button').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
   }
 
@@ -1086,11 +1117,24 @@
     const tempSign = vehicle.extTempC > 0 ? '+' : '';
 
     let topHtml = '';
+    const activeTopIcons = [];
     if (crit && Date.now() < ui.criticalMutedUntil) {
-      topHtml = `<div class="oe-warn-box crit">${vagIcon(crit.icon, 42, '#ff2414')}<div style="font-size:15px;font-weight:700;">${crit.oeTitle}</div></div>`;
-    } else if (warns.length > 0 && warns.some(w => ui.dismissedWarnings.has(w.id))) {
-      const w = warns.find(x => ui.dismissedWarnings.has(x.id));
-      topHtml = `<div class="oe-warn-box">${vagIcon(w.icon, 40, '#ff9d00')}<div style="font-size:14px;font-weight:700;">${w.title}</div></div>`;
+      activeTopIcons.push(`<span class="oe-warn-box crit">${vagIcon(crit.icon, 44, '#ff2414')}</span>`);
+    }
+    warns.filter(w => ui.dismissedWarnings.has(w.id)).forEach(w => {
+      activeTopIcons.push(`<span class="oe-warn-box">${vagIcon(w.icon, 40, '#ff9d00')}</span>`);
+    });
+    if (anyDoorOpen() && ui.doorsDismissed) {
+      if (vehicle.doors.fl || vehicle.doors.fr || vehicle.doors.rl || vehicle.doors.rr || vehicle.doors.hood) {
+        activeTopIcons.push(`<span class="oe-warn-box">${vagIcon('door', 40, '#ff9d00')}</span>`);
+      }
+      if (vehicle.doors.trunk) {
+        activeTopIcons.push(`<span class="oe-warn-box">${vagIcon('trunk', 40, '#ff9d00')}</span>`);
+      }
+    }
+
+    if (activeTopIcons.length > 0) {
+      topHtml = `<div style="display:flex;align-items:center;justify-content:center;gap:18px;">${activeTopIcons.join('')}</div>`;
     } else {
       topHtml = `
         <div class="oe-rds-line1"><span>AUDIO</span><span>${formatMMSS(vehicle.audio.elapsedSec)}</span></div>
@@ -1119,6 +1163,7 @@
           ['MOTYW', themeNames[ui.settings.theme]],
           ['NADWOZIE', ui.settings.bodyType === 'variant' ? 'VARIANT' : 'SEDAN'],
           ['JASNOŚĆ', ui.settings.brightnessMode === 'AUTO' ? 'AUTO' : `${ui.settings.brightnessManualPct}%`],
+          ['BARWA LCD', `${6500 + ui.settings.colorTempStep * 200}K`],
           ['SERWO', `${ui.settings.vacuumThreshold.toFixed(2)}`],
           ['KALIBR.', `${ui.settings.speedCalibPct}%`],
           ['K-LINE', ui.settings.klineMode === 'AUTO' ? 'AUTO' : 'VCDS'],
@@ -1169,11 +1214,25 @@
     const calSpd = getCalibratedSpeed();
     const overspeed = vehicle.osmLimit > 0 && calSpd > vehicle.osmLimit + 5;
 
+    // Górny pasek ostrzeżeń: WYŁĄCZNIE deterministyczne ikonki VAG (zero napisów!)
+    const icons = [];
+    const crit = getActiveCriticalAlert();
+    if (crit && Date.now() < ui.criticalMutedUntil) {
+      icons.push(`<span class="au-warn-ico crit" title="${crit.title}">${vagIcon(crit.icon, 22, 'currentColor')}</span>`);
+    }
+
     const warns = getActiveWarnings().filter(w => ui.dismissedWarnings.has(w.id));
-    let flags = warns.map(w => `<span class="au-mini-flag">${vagIcon(w.icon, 14, 'var(--amber)')}${w.badge}</span>`).join('');
+    warns.forEach(w => {
+      icons.push(`<span class="au-warn-ico" title="${w.title}">${vagIcon(w.icon, 20, 'currentColor')}</span>`);
+    });
+
     if (anyDoorOpen() && ui.doorsDismissed) {
-      const doorIco = vehicle.doors.trunk && !vehicle.doors.fl && !vehicle.doors.fr && !vehicle.doors.rl && !vehicle.doors.rr ? 'trunk' : 'door';
-      flags += `<span class="au-mini-flag">${vagIcon(doorIco, 14, 'var(--amber)')}</span>`;
+      if (vehicle.doors.fl || vehicle.doors.fr || vehicle.doors.rl || vehicle.doors.rr || vehicle.doors.hood) {
+        icons.push(`<span class="au-warn-ico" title="Otwarte drzwi">${vagIcon('door', 20, 'currentColor')}</span>`);
+      }
+      if (vehicle.doors.trunk) {
+        icons.push(`<span class="au-warn-ico" title="Otwarta klapa">${vagIcon('trunk', 20, 'currentColor')}</span>`);
+      }
     }
 
     const osmHtml = vehicle.osmLimit > 0
@@ -1188,14 +1247,9 @@
             <span>${vehicle.extTempC.toFixed(1)}<small> °C</small></span>
           </div>
         </div>
-        <div class="au-top-warns">${flags}</div>
+        <div class="au-top-warns">${icons.join('')}</div>
         ${osmHtml}
       </div>`;
-
-    const crit = getActiveCriticalAlert();
-    if (crit && Date.now() < ui.criticalMutedUntil) {
-      html += `<div class="au-crit-strip">${crit.short}</div>`;
-    }
 
     if (ui.screenIdx === 0) {
       const tr = vehicle.audio.tracks[vehicle.audio.trackIdx];
@@ -1445,6 +1499,7 @@
       ['Motyw wizualny', themeNames[ui.settings.theme]],
       ['Nadwozie (2D)', ui.settings.bodyType === 'variant' ? 'VARIANT' : 'SEDAN'],
       ['Jasność LCD', ui.settings.brightnessMode === 'AUTO' ? 'AUTO CAN' : `RĘCZNA ${ui.settings.brightnessManualPct}%`],
+      ['Temp. barwowa', `<i class="color-swatch"></i>${getColorTempLabel()}`],
       ['Próg serwa', `${ui.settings.vacuumThreshold.toFixed(2)} bar`],
       ['Kalibracja pręd.', `${ui.settings.speedCalibPct >= 0 ? '+' : ''}${ui.settings.speedCalibPct}%`],
       ['K-Line (VCDS)', ui.settings.klineMode === 'AUTO' ? 'AUTO DIAG' : 'PAUZA VCDS'],
@@ -1475,7 +1530,7 @@
     ctx.strokeStyle = '#e5202e'; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(0, threshY); ctx.lineTo(w, threshY); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.strokeStyle = ui.settings.theme === 'sport' ? '#ff2a2a' : (ui.settings.theme === 'modern-dark' ? '#e2e8f0' : '#3b82f6');
+    ctx.strokeStyle = ui.settings.theme === 'sport' ? '#ff2a2a' : (ui.settings.theme === 'modern-dark' ? '#e2e8f0' : getComputedStyle(el.lcdScreen).getPropertyValue('--accent-deep').trim() || '#0a3bff');
     ctx.lineWidth = 2; ctx.beginPath();
     vehicle.vacuumHistory.forEach((v, i) => {
       const x = (i / (vehicle.vacuumHistory.length - 1)) * w;
@@ -1589,9 +1644,13 @@
     el.odoTrip.textContent = vehicle.mfa1.distKm.toFixed(1);
 
     const pwm = ui.settings.brightnessMode === 'AUTO' ? (ui.ambient === 'night' ? 35 : 95) : ui.settings.brightnessManualPct;
-    el.brightnessMeta.textContent = `KL58d: ${ui.ambient === 'night' ? 'NOC' : 'DZIEŃ'} • BL_PWM ${pwm}%`;
+    const kelvin = 6500 + ui.settings.colorTempStep * 200;
+    el.brightnessMeta.textContent = `KL58d: ${ui.ambient === 'night' ? 'NOC' : 'DZIEŃ'} • BL_PWM ${pwm}% • ${kelvin}K`;
     el.screenIndexMeta.textContent = `SCR ${ui.screenIdx + 1}/6 [${SCREENS[ui.screenIdx]}]`;
-    el.lcdScreen.style.filter = `brightness(${0.68 + (pwm / 100) * 0.36})`;
+    const bri = (0.68 + (pwm / 100) * 0.36).toFixed(2);
+    const hueShift = ui.settings.theme === 'oem-plus' ? 0 : ui.settings.colorTempStep * 2.5;
+    const sepia = ui.settings.colorTempStep < 0 ? (Math.abs(ui.settings.colorTempStep) * 0.035).toFixed(3) : '0';
+    el.lcdScreen.style.filter = `brightness(${bri}) sepia(${sepia}) hue-rotate(${hueShift}deg)`;
 
     // Kurtyna zasilania KL15 OFF / Boot Splash
     if (!vehicle.kl15) {
@@ -2010,6 +2069,7 @@
 
   // START
   buildClusterSvg();
+  applyColorCalibration();
   bindEvents();
   syncSlidersFromVehicle();
   fitCockpitScale();
