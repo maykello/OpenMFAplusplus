@@ -49,7 +49,8 @@ void AlertManager::resetSessionDismissals() {
 }
 
 void AlertManager::evaluateDerivedFaults(uint32_t nowMs, VehicleSnapshot& state) {
-  if (state.telemetry.kl15On && state.telemetry.rpm >= config::kVacuumGuardMinRpm) {
+  const bool vacuumSensorAvailable = state.system.i2cAds1115Ok || state.settings.simulatorMode;
+  if (vacuumSensorAvailable && state.telemetry.kl15On && state.telemetry.rpm >= config::kVacuumGuardMinRpm) {
     if (engineRunningSinceMs_ == 0) {
       engineRunningSinceMs_ = nowMs;
     }

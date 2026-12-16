@@ -6,6 +6,7 @@ namespace openmfa::pins {
 
 static constexpr uint8_t kPowerHold = 1;
 static constexpr uint8_t kOilG266Pwm = 2;
+static constexpr uint8_t kVbatAdc = 3;  // ADC1_CH2: VBAT_ADC via 47k/10k divider + 100nF
 
 static constexpr uint8_t kGpsTx = 4;
 static constexpr uint8_t kGpsRx = 47;

@@ -6,7 +6,7 @@
   <title>OpenMFA++ — Symulator Kokpitu VW Passat B5 FL (3B0 920) + FIS 320×480</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="ambient-night">
+<body class="ambient-day">
   <!-- PASEK NARZĘDZIOWY STANOWISKA HIL -->
   <header class="bench-bar">
     <div class="bench-id">
@@ -25,8 +25,8 @@
       </div>
 
       <div class="btn-group">
-        <button id="btnViewMode" class="active">KOKPIT 3B0</button>
-        <button id="btnAmbient" class="active">NOC (KL58d)</button>
+        <button id="btnViewMode">ZBLIŻENIE FIS 1:1</button>
+		<button id="btnAmbient">DZIEŃ</button>
         <button id="btnIgnition">ZAPŁON / ROZRUCH</button>
         <button id="btnStaging">TEST WSKAZÓWEK</button>
       </div>
@@ -37,7 +37,7 @@
     <!-- LEWA SEKCJA: REALISTYCZNY KOKPIT PASSAT B5 FL + MANETKA MFA -->
     <section class="bench-stage">
       <!-- KONTENER KOKPITU (RESPONSYWNIE SKALOWANY LUB ZOOM 1:1 FIS) -->
-      <div class="cockpit-viewport" id="cockpitViewport">
+      <div class="cockpit-viewport mode-zoom" id="cockpitViewport">
         <div class="cockpit-canvas" id="cockpitCanvas">
           <!-- WARSTWA 1: OBUDOWA, CHROMOWANE RINGI, TARCZE I KONTROLKI VAG (SVG 1080x500) -->
           <svg class="cluster-svg" id="clusterSvg" viewBox="0 0 1080 500" width="1080" height="500" aria-label="Licznik VW Passat B5 FL 3B0 920"></svg>

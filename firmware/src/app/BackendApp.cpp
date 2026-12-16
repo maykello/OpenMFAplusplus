@@ -191,8 +191,10 @@ void BackendApp::runIoStep(uint32_t nowMs) {
     }
 
     if (analogReading.valid) {
-      snap.telemetry.vacuumBar = analogReading.vacuumBar;
       snap.telemetry.batteryVolt = analogReading.batteryVolt;
+      if (analogReading.vacuumValid) {
+        snap.telemetry.vacuumBar = analogReading.vacuumBar;
+      }
     }
   });
 }

@@ -3185,6 +3185,24 @@
 						)
 					)
 				)
+				(pin bidirectional line
+					(at -17.78 -7.62 0)
+					(length 2.54)
+					(name "GPIO3"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "29"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
 			)
 			(embedded_fonts no)
 		)
@@ -7538,7 +7556,7 @@
 		)
 		(uuid "749cc775-15b1-5f86-9737-f5338eaac2e3")
 	)
-	(text "OpenMFA++ Rev v0.3 (Uproszczony, 1 arkusz A2) — VW Passat B5 FL (3BG) | 1.9 TDI PD ATJ | Licznik 3B0 920 829A | T32 = Niebieska, T32a = Zielona"
+	(text "OpenMFA++ Rev v0.5 (Uproszczony, 1 arkusz A2) — VW Passat B5 FL (3BG) | 1.9 TDI PD ATJ | Licznik 3B0 920 829A | T32 = Niebieska, T32a = Zielona"
 		(exclude_from_sim no)
 		(at 17.78 16.51 0)
 		(effects
@@ -7550,7 +7568,7 @@
 		)
 		(uuid "a75dcad7-5bf6-5b08-8c18-5c9b1f1bba75")
 	)
-	(text "4. KONTROLKI LED (PC817), MCP23017 (0x20), MANETKA MFA, G266, ADS1115 (0x48) & DS3231 (0x68)"
+	(text "4. KONTROLKI LED (PC817), MCP23017 (0x20), MANETKA MFA, G266, DS3231 (0x68)"
 		(exclude_from_sim no)
 		(at 294.64 202.692 0)
 		(effects
@@ -7589,7 +7607,7 @@
 		)
 		(uuid "d6fab4e6-8cb7-5bbb-9185-17b7871dd866")
 	)
-	(text "3. 2x CAN FAIL-SAFE READ-ONLY (74HCT125 + 2x MCP2515) & K-LINE (L9637D)"
+	(text "3. 2x CAN FAIL-SAFE READ-ONLY (2x MCP2515 bezposrednio + 3 dzielniki MISO/INT) & K-LINE (L9637D)"
 		(exclude_from_sim no)
 		(at 20.32 189.992 0)
 		(effects
@@ -7602,7 +7620,7 @@
 		)
 		(uuid "ee5d696f-8947-5c2f-b30c-eb594491b039")
 	)
-	(text "UWAGI MCU / MODULY:\n• ESP32 zasilany TYLKO z +5V (pin 3V3_OUT NC). Rozlutowac zworke RGB (GPIO 38/48).\n• Gotowe moduly (ESP32, LCD, GPS, CAN, I2C) maja wlasne kondensatory odsprzegajace.\n• I2C: moduly DS3231 i ADS1115 maja wbudowane pull-upy (nie trzeba zewnetrznych)."
+	(text "UWAGI MCU / MODULY:\n• ESP32 zasilany z +5V; jego 3V3_OUT zasila szyne +3V3 (GPS na +5V). Rozlutowac zworke RGB (GPIO 38/48).\n• Gotowe moduly (ESP32, LCD, GPS, CAN, I2C) maja wlasne kondensatory odsprzegajace.\n• I2C: moduly DS3231 ma wbudowane pull-upy I2C (nie trzeba zewnetrznych); VBAT_ADC -> GPIO 3 (ADC1)."
 		(exclude_from_sim no)
 		(at 299.72 157.48 0)
 		(effects
@@ -7712,16 +7730,8 @@
 		(uuid "0ce8777c-e4f2-5a82-ab00-2e2586489680")
 	)
 	(no_connect
-		(at 535.94 236.22)
-		(uuid "0e389a3a-8894-5449-b970-85f17d23d4c6")
-	)
-	(no_connect
 		(at 541.02 99.06)
 		(uuid "1e95962b-dc52-524f-906d-c2d68e5748c0")
-	)
-	(no_connect
-		(at 535.94 241.3)
-		(uuid "1f595e99-ef18-5354-b5cd-d463ad39b404")
 	)
 	(no_connect
 		(at 449.58 266.7)
@@ -7740,16 +7750,8 @@
 		(uuid "7f9d3bb1-c7b0-553b-82cd-ce269b1eada8")
 	)
 	(no_connect
-		(at 505.46 241.3)
-		(uuid "9128a950-3a41-5507-b5ab-74083bf3ecfa")
-	)
-	(no_connect
 		(at 434.34 119.38)
 		(uuid "953a4c39-0134-5b03-bca8-f32bf93351a7")
-	)
-	(no_connect
-		(at 325.12 68.58)
-		(uuid "96d70c26-be07-5b73-b37a-c3f69e8f245f")
 	)
 	(no_connect
 		(at 434.34 124.46)
@@ -7784,26 +7786,6 @@
 			(type default)
 		)
 		(uuid "03bb3ac4-5bff-5800-834d-d21b44b44bd8")
-	)
-	(wire
-		(pts
-			(xy 274.32 48.26) (xy 274.32 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "041e6205-4018-5d27-988e-81b0496a42e8")
-	)
-	(wire
-		(pts
-			(xy 508 292.1) (xy 513.08 292.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "045a754e-9e66-5078-ba04-6e7573bae155")
 	)
 	(wire
 		(pts
@@ -7977,16 +7959,6 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 243.84) (xy 88.9 243.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "12937c2a-d74e-53d9-bce2-9287162e544d")
-	)
-	(wire
-		(pts
 			(xy 232.41 327.66) (xy 241.3 327.66)
 		)
 		(stroke
@@ -8004,16 +7976,6 @@
 			(type default)
 		)
 		(uuid "132a9be7-a599-5524-8f34-17d2131c6e67")
-	)
-	(wire
-		(pts
-			(xy 524.51 287.02) (xy 538.48 287.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "13c4dcef-ace6-5128-b915-1a7778cf5e10")
 	)
 	(wire
 		(pts
@@ -8104,16 +8066,6 @@
 			(type default)
 		)
 		(uuid "1ca45dfb-895a-5865-a7da-615314794e91")
-	)
-	(wire
-		(pts
-			(xy 45.72 256.54) (xy 50.8 256.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1e014f1a-3fd2-5cd0-94e4-6475e6bdf366")
 	)
 	(wire
 		(pts
@@ -8227,16 +8179,6 @@
 	)
 	(wire
 		(pts
-			(xy 508 287.02) (xy 516.89 287.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2620de18-63ea-545f-aa89-7fdae94a37a4")
-	)
-	(wire
-		(pts
 			(xy 541.02 71.12) (xy 533.4 71.12)
 		)
 		(stroke
@@ -8337,16 +8279,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 266.7) (xy 50.8 266.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2fc3cfeb-57f8-50aa-af62-c6b1347e079b")
-	)
-	(wire
-		(pts
 			(xy 506.73 345.44) (xy 520.7 345.44)
 		)
 		(stroke
@@ -8384,16 +8316,6 @@
 			(type default)
 		)
 		(uuid "330ffc49-a049-5167-ac1f-9cf7502783cd")
-	)
-	(wire
-		(pts
-			(xy 505.46 246.38) (xy 497.84 246.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34b573d4-8d89-53bd-a696-8455cc0d7760")
 	)
 	(wire
 		(pts
@@ -8627,16 +8549,6 @@
 	)
 	(wire
 		(pts
-			(xy 505.46 236.22) (xy 497.84 236.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "438a7200-9474-5a1e-9b7b-6348a139fe2e")
-	)
-	(wire
-		(pts
 			(xy 38.1 302.26) (xy 43.18 302.26)
 		)
 		(stroke
@@ -8687,16 +8599,6 @@
 	)
 	(wire
 		(pts
-			(xy 505.46 226.06) (xy 500.38 226.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "48a38f4f-8065-5d12-ba4c-68dd49444cdd")
-	)
-	(wire
-		(pts
 			(xy 419.1 248.92) (xy 414.02 248.92)
 		)
 		(stroke
@@ -8704,26 +8606,6 @@
 			(type default)
 		)
 		(uuid "49923602-9824-55e8-b584-d0c803bba575")
-	)
-	(wire
-		(pts
-			(xy 274.32 72.39) (xy 274.32 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "49a1304d-573d-51b6-aca2-63446f9d4f23")
-	)
-	(wire
-		(pts
-			(xy 505.46 220.98) (xy 497.84 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "49b459fe-12be-5bd2-af10-66cb53b6cc1d")
 	)
 	(wire
 		(pts
@@ -8744,16 +8626,6 @@
 			(type default)
 		)
 		(uuid "4a9d9763-9525-5f5e-8e0b-cdb73a655868")
-	)
-	(wire
-		(pts
-			(xy 497.84 220.98) (xy 497.84 213.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4cb3e562-56f4-54eb-af9e-7e139613852a")
 	)
 	(wire
 		(pts
@@ -8794,16 +8666,6 @@
 			(type default)
 		)
 		(uuid "4f8ad283-2560-5953-971a-0000554e673b")
-	)
-	(wire
-		(pts
-			(xy 497.84 236.22) (xy 497.84 254)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4fb56fc7-96d5-53e6-a6f3-8c95eafa9e0c")
 	)
 	(wire
 		(pts
@@ -9007,16 +8869,6 @@
 	)
 	(wire
 		(pts
-			(xy 530.86 287.02) (xy 530.86 293.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5c6400bc-a61c-52e8-8060-3edf6d066183")
-	)
-	(wire
-		(pts
 			(xy 59.69 154.94) (xy 76.2 154.94)
 		)
 		(stroke
@@ -9104,16 +8956,6 @@
 			(type default)
 		)
 		(uuid "641a9728-e452-51d4-ba0f-907bfbbb8ace")
-	)
-	(wire
-		(pts
-			(xy 243.84 60.96) (xy 241.3 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "64de287e-8f2a-508f-8741-57f28094a971")
 	)
 	(wire
 		(pts
@@ -9237,16 +9079,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 254) (xy 50.8 254)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6d1651e1-94b1-513c-8419-d491539190c1")
-	)
-	(wire
-		(pts
 			(xy 196.85 276.86) (xy 223.52 276.86)
 		)
 		(stroke
@@ -9297,16 +9129,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 251.46) (xy 50.8 251.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "71dd61f9-857e-5a34-b52a-45d7f9256379")
-	)
-	(wire
-		(pts
 			(xy 411.48 276.86) (xy 419.1 276.86)
 		)
 		(stroke
@@ -9347,16 +9169,6 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 233.68) (xy 43.18 233.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "79a01359-3325-59c6-b2a1-b6428dd1e890")
-	)
-	(wire
-		(pts
 			(xy 327.66 337.82) (xy 337.82 337.82)
 		)
 		(stroke
@@ -9394,16 +9206,6 @@
 			(type default)
 		)
 		(uuid "7b22159d-6e1a-5c37-a562-3983e4bdf1df")
-	)
-	(wire
-		(pts
-			(xy 50.8 220.98) (xy 40.64 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7b3e7769-987a-5239-9866-81a0ef82acd9")
 	)
 	(wire
 		(pts
@@ -9457,16 +9259,6 @@
 	)
 	(wire
 		(pts
-			(xy 508 281.94) (xy 513.08 281.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7f12e822-de96-5ba2-8918-0129b59b2a7d")
-	)
-	(wire
-		(pts
 			(xy 167.64 55.88) (xy 182.88 55.88)
 		)
 		(stroke
@@ -9477,16 +9269,6 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 208.28) (xy 30.48 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8367df84-837a-59b0-b688-ce6d9481ef6b")
-	)
-	(wire
-		(pts
 			(xy 121.92 48.26) (xy 121.92 45.72)
 		)
 		(stroke
@@ -9494,16 +9276,6 @@
 			(type default)
 		)
 		(uuid "83a28abc-c671-5abc-8805-e8215b19ee38")
-	)
-	(wire
-		(pts
-			(xy 535.94 223.52) (xy 543.56 223.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "844e09a6-0148-5eff-a7f1-1fca240d148c")
 	)
 	(wire
 		(pts
@@ -9564,16 +9336,6 @@
 			(type default)
 		)
 		(uuid "87b9be11-b960-579b-b10a-3632d5bceb7b")
-	)
-	(wire
-		(pts
-			(xy 50.8 238.76) (xy 43.18 238.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "883fe98a-872f-5a4b-965c-6259f5cd3aba")
 	)
 	(wire
 		(pts
@@ -9697,16 +9459,6 @@
 	)
 	(wire
 		(pts
-			(xy 513.08 292.1) (xy 513.08 299.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "952e4567-7bc2-5d22-909b-01259ef5cdd9")
-	)
-	(wire
-		(pts
 			(xy 144.78 66.04) (xy 144.78 82.55)
 		)
 		(stroke
@@ -9714,16 +9466,6 @@
 			(type default)
 		)
 		(uuid "95770484-630b-5382-abd9-5276070030f7")
-	)
-	(wire
-		(pts
-			(xy 535.94 228.6) (xy 543.56 228.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "969cfc35-74a1-57d6-a06b-9c9e5b52f6cd")
 	)
 	(wire
 		(pts
@@ -9807,7 +9549,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 55.88) (xy 243.84 55.88)
+			(xy 224.79 55.88) (xy 233.68 55.88)
 		)
 		(stroke
 			(width 0)
@@ -9934,16 +9676,6 @@
 			(type default)
 		)
 		(uuid "a5450a96-eb7d-5a27-91c9-adc432d842ca")
-	)
-	(wire
-		(pts
-			(xy 269.24 55.88) (xy 274.32 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a60b745d-24ba-5a8f-abe5-a33abf0f5a27")
 	)
 	(wire
 		(pts
@@ -10097,16 +9829,6 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 243.84) (xy 43.18 243.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b41db314-aa66-5d71-aff8-93d0a0e22cd4")
-	)
-	(wire
-		(pts
 			(xy 327.66 322.58) (xy 337.82 322.58)
 		)
 		(stroke
@@ -10124,16 +9846,6 @@
 			(type default)
 		)
 		(uuid "b50116ed-753b-5e5b-a7a5-c4d0d1047181")
-	)
-	(wire
-		(pts
-			(xy 45.72 251.46) (xy 45.72 271.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b5516b9c-43c1-5914-afe3-3b1c746d7a5a")
 	)
 	(wire
 		(pts
@@ -10267,16 +9979,6 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 220.98) (xy 40.64 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bdc04789-9dec-5735-9196-fd8069d03fd9")
-	)
-	(wire
-		(pts
 			(xy 360.68 66.04) (xy 365.76 66.04)
 		)
 		(stroke
@@ -10314,16 +10016,6 @@
 			(type default)
 		)
 		(uuid "c0bb04e9-0da6-5e2c-9fd9-6a9d1de3b022")
-	)
-	(wire
-		(pts
-			(xy 30.48 208.28) (xy 30.48 212.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c0c0e399-8c92-5bd4-bccd-c2f02307b618")
 	)
 	(wire
 		(pts
@@ -10507,16 +10199,6 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 233.68) (xy 88.9 233.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cbebed4c-c16b-5b6e-9fb4-76bdd30238da")
-	)
-	(wire
-		(pts
 			(xy 327.66 317.5) (xy 337.82 317.5)
 		)
 		(stroke
@@ -10567,16 +10249,6 @@
 	)
 	(wire
 		(pts
-			(xy 505.46 231.14) (xy 500.38 231.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d17da288-99d5-5c09-ae76-d9d131fc47ec")
-	)
-	(wire
-		(pts
 			(xy 170.18 355.6) (xy 170.18 363.22)
 		)
 		(stroke
@@ -10617,26 +10289,6 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 238.76) (xy 88.9 238.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d31ecbc2-12dd-598a-a840-4d619c7f3a1b")
-	)
-	(wire
-		(pts
-			(xy 30.48 219.71) (xy 30.48 223.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d357712f-8d34-5da2-a06d-c1ac919d6719")
-	)
-	(wire
-		(pts
 			(xy 109.22 55.88) (xy 109.22 45.72)
 		)
 		(stroke
@@ -10654,16 +10306,6 @@
 			(type default)
 		)
 		(uuid "d66e9e4b-7b02-5890-a7c3-d1241a1d3592")
-	)
-	(wire
-		(pts
-			(xy 513.08 281.94) (xy 513.08 274.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d681bcb1-fdfc-5761-9b43-3564728bb40d")
 	)
 	(wire
 		(pts
@@ -10714,16 +10356,6 @@
 			(type default)
 		)
 		(uuid "dc94a888-7d40-5d76-b304-ad719863b46a")
-	)
-	(wire
-		(pts
-			(xy 81.28 228.6) (xy 88.9 228.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dcee15d9-295a-5745-af91-84d29f69717b")
 	)
 	(wire
 		(pts
@@ -10877,16 +10509,6 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 228.6) (xy 43.18 228.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb9ab069-c32f-5df9-9673-563fd741ec8e")
-	)
-	(wire
-		(pts
 			(xy 213.36 60.96) (xy 215.9 60.96)
 		)
 		(stroke
@@ -10914,16 +10536,6 @@
 			(type default)
 		)
 		(uuid "ebebc9d8-c662-5074-aaab-3b698b201a6b")
-	)
-	(wire
-		(pts
-			(xy 241.3 60.96) (xy 241.3 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ecba8608-4036-5d09-9ade-5c9705f7a292")
 	)
 	(wire
 		(pts
@@ -10984,16 +10596,6 @@
 			(type default)
 		)
 		(uuid "f194f245-8ea2-53be-89f2-b8fbb48456b7")
-	)
-	(wire
-		(pts
-			(xy 45.72 259.08) (xy 50.8 259.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1c8c8cd-dba0-5d46-8bd7-854e58f1dacf")
 	)
 	(wire
 		(pts
@@ -11074,16 +10676,6 @@
 			(type default)
 		)
 		(uuid "f903690d-66c2-5917-a59b-2e23190724c8")
-	)
-	(wire
-		(pts
-			(xy 530.86 300.99) (xy 530.86 304.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb5d2fac-e4b9-5834-ada3-940ad38fe012")
 	)
 	(wire
 		(pts
@@ -11395,26 +10987,6 @@
 		)
 		(uuid "391c6cb3-4bb7-59a1-b802-95418ad060a9")
 	)
-	(label "VBAT_ADC"
-		(at 543.56 228.6 0)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify left bottom)
-		)
-		(uuid "3cfa5bb9-832a-5ac4-afdf-e56f998f97e7")
-	)
-	(label "CAN_COM_CS_5V"
-		(at 88.9 243.84 0)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify left bottom)
-		)
-		(uuid "3dd1c706-7568-5a8f-b189-9c9a5cf2a41d")
-	)
 	(label "INT_COM_5V"
 		(at 137.16 292.1 180)
 		(effects
@@ -11424,16 +10996,6 @@
 			(justify right bottom)
 		)
 		(uuid "3f506227-4089-5abc-8627-be3b2a8b26df")
-	)
-	(label "I2C_SDA"
-		(at 500.38 226.06 180)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify right bottom)
-		)
-		(uuid "40a73dce-ee4e-56c8-b1d0-e752af2f376b")
 	)
 	(label "LED_AUX2"
 		(at 414.02 266.7 180)
@@ -11465,7 +11027,7 @@
 		)
 		(uuid "48748506-eb75-5f01-a4de-728cd7a41b7c")
 	)
-	(label "CAN_MOSI_5V"
+	(label "CAN_MOSI"
 		(at 137.16 276.86 180)
 		(effects
 			(font
@@ -11495,26 +11057,6 @@
 		)
 		(uuid "4d18404e-ad8b-57ac-bcbf-c52dcd616ebb")
 	)
-	(label "VAC_ADC"
-		(at 543.56 223.52 0)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify left bottom)
-		)
-		(uuid "4ebf741e-4a37-5cd1-a3a1-b70a5aa329c7")
-	)
-	(label "CAN_DRV_CS_5V"
-		(at 88.9 238.76 0)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify left bottom)
-		)
-		(uuid "4f756a3f-9b6c-54f7-959b-9f8ffe0e8105")
-	)
 	(label "MFA_UP_3V3"
 		(at 441.96 335.28 0)
 		(effects
@@ -11525,7 +11067,7 @@
 		)
 		(uuid "4f98dc0c-c14c-5316-b91b-aeae20e5d7ae")
 	)
-	(label "CAN_SCK_5V"
+	(label "CAN_SCK"
 		(at 137.16 281.94 180)
 		(effects
 			(font
@@ -11675,7 +11217,7 @@
 		)
 		(uuid "7f84da37-ab5b-56a6-b458-d8ebc7040653")
 	)
-	(label "CAN_MOSI_5V"
+	(label "CAN_MOSI"
 		(at 137.16 220.98 180)
 		(effects
 			(font
@@ -11715,16 +11257,6 @@
 		)
 		(uuid "8c1ccfc0-eb93-5bd1-b50b-e68b54ca70ac")
 	)
-	(label "CAN_DRV_CS"
-		(at 43.18 238.76 180)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify right bottom)
-		)
-		(uuid "8e827926-ded9-5df5-bb12-2d50ef45c6fe")
-	)
 	(label "KL15_SENSE"
 		(at 454.66 251.46 0)
 		(effects
@@ -11744,16 +11276,6 @@
 			(justify right bottom)
 		)
 		(uuid "909d1c1e-2861-5766-877a-30c38aaea564")
-	)
-	(label "CAN_SCK_5V"
-		(at 88.9 228.6 0)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify left bottom)
-		)
-		(uuid "90bf76eb-ba7d-5a63-851d-daf414f37a9a")
 	)
 	(label "SD_D0"
 		(at 495.3 86.36 180)
@@ -11835,7 +11357,7 @@
 		)
 		(uuid "a86bceb5-e546-5704-a3ec-40ceb0691aa2")
 	)
-	(label "CAN_SCK_5V"
+	(label "CAN_SCK"
 		(at 137.16 226.06 180)
 		(effects
 			(font
@@ -11874,16 +11396,6 @@
 			(justify left bottom)
 		)
 		(uuid "aedc309e-0645-51f6-9190-934279cddcf2")
-	)
-	(label "VAC_ADC"
-		(at 538.48 287.02 0)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify left bottom)
-		)
-		(uuid "b38e6292-3014-56ce-944f-3693f11e0bc5")
 	)
 	(label "CAN_DRV_CS"
 		(at 320.04 96.52 180)
@@ -11965,16 +11477,6 @@
 		)
 		(uuid "c4e5616a-9e86-5d5c-aced-0a22a7b2845f")
 	)
-	(label "CAN_MOSI"
-		(at 43.18 233.68 180)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify right bottom)
-		)
-		(uuid "c53b599c-e6ba-5613-b5f3-32d045dab0cb")
-	)
 	(label "SD_D0"
 		(at 365.76 81.28 0)
 		(effects
@@ -11984,26 +11486,6 @@
 			(justify left bottom)
 		)
 		(uuid "c6810383-191c-52b6-ae5f-a32d03bacd82")
-	)
-	(label "I2C_SCL"
-		(at 500.38 231.14 180)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify right bottom)
-		)
-		(uuid "c93a2b06-8887-5a62-ac2d-379330f6221e")
-	)
-	(label "CAN_COM_CS"
-		(at 43.18 243.84 180)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify right bottom)
-		)
-		(uuid "ccfe6690-8a9b-5926-af69-e3fcb2676cf0")
 	)
 	(label "POWER_HOLD"
 		(at 76.2 111.76 180)
@@ -12105,7 +11587,7 @@
 		)
 		(uuid "da2f199c-f635-5a06-bbcd-b939f7784a8c")
 	)
-	(label "CAN_DRV_CS_5V"
+	(label "CAN_DRV_CS"
 		(at 137.16 215.9 180)
 		(effects
 			(font
@@ -12135,7 +11617,7 @@
 		)
 		(uuid "e0c679c8-2050-517a-a7c0-5381d6aac6f2")
 	)
-	(label "CAN_COM_CS_5V"
+	(label "CAN_COM_CS"
 		(at 137.16 271.78 180)
 		(effects
 			(font
@@ -12215,16 +11697,6 @@
 		)
 		(uuid "efbb96da-08d8-51a9-9a28-ebee970e460a")
 	)
-	(label "CAN_SCK"
-		(at 43.18 228.6 180)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify right bottom)
-		)
-		(uuid "f3c98cb0-bc2f-5566-bc11-58738d821885")
-	)
 	(label "LED_AUX2"
 		(at 373.38 322.58 0)
 		(effects
@@ -12264,16 +11736,6 @@
 			(justify left bottom)
 		)
 		(uuid "fa7dfa93-63b2-525d-be3c-11cbffce5ae5")
-	)
-	(label "CAN_MOSI_5V"
-		(at 88.9 233.68 0)
-		(effects
-			(font
-				(size 1.143 1.143)
-			)
-			(justify left bottom)
-		)
-		(uuid "fa9a57f4-3416-5910-b5d4-c8aa68f6ce87")
 	)
 	(label "STYK_S_RAW"
 		(at 121.92 154.94 180)
@@ -12610,82 +12072,6 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenMFAplusplus:GND")
-		(at 497.84 254 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0ffa1c48-97fa-576f-8bfa-e6cca1ad612c")
-		(property "Reference" "#PWR059"
-			(at 497.84 256.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 497.84 258.318 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 497.84 254 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 497.84 254 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 497.84 254 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ecf9d48a-02b6-5d79-b41e-8212ed7a4918")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "#PWR059")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "OpenMFAplusplus:D_H")
 		(at 220.98 55.88 0)
 		(unit 1)
@@ -12758,82 +12144,6 @@
 			(project "OpenMFAplusplus"
 				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
 					(reference "D8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "OpenMFAplusplus:GND")
-		(at 274.32 76.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1202021f-7d5d-526d-8a47-55a455a3a49a")
-		(property "Reference" "#PWR021"
-			(at 274.32 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 274.32 80.518 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 274.32 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 274.32 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 274.32 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e6dc27ea-877a-5291-a0db-616b291aaccf")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -13222,82 +12532,6 @@
 			(project "OpenMFAplusplus"
 				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
 					(reference "#PWR064")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "OpenMFAplusplus:+3V3")
-		(at 497.84 213.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1e9da075-8922-5d21-95f4-159868f92300")
-		(property "Reference" "#PWR058"
-			(at 497.84 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 497.84 209.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 497.84 213.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 497.84 213.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 497.84 213.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1060da66-0b5d-5efe-ae53-b8d32852b5fb")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -14174,89 +13408,6 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenMFAplusplus:IC_LDO_3V3")
-		(at 256.54 58.42 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "33a5f4df-e0a7-5919-b02c-d077bb01237c")
-		(property "Reference" "U3"
-			(at 246.38 46.99 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "AP2114H-3.3 (1A)"
-			(at 246.38 48.895 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
-			(at 256.54 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 256.54 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 256.54 58.42 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f9c87dd6-4ead-5bcf-8934-7c12e2fd15f1")
-		)
-		(pin "2"
-			(uuid "467f1118-f8d3-5239-ad85-b133ce1ef0d9")
-		)
-		(pin "3"
-			(uuid "0ec12044-62c7-5a47-ae4b-e4975e098645")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "U3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "OpenMFAplusplus:R")
 		(at 68.58 331.47 0)
 		(unit 1)
@@ -14680,243 +13831,6 @@
 			(project "OpenMFAplusplus"
 				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
 					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "OpenMFAplusplus:GND")
-		(at 513.08 299.72 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3bd97c0c-8cc8-5923-94ab-2bdd872f26b3")
-		(property "Reference" "#PWR062"
-			(at 513.08 302.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 513.08 304.038 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 513.08 299.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 513.08 299.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 513.08 299.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f79897ca-8648-5184-a2a3-10e129adc34e")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "#PWR062")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "OpenMFAplusplus:Conn_Vacuum")
-		(at 492.76 287.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3d68a493-7aab-5bf7-a0b2-a9a2dcafec96")
-		(property "Reference" "J7"
-			(at 480.06 273.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Podcisnienie_Serwa"
-			(at 480.06 275.336 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-			(at 492.76 287.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 492.76 287.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 492.76 287.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "049098d7-be00-5df8-b725-c3adca47e2ee")
-		)
-		(pin "2"
-			(uuid "8c5ff35e-ea7a-5d8e-9826-fee4a5fcb05a")
-		)
-		(pin "3"
-			(uuid "b6f37702-1cd9-5ad7-a738-6b37064ca6d4")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "J7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "OpenMFAplusplus:R_H")
-		(at 520.7 287.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "40223f93-d501-547b-9caf-f4086fdcb72d")
-		(property "Reference" "R30"
-			(at 520.7 284.48 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 520.7 289.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 520.7 287.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 520.7 287.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 520.7 287.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3349612b-a616-5509-acdf-a0aa7f05bc97")
-		)
-		(pin "2"
-			(uuid "e70a43e0-54a9-5b48-95df-ba1d6f59feb1")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "R30")
 					(unit 1)
 				)
 			)
@@ -15479,82 +14393,6 @@
 			(project "OpenMFAplusplus"
 				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
 					(reference "#PWR008")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "OpenMFAplusplus:GND")
-		(at 530.86 304.8 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "54db57c9-42f3-5070-8fe9-2691c4f6fa9c")
-		(property "Reference" "#PWR061"
-			(at 530.86 307.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 530.86 309.118 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 530.86 304.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 530.86 304.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 530.86 304.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cbc44a2d-e208-5bcb-b5a9-598a025d8b6a")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -19259,86 +18097,6 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenMFAplusplus:C")
-		(at 30.48 215.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a9bc0838-dd38-503c-8a80-1e8573cc8bae")
-		(property "Reference" "C5"
-			(at 27.94 214.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "100nF"
-			(at 27.94 217.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 30.48 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 30.48 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 30.48 215.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "856c6852-ffd6-5689-b28e-990d62174837")
-		)
-		(pin "2"
-			(uuid "477a2e3d-8b8f-50d7-b117-57cef1e0d131")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "C5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "OpenMFAplusplus:+5V")
 		(at 228.6 43.18 0)
 		(unit 1)
@@ -19436,7 +18194,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+5V"
 			(at 533.4 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20529,6 +19287,9 @@
 		(pin "28"
 			(uuid "b5cb0f1a-cd5e-53e2-bf26-07e15703bb5b")
 		)
+		(pin "29"
+			(uuid "abbb8cb2-0456-48fd-bd5c-30e63d204c1d")
+		)
 		(instances
 			(project "OpenMFAplusplus"
 				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
@@ -20611,86 +19372,6 @@
 			(project "OpenMFAplusplus"
 				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
 					(reference "F1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "OpenMFAplusplus:C")
-		(at 274.32 68.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c3ed1ac1-ed23-5fdc-8d65-f264ea6ef5d0")
-		(property "Reference" "C3"
-			(at 276.86 67.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10uF"
-			(at 276.86 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 274.32 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 274.32 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 274.32 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0fc332f9-304b-5591-88cf-0907a3b4e547")
-		)
-		(pin "2"
-			(uuid "8d228ab8-76aa-5369-ac01-ee911d04dece")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -21083,122 +19764,6 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenMFAplusplus:IC_74HCT125")
-		(at 66.04 243.84 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ca769484-d3da-5176-9e22-d6142e7e1c92")
-		(property "Reference" "U6"
-			(at 53.34 212.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "74HCT125_SO14"
-			(at 53.34 214.376 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 66.04 243.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 66.04 243.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 66.04 243.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "289607df-387e-51db-80f1-06efe3eec9d5")
-		)
-		(pin "2"
-			(uuid "5079bacf-d2e0-530a-a64d-06d0287831a1")
-		)
-		(pin "3"
-			(uuid "ca09b406-06e2-519a-92a1-6a6bdddfd196")
-		)
-		(pin "4"
-			(uuid "8a910402-a8a3-524f-b731-4224deeb7ab5")
-		)
-		(pin "5"
-			(uuid "5298f1d1-b1ca-5272-a907-c83f7aee258b")
-		)
-		(pin "6"
-			(uuid "2ae28e38-f063-50cf-83df-de4a3f1c3fb8")
-		)
-		(pin "7"
-			(uuid "e67ff35b-bbff-5252-ac32-f4b37d710416")
-		)
-		(pin "8"
-			(uuid "91da87a0-b583-5977-b556-437ac6a76228")
-		)
-		(pin "9"
-			(uuid "03e5017b-d18d-566d-9dc2-a0d26dfce19f")
-		)
-		(pin "10"
-			(uuid "0a8357b7-45d2-5ece-9d07-0130209d3f42")
-		)
-		(pin "11"
-			(uuid "635cce90-f6ee-5bd8-b46f-b11c1f68d769")
-		)
-		(pin "12"
-			(uuid "f93b84ed-1f5e-57ac-8bc3-8be24b8fc4d1")
-		)
-		(pin "13"
-			(uuid "74ea9b83-bd56-5208-b4bb-996af06a54fd")
-		)
-		(pin "14"
-			(uuid "90366b89-74a4-5708-b3e7-d2c5183f5930")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "U6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "OpenMFAplusplus:R")
 		(at 513.08 66.04 0)
 		(unit 1)
@@ -21353,82 +19918,6 @@
 			(project "OpenMFAplusplus"
 				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
 					(reference "R7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "OpenMFAplusplus:+3V3")
-		(at 274.32 48.26 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cd0bb71b-c766-52f2-bdb7-f3b92714b4d9")
-		(property "Reference" "#PWR020"
-			(at 274.32 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 274.32 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 274.32 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 274.32 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 274.32 48.26 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cc9ea0ef-4e13-5754-8bff-8446ec83c3c5")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -21765,82 +20254,6 @@
 			(project "OpenMFAplusplus"
 				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
 					(reference "#PWR005")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "OpenMFAplusplus:GND")
-		(at 45.72 271.78 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d856772f-2ab4-5a8f-bb60-7eeb71145534")
-		(property "Reference" "#PWR041"
-			(at 45.72 274.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 45.72 276.098 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 45.72 271.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 45.72 271.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 45.72 271.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "919bc3e9-532b-5cd6-9ee9-921dec413f84")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -22329,82 +20742,6 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenMFAplusplus:GND")
-		(at 241.3 68.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e3fb1952-970c-5fb0-8b3c-e85b95456531")
-		(property "Reference" "#PWR019"
-			(at 241.3 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 241.3 72.898 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 241.3 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 241.3 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 241.3 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6d0e3b2b-2694-5042-9062-38b4ff2115d7")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "#PWR019")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "OpenMFAplusplus:Module_MCP23017")
 		(at 434.34 259.08 0)
 		(unit 1)
@@ -22551,86 +20888,6 @@
 			(project "OpenMFAplusplus"
 				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
 					(reference "U12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "OpenMFAplusplus:R")
-		(at 530.86 297.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e4f9a483-8977-5699-8810-ee0e21a7023d")
-		(property "Reference" "R31"
-			(at 533.146 295.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "20k"
-			(at 533.146 298.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 530.86 297.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 530.86 297.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 530.86 297.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "20e16a4c-525c-5486-a887-dc1df789d55c")
-		)
-		(pin "2"
-			(uuid "ddea5b65-9c6b-5477-b0de-078715eb5de1")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "R31")
 					(unit 1)
 				)
 			)
@@ -23283,82 +21540,6 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenMFAplusplus:GND")
-		(at 30.48 223.52 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e918fb4b-1434-5fe7-a050-48a5771a88e5")
-		(property "Reference" "#PWR040"
-			(at 30.48 226.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 30.48 227.838 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 30.48 223.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 30.48 223.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 30.48 223.52 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bf64b370-9844-51b8-a41b-bbc20014eb61")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "#PWR040")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "OpenMFAplusplus:IC_L9637D")
 		(at 190.5 345.44 0)
 		(unit 1)
@@ -23795,262 +21976,6 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenMFAplusplus:Module_ADS1115")
-		(at 520.7 233.68 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f6287be7-ff81-524b-a6dc-399b911fe40e")
-		(property "Reference" "U13"
-			(at 508 212.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "ADS1115 (0x48)"
-			(at 508 214.376 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.143 1.143)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Vertical"
-			(at 520.7 233.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 520.7 233.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 520.7 233.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "03d7682b-ca8c-5ead-9211-80ff74c00795")
-		)
-		(pin "2"
-			(uuid "74f84988-87de-57ee-9c55-eab859ccba74")
-		)
-		(pin "3"
-			(uuid "52f5f4ca-8e19-53bc-838e-698e62cebefc")
-		)
-		(pin "4"
-			(uuid "e84d9895-25bc-5263-a036-5aec4844943d")
-		)
-		(pin "5"
-			(uuid "5a485029-584a-54f6-9f83-02b94a6bd24e")
-		)
-		(pin "6"
-			(uuid "29938220-4025-5f98-bd5f-839030f2d43a")
-		)
-		(pin "7"
-			(uuid "ddd84fa8-ce02-5ba9-b99b-0c380a57a4f2")
-		)
-		(pin "8"
-			(uuid "7a9aea6f-e31c-5a5d-9aea-88f0a0d27001")
-		)
-		(pin "9"
-			(uuid "be322938-c79f-5292-8fdd-a06ba232aadd")
-		)
-		(pin "10"
-			(uuid "ed437b1f-d80c-5885-867f-1a75129a4f19")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "U13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "OpenMFAplusplus:+5V")
-		(at 40.64 208.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f84a8e2c-a999-58fd-ac29-a5476af5cce3")
-		(property "Reference" "#PWR039"
-			(at 40.64 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 40.64 204.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 40.64 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 40.64 208.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "81ef03ee-b3b9-5749-85fc-ed74b6b0ee94")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "#PWR039")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "OpenMFAplusplus:+5V")
-		(at 513.08 274.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f86b79da-3ac1-51ea-afec-a911547adb0e")
-		(property "Reference" "#PWR060"
-			(at 513.08 276.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 513.08 270.51 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 513.08 274.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 513.08 274.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 513.08 274.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "59ee8a86-e21d-5c0e-819e-f61c0531f1c5")
-		)
-		(instances
-			(project "OpenMFAplusplus"
-				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
-					(reference "#PWR060")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "OpenMFAplusplus:+3V3")
 		(at 510.54 48.26 0)
 		(unit 1)
@@ -24390,6 +22315,407 @@
 			(project "OpenMFAplusplus"
 				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
 					(reference "U11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 325.12 109.22) (xy 320.04 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b85ff3e-4c54-4a7f-830a-7ba31b6e455f")
+	)
+	(label "VBAT_ADC"
+		(at 320.04 109.22 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ad00b84f-e75c-46c4-83b0-4730624307b6")
+	)
+	(wire
+		(pts
+			(xy 228.6 154.94) (xy 228.6 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36f197e9-37b8-4178-85f4-bc85a2ca0b7f")
+	)
+	(wire
+		(pts
+			(xy 228.6 168.91) (xy 228.6 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a04b118-bc16-446c-ae96-58a245562c6e")
+	)
+	(wire
+		(pts
+			(xy 228.6 172.72) (xy 220.98 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "295a6eec-0df6-4209-a1ff-5613164a40d7")
+	)
+	(symbol
+		(lib_id "OpenMFAplusplus:C")
+		(at 228.6 165.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a9bc0838-dd38-503c-8a80-1e8573cc8bae")
+		(property "Reference" "C5"
+			(at 226.06 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 226.06 166.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 228.6 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 228.6 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "856c6852-ffd6-5689-b28e-990d62174837")
+		)
+		(pin "2"
+			(uuid "477a2e3d-8b8f-50d7-b117-57cef1e0d131")
+		)
+		(instances
+			(project "OpenMFAplusplus"
+				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 38.1 287.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "88613f11-1222-47c1-98ba-7c95bf02625e")
+	)
+	(junction
+		(at 55.88 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c603a8be-775e-4cf8-b949-b222b7e54385")
+	)
+	(junction
+		(at 68.58 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a0b58c4b-03d7-4dd7-b878-967d1bf6dd0a")
+	)
+	(junction
+		(at 68.58 322.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0562c219-fbac-4722-a211-4d611ac3d5e3")
+	)
+	(junction
+		(at 68.58 353.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4e3c8518-1638-4cc4-a6c6-4765ab5891b7")
+	)
+	(junction
+		(at 91.44 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6a82c7b6-9a79-4e39-8146-18abc8f2909e")
+	)
+	(junction
+		(at 106.68 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8b4296b0-3921-4ba8-966b-475e77f90309")
+	)
+	(junction
+		(at 109.22 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "598f1b5d-364a-4e28-bf3c-4ef5307cc2cc")
+	)
+	(junction
+		(at 116.84 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4665c15a-9d3a-4385-a08d-9bb7238df619")
+	)
+	(junction
+		(at 121.92 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "088433b7-acb4-4af6-a971-e92c8ab5f634")
+	)
+	(junction
+		(at 127 322.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8b60e0f8-70c8-45d5-9251-6921e54f4f6a")
+	)
+	(junction
+		(at 129.54 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "763d7fe0-3600-402d-bc33-fea32deea142")
+	)
+	(junction
+		(at 134.62 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a163124c-4ef2-40a2-8420-5b8f982bc1c6")
+	)
+	(junction
+		(at 144.78 78.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "242b33c0-b4ba-4c57-bff0-cdf5a3926959")
+	)
+	(junction
+		(at 144.78 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4d966e57-1ba2-49aa-b672-74a2a7ac48c6")
+	)
+	(junction
+		(at 144.78 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "19686aa6-eea5-441d-b87c-dea1148964e5")
+	)
+	(junction
+		(at 172.72 45.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "64f08b4f-e4c2-463b-ba26-a8435e2ab97c")
+	)
+	(junction
+		(at 210.82 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8cfbfe1d-c36e-4254-accf-f44940e346a4")
+	)
+	(junction
+		(at 220.98 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0bad5d96-798a-4259-92e0-b542ca1da591")
+	)
+	(junction
+		(at 220.98 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "23c888c5-4ee0-4db6-ab4d-b9d833fa577b")
+	)
+	(junction
+		(at 228.6 45.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "45b79beb-981c-45c3-bb96-f62d7ca643b3")
+	)
+	(junction
+		(at 408.94 223.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e2c3acd1-594a-40af-89fd-8de631714ae1")
+	)
+	(junction
+		(at 411.48 276.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "612dad40-a129-44b9-a272-722e5ddad99e")
+	)
+	(junction
+		(at 411.48 279.4)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2baeb231-ba47-4177-883c-8d64baf5ddfd")
+	)
+	(junction
+		(at 411.48 287.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7a76c224-4bf4-4b1b-8f88-d09d96e63b77")
+	)
+	(junction
+		(at 424.18 99.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b2e5e573-d56a-443b-ba7d-a96f72751510")
+	)
+	(junction
+		(at 500.38 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6dad8524-4b64-4ee0-a5a2-8a5866a6dc60")
+	)
+	(junction
+		(at 513.08 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "578894e6-3e56-4d72-950f-6801328580d5")
+	)
+	(junction
+		(at 525.78 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "297e1563-1d0c-4602-b398-17a346091869")
+	)
+	(wire
+		(pts
+			(xy 325.12 68.58) (xy 307.34 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ae23990-7b35-42a6-8861-2c9c9a85ffc4")
+	)
+	(wire
+		(pts
+			(xy 307.34 68.58) (xy 307.34 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "793b8328-cf62-41e8-9557-0856dae27eee")
+	)
+	(symbol
+		(lib_id "OpenMFAplusplus:+3V3")
+		(at 307.34 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cd0bb71b-c766-52f2-bdb7-f3b92714b4d9")
+		(property "Reference" "#PWR020"
+			(at 307.34 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 307.34 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 307.34 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 307.34 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cc9ea0ef-4e13-5754-8bff-8446ec83c3c5")
+		)
+		(instances
+			(project "OpenMFAplusplus"
+				(path "/45f7d62f-e923-5121-aac7-7f256ce46ee6"
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)

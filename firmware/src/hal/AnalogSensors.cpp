@@ -1,5 +1,6 @@
 #include "AnalogSensors.h"
 
+#include <Arduino.h>
 #include <algorithm>
 
 #include "config/AppConfig.h"
@@ -11,27 +12,54 @@ namespace {
 constexpr uint8_t kRegConversion = 0x00;
 constexpr uint8_t kRegConfig = 0x01;
 constexpr uint32_t kConversionDelayMs = 12;
+constexpr uint32_t kVbatPollIntervalMs = 100;
+constexpr uint8_t kVbatOversampleCount = 8;
 constexpr float kFullScaleVolt = 4.096f;
 constexpr float kEmaAlpha = 0.25f;
 }  // namespace
 
 bool AnalogSensors::begin(I2cBus& bus) {
   bus_ = &bus;
+
+  // Rev v0.4: VBAT_ADC measured directly via calibrated ESP32-S3 ADC1 (GPIO 3).
+  analogReadResolution(12);
+  analogSetPinAttenuation(pins::kVbatAdc, ADC_11db);
+
+  // Optional ADS1115 (0x48) only if an external brake vacuum sensor is installed later.
   present_ = bus_->probe(pins::kAddrAds1115);
+  lastVbatReadMs_ = 0;
   conversionPending_ = false;
-  activeChannel_ = 0;
   zeroCalibrated_ = false;
   atmosphericZeroOffsetBar_ = 0.0f;
+  reading_ = {};
   return present_;
 }
 
+float AnalogSensors::readVbatInternalAdc() const {
+  uint32_t mvSum = 0;
+  for (uint8_t i = 0; i < kVbatOversampleCount; ++i) {
+    mvSum += static_cast<uint32_t>(analogReadMilliVolts(pins::kVbatAdc));
+  }
+  const float adcVolt = (static_cast<float>(mvSum) / static_cast<float>(kVbatOversampleCount)) * 0.001f;
+  return std::clamp(adcVolt * config::kVbatDividerRatio, 0.0f, 20.0f);
+}
+
 AnalogReading AnalogSensors::poll(uint32_t nowMs, bool kl15On, uint16_t rpm) {
+  if (lastVbatReadMs_ == 0 || (nowMs - lastVbatReadMs_) >= kVbatPollIntervalMs) {
+    lastVbatReadMs_ = nowMs;
+    const float vbat = readVbatInternalAdc();
+    reading_.batteryVolt =
+        reading_.valid ? (reading_.batteryVolt + kEmaAlpha * (vbat - reading_.batteryVolt)) : vbat;
+    reading_.valid = true;
+  }
+
   if (!present_ || !bus_) {
+    reading_.vacuumValid = false;
     return reading_;
   }
 
   if (!conversionPending_) {
-    startConversion(activeChannel_);
+    startConversion(0);
     conversionStartMs_ = nowMs;
     conversionPending_ = true;
     return reading_;
@@ -43,32 +71,25 @@ AnalogReading AnalogSensors::poll(uint32_t nowMs, bool kl15On, uint16_t rpm) {
 
   float adcVolt = 0.0f;
   if (readConversionVolt(adcVolt)) {
-    if (activeChannel_ == 0) {
-      const float sensorVolt = adcVolt * config::kVacDividerRatio;
-      const float span = config::kVacSensorMaxVolt - config::kVacSensorMinVolt;
-      const float norm = (sensorVolt - config::kVacSensorMinVolt) / span;
-      const float rawBar =
-          config::kVacSensorMinBar + norm * (config::kVacSensorMaxBar - config::kVacSensorMinBar);
+    const float sensorVolt = adcVolt * config::kVacDividerRatio;
+    const float span = config::kVacSensorMaxVolt - config::kVacSensorMinVolt;
+    const float norm = (sensorVolt - config::kVacSensorMinVolt) / span;
+    const float rawBar =
+        config::kVacSensorMinBar + norm * (config::kVacSensorMaxBar - config::kVacSensorMinBar);
 
-      if (kl15On && rpm == 0 && !zeroCalibrated_) {
-        atmosphericZeroOffsetBar_ = rawBar;
-        zeroCalibrated_ = true;
-        reading_.zeroCalibrated = true;
-      }
-
-      const float correctedBar = std::clamp(rawBar - atmosphericZeroOffsetBar_, -1.2f, 0.2f);
-      reading_.vacuumBar =
-          reading_.valid ? (reading_.vacuumBar + kEmaAlpha * (correctedBar - reading_.vacuumBar))
-                         : correctedBar;
-    } else {
-      const float vbat = std::clamp(adcVolt * config::kVbatDividerRatio, 0.0f, 20.0f);
-      reading_.batteryVolt =
-          reading_.valid ? (reading_.batteryVolt + kEmaAlpha * (vbat - reading_.batteryVolt)) : vbat;
+    if (kl15On && rpm == 0 && !zeroCalibrated_) {
+      atmosphericZeroOffsetBar_ = rawBar;
+      zeroCalibrated_ = true;
+      reading_.zeroCalibrated = true;
     }
-    reading_.valid = true;
+
+    const float correctedBar = std::clamp(rawBar - atmosphericZeroOffsetBar_, -1.2f, 0.2f);
+    reading_.vacuumBar =
+        reading_.vacuumValid ? (reading_.vacuumBar + kEmaAlpha * (correctedBar - reading_.vacuumBar))
+                             : correctedBar;
+    reading_.vacuumValid = true;
   }
 
-  activeChannel_ = (activeChannel_ == 0) ? 1 : 0;
   conversionPending_ = false;
   return reading_;
 }

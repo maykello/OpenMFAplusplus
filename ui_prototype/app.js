@@ -724,8 +724,8 @@
 
     autoDrive: false,
     launchSimActive: false,
-    ambient: 'night',
-    viewMode: 'cockpit', // 'cockpit' | 'zoom'
+    ambient: 'day',
+    viewMode: 'zoom', // 'cockpit' | 'zoom'
 
     // Fizyka wskazówek (płynna interpolacja 60 fps)
     needles: { rpmDeg: -130, spdDeg: -130, coolDeg: 0, fuelDeg: 20 },

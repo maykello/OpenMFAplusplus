@@ -8,6 +8,7 @@ namespace openmfa::hal {
 
 struct AnalogReading {
   bool valid = false;
+  bool vacuumValid = false;
   float vacuumBar = 0.0f;
   float batteryVolt = 12.6f;
   bool zeroCalibrated = false;
@@ -21,12 +22,13 @@ class AnalogSensors {
   bool isPresent() const { return present_; }
 
  private:
+  float readVbatInternalAdc() const;
   void startConversion(uint8_t channel);
   bool readConversionVolt(float& outVolt);
 
   I2cBus* bus_ = nullptr;
   bool present_ = false;
-  uint8_t activeChannel_ = 0;
+  uint32_t lastVbatReadMs_ = 0;
   uint32_t conversionStartMs_ = 0;
   bool conversionPending_ = false;
 

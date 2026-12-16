@@ -84,7 +84,7 @@ W Passacie B5 FL diagnostyka OBD/VAG odbywa się wyłącznie po **K-Line**, nato
 | **2. CAN Comfort (100 kbps)** | `MCP2515` + `TJA1050` (wspólne SPI3, 8 MHz) | Otwarte drzwi (każde osobno + bagażnik), temp. zewnętrzna, poziom podświetlenia deski, stan centralnego zamka (opcjonalnie wybudzanie z `CANH`) | **Fail-safe Read-Only** (`MODE_LISTENONLY` + zablokowane `TXD` + rezystory **`470 Ω`** + zdjęta zworka `J1`). Odcinane zasilanie 5 V na postoju (`TJA1050` w stanie wysokiej impedancji). Do potwierdzenia brak błędów w VCDS `0x46`/`0x19` |
 | **3. Czujnik oleju `G266` + oryginalne kontrolki LED** | GPIO/RMT (`G266`) + `2× 4-kan. PC817` → `MCP23017` (I2C, 16 wejść) | **G266 (Hella TOG PWM):** dokładna temp. oleju (°C) i poziom oleju. **Pady 6–8 zasłoniętych diod LED ze środka PCB:** płyn chłodniczy, klocki, rezerwa, spryskiwacze, **olej czerwony (ciśnienie) + olej żółty (poziom/czujnik)** + 2 kanały zapasowe (drzwi/bagażnik lub długie) | Oryginalny licznik sam filtruje chlupotanie płynów i progi czujników — wylutowane diody zastępują transoptory `PC817` (pełna izolacja galwaniczna; kontrolki na tarczach zostają fabryczne) |
 | **4. K-Line (KWP1281 / KWP2000)** | UART + `L9637D` | Bloki pomiarowe EDC15P+ (boost, N75, korekcje wtrysków, synchro, MAF) oraz odczyt/kasowanie DTC | Aktywne wyłącznie na żądanie + detekcja ciszy na linii / ręczna pauza, aby nie kolidować z VCDS |
-| **5. Czujnik podciśnienia serwa** | `ADS1115` (16-bit ADC po I2C) | Ciśnienie/podciśnienie w układzie wspomagania hamulców (+ napięcie akumulatora, 2 wolne kanały na przyszłość) | Alarm aktywny przy pracującym silniku (`RPM > 500`, po ustabilizowaniu po rozruchu) gdy podciśnienie spadnie poniżej progu; autokalibracja zera atmosferycznego przy `KL15 ON` i `RPM == 0` |
+| **5. Pomiar napięcia akumulatora (`VBAT`)** | Wbudowany ADC1 ESP32-S3 (`GPIO 3`) | Napięcie akumulatora przez dzielnik `47 kΩ / 10 kΩ` + `100 nF` (fabryczna kalibracja eFuse `analogReadMilliVolts()`) | Bez `ADS1115` w `Rev v0.4`. Opcjonalny czujnik podciśnienia serwa (`ADS1115` `0x48`) jest obsługiwany automatycznie w firmware, jeśli kiedyś zostanie dołożony po I2C |
 
 ---
 
@@ -97,7 +97,7 @@ W Passacie B5 FL diagnostyka OBD/VAG odbywa się wyłącznie po **K-Line**, nato
 * **Zegar czasu rzeczywistego (RTC):** `DS3231` (I2C, bateryjka CR2032) — dokładna godzina (również w garażu bez GPS) i niezawodny pomiar 2 h postoju dla MFA 1 przy całkowicie wyłączonym zasilaniu ESP32.
 * **K-Line:** transceiver `L9637D` (standard automotive 12V ↔ 3.3V UART).
 * **Izolacja kontrolek LED i ekspander wejść:** `2× 4-kanałowy PC817` (8 kanałów z izolacją galwaniczną dla zasłoniętych diod środka — w tym osobno czerwona i żółta struktura konewki oleju) + `MCP23017` (I2C, 16 wejść: Port A = 8× LED przez PC817, Port B = manetka MFA przez diody szeregowe `BAT54` + zapas).
-* **Przetwornik ADC:** `ADS1115` (I2C, 4 kanały 16-bit) — obsługa czujnika podciśnienia serwa, pomiaru napięcia zasilania + zapas na przyszłe czujniki (np. ciśnienie oleju).
+* **Pomiar napięcia akumulatora (`VBAT`):** dzielnik `47 kΩ / 10 kΩ` + filtr `100 nF` bezpośrednio na `GPIO 3` (`ADC1_CH2` ESP32-S3, skalibrowany fabrycznie). *(Moduł `ADS1115` + czujnik podciśnienia serwa odłożone jako opcjonalna rozbudowa po I2C).*
 * **GPS:** `ATGM336H` (UART) — wyłącznie pozycja i kierunek jazdy (`heading`) dla bazy ograniczeń prędkości OSM.
 * **Pamięć masowa:** slot **microSD** (karta klasy **Industrial / High Endurance** odporna na mróz/upał; osobna linia SDMMC 1-bit, żeby odczyt map nie przycinał odświeżania ekranu).
 * **Zasilanie samochodowe (samopodtrzymanie, ~0.01 mA na postoju):**
@@ -220,7 +220,7 @@ Dzięki odseparowaniu `VehicleState` od UI możemy uruchomić na ESP32 (na biurk
 > Legenda: `[x]` ukończone • `[~]` w toku / czeka na testy w aucie • `[ ]` do realizacji
 
 * **[~] Faza 0 — Hardware, schemat i sniff CAN:**
-  * `[x]` Uproszczony, 1-arkuszowy schemat elektryczny w KiCad 10 (`hardware/OpenMFAplusplus.kicad_sch`, Rev v0.3, 0 błędów ERC).
+  * `[x]` Uproszczony, 1-arkuszowy schemat elektryczny w KiCad 10 (`hardware/OpenMFAplusplus.kicad_sch`, Rev v0.4, 0 błędów ERC — bez `74HCT125` i `ADS1115`, `VBAT` na `GPIO 3` ADC1).
   * `[x]` Gotowy firmware sniffera CAN `MCP2515` (`Sniff/esp32_can_sniffer/`, `500k`/`100k`, `LISTEN_ONLY`).
   * `[ ]` Przymiarka mechaniczna ekranu w liczniku-dawcy `3B0 920` i inwentaryzacja padów LED.
   * `[ ]` Zgranie logów CAN Drivetrain (`500k`, w tym tempomat `0x288`) i CAN Comfort (`100k`) bezpośrednio za licznikiem + korekta schematu pod wyniki sniffa.
